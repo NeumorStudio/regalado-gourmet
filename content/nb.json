@@ -181,135 +181,115 @@
    },
    {
     "tipo": "h2",
-    "texto": "1. Introduksjon"
+    "texto": "1. Behandlingsansvarlig"
    },
    {
-    "tipo": "p",
-    "texto": "Hos González-Regalado Gourmet forplikter vi oss til å beskytte ditt personvern. Denne personvernerklæringen forklarer hvordan vi samler inn, bruker, avslører og beskytter din personlige informasjon."
+    "tipo": "li",
+    "texto": "Behandlingsansvarlig: Eduardo González-Regalado Batllés (handelsnavn: González-Regalado Gourmet)"
+   },
+   {
+    "tipo": "li",
+    "texto": "Skattenummer (NIF): 77823340-B"
+   },
+   {
+    "tipo": "li",
+    "texto": "Adresse: C/ Don Juan 63"
+   },
+   {
+    "tipo": "li",
+    "texto": "E-post: contacto@regaladogourmet.com"
    },
    {
     "tipo": "h2",
-    "texto": "2. Informasjon vi samler inn"
+    "texto": "2. Hvilke opplysninger vi behandler"
    },
    {
     "tipo": "p",
-    "texto": "Vi kan samle inn følgende informasjon:"
+    "texto": "Dette nettstedet har ingen skjemaer, brukerregistrering eller nettbutikk, og samler ikke inn personopplysninger direkte. Det er kun følgende som behandles:"
    },
    {
     "tipo": "li",
-    "texto": "Navn og kontaktinformasjon"
+    "texto": "Opplysninger du frivillig sender oss per e-post, telefon eller melding: navn, selskap, kontaktopplysninger og innholdet i henvendelsen."
    },
    {
     "tipo": "li",
-    "texto": "Demografisk informasjon"
+    "texto": "Tekniske tilkoblingsdata (IP-adresse, dato og klokkeslett, nettleser og forespurt side), som vertsleverandøren registrerer automatisk for at tjenesten skal fungere og være sikker."
    },
    {
     "tipo": "li",
-    "texto": "Kommersiell og bestillingsinformasjon"
-   },
-   {
-    "tipo": "li",
-    "texto": "Nettleser- og nettstedbruksdata"
+    "texto": "Besøksstatistikk fra Vercel Web Analytics, som er aggregert, ikke identifiserer besøkende og ikke bruker informasjonskapsler."
    },
    {
     "tipo": "h2",
-    "texto": "3. Hvordan vi bruker din informasjon"
+    "texto": "3. Formål og rettslig grunnlag"
+   },
+   {
+    "tipo": "li",
+    "texto": "Å besvare henvendelser og håndtere forretningsforholdet til profesjonelle kunder. Rettslig grunnlag: tiltak før avtaleinngåelse eller oppfyllelse av en avtale, og ellers berettiget interesse (artikkel 6 nr. 1 bokstav b og f i personvernforordningen, GDPR)."
+   },
+   {
+    "tipo": "li",
+    "texto": "Å holde nettstedet tilgjengelig og sikkert, og å forstå hvordan det brukes samlet sett. Rettslig grunnlag: berettiget interesse (artikkel 6 nr. 1 bokstav f GDPR)."
+   },
+   {
+    "tipo": "li",
+    "texto": "Å oppfylle gjeldende rettslige forpliktelser, for eksempel skatte- og regnskapsplikter. Rettslig grunnlag: rettslig forpliktelse (artikkel 6 nr. 1 bokstav c GDPR)."
    },
    {
     "tipo": "p",
-    "texto": "Vi bruker den innsamlede informasjonen til:"
-   },
-   {
-    "tipo": "li",
-    "texto": "Behandle og administrere bestillinger"
-   },
-   {
-    "tipo": "li",
-    "texto": "Forbedre våre produkter og tjenester"
-   },
-   {
-    "tipo": "li",
-    "texto": "Sende markedsføringskommunikasjon (med ditt samtykke)"
-   },
-   {
-    "tipo": "li",
-    "texto": "Oppfylle juridiske forpliktelser"
-   },
-   {
-    "tipo": "li",
-    "texto": "Tilpasse din opplevelse på nettstedet vårt"
+    "texto": "Det fattes ingen automatiserte avgjørelser, og det opprettes ingen profiler."
    },
    {
     "tipo": "h2",
-    "texto": "4. Databeskyttelse"
+    "texto": "4. Mottakere"
    },
    {
     "tipo": "p",
-    "texto": "Vi implementerer passende tekniske og organisatoriske sikkerhetstiltak for å beskytte din personlige informasjon mot uautorisert tilgang, endring, avsløring eller ødeleggelse."
+    "texto": "Vercel Inc., som leverer vertstjeneste og statistikk for nettstedet, kan behandle de tekniske tilkoblingsdataene. Dette kan innebære overføring til USA, dekket av garantiene i GDPR (standard personvernbestemmelser eller EU-USAs rammeverk for personvern)."
+   },
+   {
+    "tipo": "p",
+    "texto": "Opplysningene kan også utleveres til myndigheter når det foreligger en rettslig plikt. De utleveres ikke til andre tredjeparter."
    },
    {
     "tipo": "h2",
-    "texto": "5. Deling av informasjon"
+    "texto": "5. Lagring"
    },
    {
     "tipo": "p",
-    "texto": "Vi selger, bytter eller overfører ikke din personlige informasjon til tredjeparter uten ditt samtykke, bortsett fra når det er nødvendig for å levere våre tjenester eller når loven krever det."
+    "texto": "Opplysninger fra henvendelser og forretningsforholdet lagres så lenge forholdet varer og deretter i foreldelsesfristene for eventuelt rettslig ansvar. Tekniske logger lagres i henhold til vertsleverandørens retningslinjer."
    },
    {
     "tipo": "h2",
-    "texto": "6. Dine rettigheter"
+    "texto": "6. Informasjonskapsler"
    },
    {
     "tipo": "p",
-    "texto": "I henhold til GDPR har du rett til å:"
-   },
-   {
-    "tipo": "li",
-    "texto": "Få tilgang til dine personopplysninger"
-   },
-   {
-    "tipo": "li",
-    "texto": "Rette unøyaktige data"
-   },
-   {
-    "tipo": "li",
-    "texto": "Be om sletting av dine data"
-   },
-   {
-    "tipo": "li",
-    "texto": "Motsette deg behandling av dine data"
-   },
-   {
-    "tipo": "li",
-    "texto": "Be om portabilitet av dine data"
-   },
-   {
-    "tipo": "li",
-    "texto": "Trekke tilbake ditt samtykke når som helst"
+    "texto": "Dette nettstedet bruker ingen egne eller tredjeparts informasjonskapsler som krever samtykke, og viser derfor ikke noe banner for informasjonskapsler."
    },
    {
     "tipo": "h2",
-    "texto": "7. Datalagring"
+    "texto": "7. Dine rettigheter"
    },
    {
     "tipo": "p",
-    "texto": "Vi oppbevarer din personlige informasjon kun så lenge det er nødvendig for formålene angitt i denne retningslinjen eller som loven krever."
+    "texto": "Du kan utøve retten til innsyn, retting, sletting, innsigelse, begrenset behandling og dataportabilitet ved å skrive til contacto@regaladogourmet.com, oppgi hvilken rettighet du utøver og legge ved kopi av et identifikasjonsdokument."
+   },
+   {
+    "tipo": "p",
+    "texto": "Hvis du mener at behandlingen ikke er i samsvar med regelverket, kan du klage til det spanske datatilsynet, Agencia Española de Protección de Datos (www.aepd.es)."
    },
    {
     "tipo": "h2",
-    "texto": "8. Endringer i denne retningslinjen"
+    "texto": "8. Endringer i erklæringen"
    },
    {
     "tipo": "p",
-    "texto": "Vi forbeholder oss retten til å oppdatere denne personvernerklæringen når som helst. Vi vil varsle deg om betydelige endringer ved å publisere den nye retningslinjen på denne siden."
-   },
-   {
-    "tipo": "h2",
-    "texto": "9. Kontakt"
+    "texto": "Denne erklæringen kan oppdateres. Gjeldende versjon er den som er publisert på denne siden."
    },
    {
     "tipo": "p",
-    "texto": "Hvis du har spørsmål om denne personvernerklæringen eller ønsker å utøve dine rettigheter, kan du kontakte oss på: contacto@regaladogourmet.com"
+    "texto": "Sist oppdatert: 2. desember 2026."
    }
   ]
  },
@@ -322,11 +302,11 @@
    },
    {
     "tipo": "h2",
-    "texto": "1. Identifikasjonsdata"
+    "texto": "1. Identifikasjon"
    },
    {
     "tipo": "p",
-    "texto": "I samsvar med artikkel 10 i lov 34/2002 av 11. juli om informasjonssamfunnstjenester og elektronisk handel, presenterer innehaveren sine identifikasjonsdata:"
+    "texto": "I henhold til artikkel 10 i den spanske loven 34/2002 av 11. juli om informasjonssamfunnstjenester og elektronisk handel (LSSI-CE) oppgis følgende opplysninger om eieren av dette nettstedet:"
    },
    {
     "tipo": "li",
@@ -334,7 +314,23 @@
    },
    {
     "tipo": "li",
+    "texto": "Handelsnavn: González-Regalado Gourmet"
+   },
+   {
+    "tipo": "li",
+    "texto": "Skattenummer (NIF): 77823340-B"
+   },
+   {
+    "tipo": "li",
+    "texto": "Adresse: C/ Don Juan 63"
+   },
+   {
+    "tipo": "li",
     "texto": "E-post: contacto@regaladogourmet.com"
+   },
+   {
+    "tipo": "li",
+    "texto": "Telefon: +34 671 474 116"
    },
    {
     "tipo": "h2",
@@ -342,99 +338,104 @@
    },
    {
     "tipo": "p",
-    "texto": "Denne juridiske informasjonen regulerer bruken av nettstedet www.regaladogourmet.com, som eies av Eduardo González-Regalado Batllés."
+    "texto": "Denne juridiske informasjonen regulerer bruken av nettstedet www.regaladogourmet.com, som eies av Eduardo González-Regalado Batllés. Ved å bruke nettstedet blir du bruker og godtar denne juridiske informasjonen."
    },
    {
     "tipo": "p",
-    "texto": "Navigering på nettstedet gir brukerstatus og innebærer full og uforbeholden aksept av alle bestemmelsene inkludert i denne juridiske informasjonen."
+    "texto": "Nettstedet presenterer produktutvalget til González-Regalado Gourmet og retter seg mot profesjonelle kunder (distribusjon, reisehandel, hotell- og restaurantbransjen og andre aktører i matvaresektoren). Det er ikke mulig å kjøpe på nett."
    },
    {
     "tipo": "h2",
-    "texto": "3. Intellektuell og industriell eiendom"
+    "texto": "3. Produktinformasjon"
    },
    {
     "tipo": "p",
-    "texto": "Alt innhold på nettstedet, inkludert, uten begrensning, tekster, fotografier, grafikk, bilder, ikoner, teknologi, programvare, samt dets grafiske design og kildekode, utgjør et verk som tilhører Eduardo González-Regalado Batllés, uten at noen av utnyttelsesrettighetene over dem skal forstås som overført til brukeren utover det som er strengt nødvendig for korrekt bruk av nettstedet."
-   },
-   {
-    "tipo": "p",
-    "texto": "Til syvende og sist kan brukere som får tilgang til dette nettstedet se innholdet og gjøre, der det er aktuelt, autoriserte private kopier forutsatt at de reproduserte elementene ikke senere overføres til tredjeparter, ikke installeres på servere koblet til nettverk, og ikke er gjenstand for noen form for utnyttelse."
+    "texto": "Produktinformasjonen (beskrivelser, formater og fotografier) er kun veiledende og utgjør ikke et bindende tilbud. Priser, forretningsvilkår og tilgjengelighet bekreftes skriftlig ved hver bestilling. Fotografiene er illustrasjoner, og det endelige produktet kan avvike."
    },
    {
     "tipo": "h2",
-    "texto": "4. Brukerens forpliktelser"
+    "texto": "4. Immaterielle rettigheter"
    },
    {
     "tipo": "p",
-    "texto": "Brukeren forplikter seg til å gjøre passende bruk av innholdet og tjenestene som Eduardo González-Regalado Batllés tilbyr gjennom sitt nettsted, og som et eksempel, men ikke begrenset til, ikke bruke dem til:"
+    "texto": "Tekster, fotografier, grafikk, logoer, varemerker, design og annet innhold på nettstedet tilhører Eduardo González-Regalado Batllés eller brukes med tillatelse fra rettighetshaverne, og er beskyttet av lovgivningen om immaterielle rettigheter. Brukeren får ingen bruksrettigheter utover det som er nødvendig for å bruke nettstedet."
+   },
+   {
+    "tipo": "p",
+    "texto": "Beskyttede opprinnelsesbetegnelser (D.O.P.) og tredjeparters varemerker tilhører sine respektive eiere og nevnes kun for å identifisere produktene."
+   },
+   {
+    "tipo": "p",
+    "texto": "Det er forbudt å kopiere, distribuere, offentliggjøre eller endre innholdet uten uttrykkelig tillatelse."
+   },
+   {
+    "tipo": "h2",
+    "texto": "5. Brukerens plikter"
+   },
+   {
+    "tipo": "p",
+    "texto": "Brukeren forplikter seg til å bruke nettstedets innhold på en forsvarlig måte og ikke bruke det til å:"
    },
    {
     "tipo": "li",
-    "texto": "Delta i ulovlige, illegale aktiviteter eller aktiviteter i strid med god tro og offentlig orden"
+    "texto": "Utøve ulovlig virksomhet eller virksomhet i strid med god tro og offentlig orden"
    },
    {
     "tipo": "li",
-    "texto": "Spre innhold eller propaganda av rasistisk, fremmedfiendtlig, ulovlig pornografisk karakter, som støtter terrorisme eller krenker menneskerettighetene"
+    "texto": "Skade eierens, leverandørenes eller tredjeparters fysiske og logiske systemer"
    },
    {
     "tipo": "li",
-    "texto": "Forårsake skade på de fysiske og logiske systemene til Eduardo González-Regalado Batllés, dets leverandører eller tredjeparter"
-   },
-   {
-    "tipo": "li",
-    "texto": "Introdusere eller spre datavirus eller andre fysiske eller logiske systemer på nettverket som kan forårsake den nevnte skaden"
+    "texto": "Innføre eller spre datavirus eller andre systemer som kan forårsake slik skade"
    },
    {
     "tipo": "h2",
-    "texto": "5. Ansvar"
+    "texto": "6. Ansvar"
    },
    {
     "tipo": "p",
-    "texto": "Eduardo González-Regalado Batllés er ikke ansvarlig for informasjon og innhold lagret i fora, sosiale nettverk eller andre midler som lar tredjeparter publisere innhold uavhengig på leverandørens nettside."
+    "texto": "Eieren etterstreber at informasjonen på nettstedet er korrekt og oppdatert, men garanterer ikke at den er feilfri eller at tjenesten alltid er tilgjengelig, og er ikke ansvarlig for skade som skyldes avbrudd, tekniske feil eller misbruk av innholdet."
    },
    {
     "tipo": "p",
-    "texto": "Likevel, med tanke på artikkel 11 og 16 i LSSI-CE, forplikter Eduardo González-Regalado Batllés seg til å fjerne eller, der det er hensiktsmessig, blokkere innhold som kan påvirke eller stride mot nasjonal eller internasjonal lovgivning, tredjeparters rettigheter eller moral og offentlig orden."
+    "texto": "I samsvar med artikkel 11 og 16 i LSSI-CE vil eieren fjerne eller sperre innhold som kan stride mot loven eller tredjeparters rettigheter, så snart eieren får faktisk kjennskap til det."
    },
    {
     "tipo": "h2",
-    "texto": "6. Lenker"
+    "texto": "7. Lenker"
    },
    {
     "tipo": "p",
-    "texto": "Nettstedet kan inneholde lenker til andre tredjepartssider. Eduardo González-Regalado Batllés påtar seg intet ansvar for innholdet, personvernreglene eller praksisene til tredjeparters nettsteder."
+    "texto": "Nettstedet kan inneholde lenker til tredjeparters nettsteder. Eduardo González-Regalado Batllés har intet ansvar for deres innhold, personvernerklæringer eller praksis."
    },
    {
     "tipo": "h2",
-    "texto": "7. Databeskyttelse"
+    "texto": "8. Personvern og informasjonskapsler"
    },
    {
     "tipo": "p",
-    "texto": "For mer informasjon om behandling av personopplysninger, se vår Personvernerklæring."
+    "texto": "Behandlingen av personopplysninger er beskrevet i personvernerklæringen. Dette nettstedet bruker ikke informasjonskapsler eller andre sporingsteknologier som krever samtykke."
+   },
+   {
+    "tipo": "a",
+    "texto": "Personvernerklæring",
+    "href": "/nb/privacy/"
    },
    {
     "tipo": "h2",
-    "texto": "8. Gjeldende lovgivning og jurisdiksjon"
+    "texto": "9. Gjeldende lov"
    },
    {
     "tipo": "p",
-    "texto": "Forholdene etablert mellom Eduardo González-Regalado Batllés og brukeren vil bli styrt av gjeldende spansk lovgivning. I tilfelle kontrovers kan partene legge sine konflikter frem for voldgift eller gå til ordinær jurisdiksjon i samsvar med reglene om jurisdiksjon og kompetanse i denne forbindelse. Eduardo González-Regalado Batllés har sitt hjemsted i Spania."
+    "texto": "Denne juridiske informasjonen reguleres av spansk lov."
    },
    {
     "tipo": "h2",
-    "texto": "9. Endringer"
+    "texto": "10. Endringer"
    },
    {
     "tipo": "p",
-    "texto": "Eduardo González-Regalado Batllés forbeholder seg retten til å gjøre endringer det anser som hensiktsmessige på sitt nettsted uten forhåndsvarsel, og kan endre, slette eller legge til både innholdet og tjenestene som tilbys gjennom det, samt måten de presenteres eller lokaliseres på."
-   },
-   {
-    "tipo": "h2",
-    "texto": "10. Kontakt"
-   },
-   {
-    "tipo": "p",
-    "texto": "For spørsmål relatert til denne juridiske informasjonen, kan du kontakte oss på: contacto@regaladogourmet.com"
+    "texto": "Eieren kan endre innholdet på nettstedet og denne juridiske informasjonen uten forhåndsvarsel. Ved spørsmål kan du skrive til contacto@regaladogourmet.com."
    }
   ]
  }

@@ -181,135 +181,115 @@
    },
    {
     "tipo": "h2",
-    "texto": "1. Introduction"
+    "texto": "1. Responsable du traitement"
    },
    {
-    "tipo": "p",
-    "texto": "Chez González-Regalado Gourmet, nous nous engageons à protéger votre vie privée. La présente politique de confidentialité explique comment nous collectons, utilisons, communiquons et protégeons vos données personnelles."
+    "tipo": "li",
+    "texto": "Responsable : Eduardo González-Regalado Batllés (nom commercial : González-Regalado Gourmet)"
+   },
+   {
+    "tipo": "li",
+    "texto": "Numéro d'identification fiscale (NIF) : 77823340-B"
+   },
+   {
+    "tipo": "li",
+    "texto": "Adresse : C/ Don Juan 63"
+   },
+   {
+    "tipo": "li",
+    "texto": "Courrier électronique : contacto@regaladogourmet.com"
    },
    {
     "tipo": "h2",
-    "texto": "2. Données que nous collectons"
+    "texto": "2. Données que nous traitons"
    },
    {
     "tipo": "p",
-    "texto": "Nous sommes susceptibles de collecter les données suivantes :"
+    "texto": "Ce site web ne comporte ni formulaires, ni inscription d'utilisateurs, ni boutique en ligne, et ne collecte pas directement de données personnelles. Seules sont traitées :"
    },
    {
     "tipo": "li",
-    "texto": "Nom et coordonnées"
+    "texto": "Les données que vous nous envoyez volontairement par courrier électronique, téléphone ou message : nom, entreprise, coordonnées et contenu de votre demande."
    },
    {
     "tipo": "li",
-    "texto": "Données démographiques"
+    "texto": "Les données techniques de connexion (adresse IP, date et heure, navigateur et page demandée), que l'hébergeur enregistre automatiquement pour le fonctionnement et la sécurité du service."
    },
    {
     "tipo": "li",
-    "texto": "Données commerciales et de commande"
-   },
-   {
-    "tipo": "li",
-    "texto": "Données de navigation et d’utilisation du site web"
+    "texto": "Les statistiques de visites de Vercel Web Analytics, qui sont agrégées, n'identifient pas les visiteurs et n'utilisent pas de cookies."
    },
    {
     "tipo": "h2",
-    "texto": "3. Utilisation de vos données"
+    "texto": "3. Finalités et base juridique"
+   },
+   {
+    "tipo": "li",
+    "texto": "Répondre à vos demandes et gérer la relation commerciale avec les clients professionnels. Base juridique : mesures précontractuelles ou exécution d'un contrat et, à défaut, intérêt légitime (art. 6.1.b et 6.1.f du RGPD)."
+   },
+   {
+    "tipo": "li",
+    "texto": "Maintenir le site disponible et sécurisé, et connaître de manière agrégée la façon dont il est utilisé. Base juridique : intérêt légitime (art. 6.1.f du RGPD)."
+   },
+   {
+    "tipo": "li",
+    "texto": "Respecter les obligations légales applicables, notamment fiscales et comptables. Base juridique : obligation légale (art. 6.1.c du RGPD)."
    },
    {
     "tipo": "p",
-    "texto": "Nous utilisons les données collectées pour :"
-   },
-   {
-    "tipo": "li",
-    "texto": "Traiter et gérer les commandes"
-   },
-   {
-    "tipo": "li",
-    "texto": "Améliorer nos produits et services"
-   },
-   {
-    "tipo": "li",
-    "texto": "Envoyer des communications promotionnelles (avec votre consentement)"
-   },
-   {
-    "tipo": "li",
-    "texto": "Respecter nos obligations légales"
-   },
-   {
-    "tipo": "li",
-    "texto": "Personnaliser votre expérience sur notre site web"
+    "texto": "Aucune décision automatisée n'est prise et aucun profilage n'est réalisé."
    },
    {
     "tipo": "h2",
-    "texto": "4. Protection des données"
+    "texto": "4. Destinataires"
    },
    {
     "tipo": "p",
-    "texto": "Nous mettons en œuvre les mesures de sécurité techniques et organisationnelles appropriées pour protéger vos données personnelles contre tout accès non autorisé, altération, divulgation ou destruction."
+    "texto": "Vercel Inc., fournisseur d'hébergement et de statistiques du site, peut traiter les données techniques de connexion. Cela peut impliquer des transferts vers les États-Unis, couverts par les garanties prévues par le RGPD (clauses contractuelles types ou cadre de protection des données UE-États-Unis)."
+   },
+   {
+    "tipo": "p",
+    "texto": "Les données peuvent également être communiquées aux administrations et autorités en cas d'obligation légale. Elles ne sont cédées à aucun autre tiers."
    },
    {
     "tipo": "h2",
-    "texto": "5. Partage des données"
+    "texto": "5. Durée de conservation"
    },
    {
     "tipo": "p",
-    "texto": "Nous ne vendons, n’échangeons ni ne transférons vos données personnelles à des tiers sans votre consentement, sauf lorsque cela est nécessaire à la fourniture de nos services ou exigé par la loi."
+    "texto": "Les données relatives aux demandes et à la relation commerciale sont conservées pendant la durée de la relation puis, ensuite, pendant les délais de prescription des responsabilités légales. Les journaux techniques sont conservés selon la politique de l'hébergeur."
    },
    {
     "tipo": "h2",
-    "texto": "6. Vos droits"
+    "texto": "6. Cookies"
    },
    {
     "tipo": "p",
-    "texto": "Conformément au RGPD, vous disposez du droit de :"
-   },
-   {
-    "tipo": "li",
-    "texto": "Accéder à vos données personnelles"
-   },
-   {
-    "tipo": "li",
-    "texto": "Rectifier des données inexactes"
-   },
-   {
-    "tipo": "li",
-    "texto": "Demander l’effacement de vos données"
-   },
-   {
-    "tipo": "li",
-    "texto": "Vous opposer au traitement de vos données"
-   },
-   {
-    "tipo": "li",
-    "texto": "Demander la portabilité de vos données"
-   },
-   {
-    "tipo": "li",
-    "texto": "Retirer votre consentement à tout moment"
+    "texto": "Ce site n'utilise pas de cookies propres ou de tiers nécessitant un consentement et n'affiche donc pas de bandeau de cookies."
    },
    {
     "tipo": "h2",
-    "texto": "7. Conservation des données"
+    "texto": "7. Vos droits"
    },
    {
     "tipo": "p",
-    "texto": "Nous conservons vos données personnelles uniquement pendant la durée nécessaire aux finalités décrites dans la présente politique ou exigée par la loi."
+    "texto": "Vous pouvez exercer vos droits d'accès, de rectification, d'effacement, d'opposition, de limitation du traitement et de portabilité en écrivant à contacto@regaladogourmet.com, en indiquant le droit exercé et en joignant une copie d'une pièce d'identité."
+   },
+   {
+    "tipo": "p",
+    "texto": "Si vous estimez que le traitement n'est pas conforme à la réglementation, vous pouvez introduire une réclamation auprès de l'Agence espagnole de protection des données (www.aepd.es)."
    },
    {
     "tipo": "h2",
-    "texto": "8. Modifications de la présente politique"
+    "texto": "8. Modifications de la politique"
    },
    {
     "tipo": "p",
-    "texto": "Nous nous réservons le droit de mettre à jour la présente politique de confidentialité à tout moment. Nous vous informerons de tout changement significatif en publiant la nouvelle politique sur cette page."
-   },
-   {
-    "tipo": "h2",
-    "texto": "9. Contact"
+    "texto": "Cette politique peut être mise à jour. La version en vigueur est celle publiée sur cette page."
    },
    {
     "tipo": "p",
-    "texto": "Pour toute question relative à la présente politique de confidentialité ou pour exercer vos droits, vous pouvez nous écrire à : contacto@regaladogourmet.com"
+    "texto": "Dernière mise à jour : 2 décembre 2026."
    }
   ]
  },
@@ -322,11 +302,11 @@
    },
    {
     "tipo": "h2",
-    "texto": "1. Données d’identification"
+    "texto": "1. Identification"
    },
    {
     "tipo": "p",
-    "texto": "En application de l’article 10 de la loi espagnole 34/2002 du 11 juillet relative aux services de la société de l’information et au commerce électronique, le Titulaire communique ses données d’identification :"
+    "texto": "Conformément à l'article 10 de la loi espagnole 34/2002 du 11 juillet sur les services de la société de l'information et le commerce électronique (LSSI-CE), les informations suivantes sur le titulaire de ce site web sont communiquées :"
    },
    {
     "tipo": "li",
@@ -334,7 +314,23 @@
    },
    {
     "tipo": "li",
+    "texto": "Nom commercial : González-Regalado Gourmet"
+   },
+   {
+    "tipo": "li",
+    "texto": "Numéro d'identification fiscale (NIF) : 77823340-B"
+   },
+   {
+    "tipo": "li",
+    "texto": "Adresse : C/ Don Juan 63"
+   },
+   {
+    "tipo": "li",
     "texto": "Courrier électronique : contacto@regaladogourmet.com"
+   },
+   {
+    "tipo": "li",
+    "texto": "Téléphone : +34 671 474 116"
    },
    {
     "tipo": "h2",
@@ -342,99 +338,104 @@
    },
    {
     "tipo": "p",
-    "texto": "Les présentes mentions légales régissent l’utilisation du site web www.regaladogourmet.com, dont le titulaire est Eduardo González-Regalado Batllés."
+    "texto": "Les présentes mentions légales régissent l'utilisation du site web www.regaladogourmet.com, dont Eduardo González-Regalado Batllés est le titulaire. La navigation sur le site confère la qualité d'utilisateur et implique l'acceptation des présentes mentions légales."
    },
    {
     "tipo": "p",
-    "texto": "La navigation sur le site web confère la qualité d’utilisateur et implique l’acceptation pleine et sans réserve de chacune des dispositions des présentes mentions légales."
+    "texto": "Le site présente la sélection de produits de González-Regalado Gourmet et s'adresse à une clientèle professionnelle (distribution, travel retail, restauration et autres opérateurs du secteur alimentaire). Il ne permet pas d'effectuer d'achats en ligne."
    },
    {
     "tipo": "h2",
-    "texto": "3. Propriété intellectuelle et industrielle"
+    "texto": "3. Informations sur les produits"
    },
    {
     "tipo": "p",
-    "texto": "L’ensemble des contenus du site web, y compris et sans limitation les textes, photographies, graphiques, images, icônes, technologies, logiciels, ainsi que leur design graphique et leurs codes sources, constituent une œuvre dont la propriété appartient à Eduardo González-Regalado Batllés, sans qu’aucun droit d’exploitation ne puisse être considéré comme cédé à l’utilisateur au-delà de ce qui est strictement nécessaire à la bonne utilisation du site."
-   },
-   {
-    "tipo": "p",
-    "texto": "En définitive, les utilisateurs qui accèdent à ce site web peuvent visualiser les contenus et effectuer, le cas échéant, des copies privées autorisées, à condition que les éléments reproduits ne soient pas ensuite cédés à des tiers, ni installés sur des serveurs connectés à des réseaux, ni ne fassent l’objet d’une quelconque exploitation."
+    "texto": "Les informations sur les produits (descriptions, formats et photographies) sont données à titre indicatif et ne constituent pas une offre ferme. Les prix, les conditions commerciales et la disponibilité sont confirmés par écrit à chaque commande. Les photographies sont illustratives et le produit final peut présenter des différences."
    },
    {
     "tipo": "h2",
-    "texto": "4. Obligations de l’utilisateur"
+    "texto": "4. Propriété intellectuelle et industrielle"
    },
    {
     "tipo": "p",
-    "texto": "L’utilisateur s’engage à faire un usage approprié des contenus et services proposés par Eduardo González-Regalado Batllés sur son site web et, à titre indicatif mais non limitatif, à ne pas les employer pour :"
+    "texto": "Les textes, photographies, graphismes, logos, marques, éléments de conception et autres contenus du site web appartiennent à Eduardo González-Regalado Batllés ou sont utilisés avec l'autorisation de leurs titulaires, et sont protégés par la législation sur la propriété intellectuelle et industrielle. Aucun droit d'exploitation n'est cédé à l'utilisateur au-delà de ce qui est nécessaire à l'utilisation du site."
+   },
+   {
+    "tipo": "p",
+    "texto": "Les appellations d'origine protégées (A.O.P.) et les marques de tiers appartiennent à leurs titulaires respectifs et ne sont citées que pour identifier les produits."
+   },
+   {
+    "tipo": "p",
+    "texto": "Toute reproduction, distribution, communication au public ou transformation des contenus sans autorisation expresse est interdite."
+   },
+   {
+    "tipo": "h2",
+    "texto": "5. Obligations de l'utilisateur"
+   },
+   {
+    "tipo": "p",
+    "texto": "L'utilisateur s'engage à faire un usage approprié des contenus du site web et à ne pas les utiliser pour :"
    },
    {
     "tipo": "li",
-    "texto": "Se livrer à des activités illicites, illégales ou contraires à la bonne foi et à l’ordre public"
+    "texto": "Se livrer à des activités illicites ou contraires à la bonne foi et à l'ordre public"
    },
    {
     "tipo": "li",
-    "texto": "Diffuser des contenus ou de la propagande à caractère raciste, xénophobe, pornographique illégal, faisant l’apologie du terrorisme ou portant atteinte aux droits de l’homme"
+    "texto": "Endommager les systèmes physiques et logiques du titulaire, de ses fournisseurs ou de tiers"
    },
    {
     "tipo": "li",
-    "texto": "Provoquer des dommages aux systèmes physiques et logiques d’Eduardo González-Regalado Batllés, de ses fournisseurs ou de tiers"
-   },
-   {
-    "tipo": "li",
-    "texto": "Introduire ou diffuser sur le réseau des virus informatiques ou tout autre système physique ou logique susceptible de provoquer les dommages mentionnés ci-dessus"
+    "texto": "Introduire ou diffuser des virus informatiques ou tout autre système susceptible de causer les dommages précités"
    },
    {
     "tipo": "h2",
-    "texto": "5. Responsabilité"
+    "texto": "6. Responsabilité"
    },
    {
     "tipo": "p",
-    "texto": "Eduardo González-Regalado Batllés n’est pas responsable des informations et contenus stockés dans des forums, réseaux sociaux ou tout autre moyen permettant à des tiers de publier des contenus de façon indépendante sur le site web du prestataire."
+    "texto": "Le titulaire s'efforce de maintenir les informations du site exactes et à jour, mais ne garantit ni l'absence d'erreurs ni la disponibilité permanente du service, et n'est pas responsable des dommages résultant d'interruptions, de défaillances techniques ou d'un usage abusif des contenus."
    },
    {
     "tipo": "p",
-    "texto": "Toutefois, conformément aux articles 11 et 16 de la LSSI-CE, Eduardo González-Regalado Batllés s’engage à retirer ou, le cas échéant, à bloquer les contenus susceptibles d’affecter ou d’enfreindre la législation nationale ou internationale, les droits de tiers ou la morale et l’ordre public."
+    "texto": "Conformément aux articles 11 et 16 de la LSSI-CE, le titulaire retirera ou bloquera tout contenu susceptible de contrevenir à la loi ou aux droits de tiers dès qu'il en aura connaissance effective."
    },
    {
     "tipo": "h2",
-    "texto": "6. Liens"
+    "texto": "7. Liens"
    },
    {
     "tipo": "p",
-    "texto": "Le site web peut contenir des liens vers d’autres sites de tiers. Eduardo González-Regalado Batllés n’assume aucune responsabilité quant au contenu, à la politique de confidentialité ou aux pratiques des sites web de tiers."
+    "texto": "Le site web peut contenir des liens vers des sites de tiers. Eduardo González-Regalado Batllés n'assume aucune responsabilité quant à leur contenu, leur politique de confidentialité ou leurs pratiques."
    },
    {
     "tipo": "h2",
-    "texto": "7. Protection des données"
+    "texto": "8. Protection des données et cookies"
    },
    {
     "tipo": "p",
-    "texto": "Pour plus d’informations sur le traitement des données personnelles, veuillez consulter notre politique de confidentialité."
+    "texto": "Le traitement des données personnelles est décrit dans la Politique de confidentialité. Ce site n'utilise pas de cookies ni d'autres technologies de suivi nécessitant un consentement."
+   },
+   {
+    "tipo": "a",
+    "texto": "Politique de confidentialité",
+    "href": "/fr/privacy/"
    },
    {
     "tipo": "h2",
-    "texto": "8. Droit applicable et juridiction"
+    "texto": "9. Droit applicable"
    },
    {
     "tipo": "p",
-    "texto": "Les relations établies entre Eduardo González-Regalado Batllés et l’utilisateur sont régies par la réglementation espagnole en vigueur. En cas de litige, les parties pourront soumettre leurs différends à l’arbitrage ou saisir la juridiction ordinaire dans le respect des règles de compétence applicables. Eduardo González-Regalado Batllés a son domicile en Espagne."
+    "texto": "Les présentes mentions légales sont régies par le droit espagnol."
    },
    {
     "tipo": "h2",
-    "texto": "9. Modifications"
+    "texto": "10. Modifications"
    },
    {
     "tipo": "p",
-    "texto": "Eduardo González-Regalado Batllés se réserve le droit d’apporter sans préavis les modifications qu’il jugera opportunes à son site web, en changeant, supprimant ou ajoutant aussi bien les contenus et services proposés que la manière dont ceux-ci sont présentés ou localisés."
-   },
-   {
-    "tipo": "h2",
-    "texto": "10. Contact"
-   },
-   {
-    "tipo": "p",
-    "texto": "Pour toute question relative aux présentes mentions légales, vous pouvez nous écrire à : contacto@regaladogourmet.com"
+    "texto": "Le titulaire peut modifier sans préavis le contenu du site et les présentes mentions légales. Pour toute question, vous pouvez écrire à contacto@regaladogourmet.com."
    }
   ]
  }

@@ -1,6 +1,5 @@
-import Image from "next/image";
 import { notFound } from "next/navigation";
-import { esIdioma, cuerpo, titular, pagina, type Idioma } from "@/lib/contenido";
+import { esIdioma, cuerpo, titular, type Idioma } from "@/lib/contenido";
 
 /**
  * Plantilla para las páginas que son texto: quiénes somos y las tres legales.
@@ -9,11 +8,9 @@ import { esIdioma, cuerpo, titular, pagina, type Idioma } from "@/lib/contenido"
 export default function PaginaTexto({
   lang,
   nombre,
-  retrato = false,
 }: {
   lang: string;
   nombre: string;
-  retrato?: boolean;
 }) {
   if (!esIdioma(lang)) notFound();
   const l = lang as Idioma;
@@ -32,17 +29,6 @@ export default function PaginaTexto({
       </section>
 
       <article className="prosa mx-auto w-full max-w-3xl px-6 py-14 sm:py-16">
-        {retrato && (
-          <figure className="float-none mb-8 sm:float-right sm:ml-8 sm:w-56">
-            <Image
-              src="/marca/fundador.jpeg"
-              alt={pagina(l, nombre).titulo}
-              width={560}
-              height={396}
-              className="w-full rounded-sm object-cover"
-            />
-          </figure>
-        )}
         {bloques.map((b, i) => {
           if (b.tipo === "h2")
             return (

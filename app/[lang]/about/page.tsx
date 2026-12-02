@@ -16,7 +16,7 @@ export default async function Pagina({ params }: { params: Promise<{ lang: strin
   if (!esIdioma(lang)) notFound();
   return (
     <>
-      <PaginaTexto lang={lang} nombre="about" retrato />
+      <PaginaTexto lang={lang} nombre="about" />
       {/* Cierra la página quien acompaña a la casa. Va aquí y no en una
           sección del menú: es contexto de quiénes son, no un apartado. */}
       <Colaboracion lang={lang as Idioma} />

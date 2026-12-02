@@ -3136,13 +3136,13 @@
     "de": "Cebo de campo"
    },
    "titulo": {
-    "es": "Jamón ibérico D.O.P.",
-    "en": "Iberian ham D.O.P.",
-    "nb": "Iberisk skinke D.O.P.",
-    "fr": "Jambon ibérique A.O.P.",
-    "pt": "Presunto ibérico D.O.P.",
-    "it": "Prosciutto iberico D.O.P.",
-    "de": "Iberischer Schinken g.U."
+    "es": "Jamón ibérico",
+    "en": "Iberian ham",
+    "nb": "Iberisk skinke",
+    "fr": "Jambon ibérique",
+    "pt": "Presunto ibérico",
+    "it": "Prosciutto iberico",
+    "de": "Iberischer Schinken"
    },
    "caracter": {
     "es": "Los Pedroches",

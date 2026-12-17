@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { FichaCompra, tarifas, minimoExportacion, type Articulo, type Linea } from "./ficha-compra";
 import type { Idioma } from "@/lib/contenido";
 
 const textos = {
@@ -13,60 +14,29 @@ const textos = {
   de: ["Warenkorb", "Hinzufügen", "Entfernen", "Ihr Warenkorb ist leer", "Ihr E-Mail-Programm öffnet sich zur Anfrage von Preisen und Verfügbarkeit. Der Versand bestätigt keine Bestellung."],
 } satisfies Record<Idioma, string[]>;
 
-type Articulo = {
-  clave: string;
-  nombre: string;
-  opciones: { etiqueta: string; valores: { id: string; texto: string }[] }[];
-};
-type Linea = { clave: string; seleccion: string[]; cantidad: number };
 const almacenamiento = "gr:carrito:v1";
 const Contexto = createContext<{
-  catalogo: Map<string, Articulo>;
+  abrir: (clave: string) => void;
   agregar: string;
-  incluir: (linea: Linea) => void;
 } | null>(null);
 
 function descripcion(catalogo: Map<string, Articulo>, linea: Linea) {
   const articulo = catalogo.get(linea?.clave);
-  if (!articulo || !Array.isArray(linea.seleccion) ||
+  if (!articulo || (linea.exportacion && linea.cantidad < minimoExportacion) || !Array.isArray(linea.seleccion) ||
       articulo.opciones.length !== linea.seleccion.length ||
       !Number.isSafeInteger(linea.cantidad) || linea.cantidad < 1) return null;
   const formatos = articulo.opciones.map((opcion, i) =>
     opcion.valores.find((v) => v.id === linea.seleccion[i])?.texto);
   if (formatos.some((v) => !v)) return null;
-  return [articulo.nombre, ...formatos].join(" · ");
+  return [articulo.antetitulo, articulo.titulo, articulo.caracter, ...formatos].filter(Boolean).join(" · ");
 }
 
 export function Agregar({ clave }: { clave: string }) {
-  const { catalogo, agregar, incluir } = useContext(Contexto)!;
-  const articulo = catalogo.get(clave)!;
-  const [seleccion, seleccionar] = useState(() => articulo.opciones.map((o) => o.valores[0].id));
-
+  const { abrir, agregar } = useContext(Contexto)!;
   return (
-    <div className="mt-auto pt-5">
-      {articulo.opciones.map(({ etiqueta, valores }, i) => (
-        <label key={etiqueta} className="opcion-producto">
-          <span className="font-sans text-[0.65rem] font-semibold tracking-[0.11em] text-oro-tinta uppercase">
-            {etiqueta}
-          </span>
-          {valores.length === 1 ? (
-            <span>{valores[0].texto}</span>
-          ) : (
-            <span className="relative min-w-0">
-              <select aria-label={etiqueta} value={seleccion[i]} onChange={(e) =>
-                seleccionar(seleccion.map((id, j) => i === j ? e.target.value : id))}>
-                {valores.map((v) => <option key={v.id} value={v.id}>{v.texto}</option>)}
-              </select>
-              <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor"
-                className="pointer-events-none absolute top-1/2 right-0 size-4 -translate-y-1/2 text-oro-tinta">
-                <path d="m3 6 5 5 5-5" strokeWidth="1.5" />
-              </svg>
-            </span>
-          )}
-        </label>
-      ))}
+    <div className="mt-auto">
       <button type="button" className="placa placa-oro mt-5 flex min-h-12 w-full cursor-pointer items-center justify-center gap-2.5 bg-negro px-2 font-sans text-xs font-semibold tracking-[0.12em] text-crema uppercase hover:bg-tinta-2"
-        onClick={() => incluir({ clave, seleccion, cantidad: 1 })}>
+        aria-haspopup="dialog" onClick={() => abrir(clave)}>
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
           strokeWidth="1.5" className="size-5 shrink-0 text-oro">
           <path d="M5 8h14l1 13H4L5 8ZM9 10V6a3 3 0 0 1 6 0v4" />
@@ -90,6 +60,7 @@ export function Carrito({ lang, articulos, email, cerrar, solicitar, children }:
   const [titulo, agregar, quitar, vacio, nota] = textos[lang];
   const dialogo = useRef<HTMLDialogElement>(null);
   const [catalogo] = useState(() => new Map(articulos.map((a) => [a.clave, a])));
+  const [producto, mostrar] = useState<Articulo | null>(null);
   const [lineas, actualizar] = useState<Linea[]>([]);
 
   useEffect(() => {
@@ -114,20 +85,25 @@ export function Carrito({ lang, articulos, email, cerrar, solicitar, children }:
   }
 
   function incluir(linea: Linea) {
-    const previa = lineas.find((l) => l.clave === linea.clave &&
+    const previa = lineas.find((l) => l.clave === linea.clave && !!l.exportacion === linea.exportacion &&
       l.seleccion.every((v, i) => v === linea.seleccion[i]));
-    if (previa) cambiar(previa, previa.cantidad + 1);
+    if (previa) cambiar(previa, previa.cantidad + linea.cantidad);
     else guardar([...lineas, linea]);
     dialogo.current?.showModal();
   }
 
   const total = lineas.reduce((suma, l) => suma + l.cantidad, 0);
-  const cuerpo = lineas.map((l) => `${l.cantidad} × ${descripcion(catalogo, l)}`).join("\r\n");
+  const destino = (l: Linea) => l.exportacion ? tarifas[lang].exterior : tarifas[lang].pais;
+  const cuerpo = lineas.map((l) => `${l.cantidad} × ${descripcion(catalogo, l)} — ${destino(l)}`).join("\r\n");
   const correo = `mailto:${email}?subject=${encodeURIComponent(solicitar)}&body=${encodeURIComponent(cuerpo)}`;
 
   return (
-    <Contexto.Provider value={{ catalogo, agregar, incluir }}>
+    <Contexto.Provider value={{ agregar, abrir: (clave) => mostrar(catalogo.get(clave)!) }}>
       {children}
+      {producto && (
+        <FichaCompra articulo={producto} lang={lang} cerrar={cerrar}
+          salir={() => mostrar(null)} incluir={incluir} />
+      )}
       {total > 0 && (
         <button type="button" onClick={() => dialogo.current?.showModal()}
           className="fixed right-4 bottom-5 z-30 cursor-pointer rounded-sm bg-negro px-5 py-3 font-sans text-sm text-oro shadow-lg">
@@ -143,11 +119,12 @@ export function Carrito({ lang, articulos, email, cerrar, solicitar, children }:
         </div>
         <ul className="divide-y divide-linea">
           {lineas.map((l) => (
-            <li key={JSON.stringify([l.clave, l.seleccion])} className="py-4">
+            <li key={JSON.stringify([l.clave, l.seleccion, l.exportacion])} className="py-4">
+              <p className="etiqueta">{destino(l)}</p>
               {descripcion(catalogo, l)}
               <div className="mt-2 flex items-center gap-3 font-sans text-sm">
                 <button className="size-11 cursor-pointer bg-crema disabled:opacity-40"
-                  disabled={l.cantidad === 1} onClick={() => cambiar(l, l.cantidad - 1)}>−</button>
+                  disabled={l.cantidad <= (l.exportacion ? minimoExportacion : 1)} onClick={() => cambiar(l, l.cantidad - 1)}>−</button>
                 <span aria-live="polite">{l.cantidad}</span>
                 <button className="size-11 cursor-pointer bg-crema" onClick={() => cambiar(l, l.cantidad + 1)}>+</button>
                 <button className="ml-auto min-h-11 cursor-pointer underline" onClick={() => cambiar(l, 0)}>{quitar}</button>

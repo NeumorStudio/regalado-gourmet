@@ -12,7 +12,10 @@ export default async function Catalogo({ children, params }: LayoutProps<"/[lang
     .flatMap((b) => [...b.sueltas, ...fichasDe(b.productos, lang)])
     .map((f) => ({
       clave: f.clave,
-      nombre: [f.antetitulo, f.titulo, f.caracter].filter(Boolean).join(" · "),
+      titulo: f.titulo,
+      antetitulo: f.antetitulo,
+      caracter: f.caracter,
+      foto: f.foto,
       opciones: f.formatos.map(({ forma, valores }) => ({
         etiqueta: t[forma || "formatos"],
         valores,

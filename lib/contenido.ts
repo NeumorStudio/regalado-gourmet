@@ -242,7 +242,7 @@ export type Ficha = {
   titulo: string;
   caracter: string;
   foto: string;
-  formatos: { forma: Formato["forma"]; valores: string[] }[];
+  formatos: { forma: Formato["forma"]; valores: { id: string; texto: string }[] }[];
 };
 
 /**
@@ -265,7 +265,11 @@ function aFicha(g: Grupo, fotoRespaldo: string, lang: Idioma): Ficha {
     foto: g.foto || fotoRespaldo,
     formatos: (g.formatos ?? []).map((f) => ({
       forma: f.forma,
-      valores: f.valores.map((v) => (typeof v === "string" ? v : enIdioma(v, lang))),
+      // Mantener la selección al cambiar de idioma o reordenar formatos.
+      valores: f.valores.map((v) => ({
+        id: typeof v === "string" ? v : enIdioma(v, "es"),
+        texto: typeof v === "string" ? v : enIdioma(v, lang),
+      })),
     })),
   };
 }

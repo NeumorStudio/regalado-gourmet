@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useState } from "react";
+import { BotonCarrito } from "./products/carrito";
+import { useRef, useEffect, useLayoutEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -43,6 +44,7 @@ export default function Navegacion({
   idiomas: Lengua[];
   textoMenu: string;
 }) {
+  const selectorIdioma = useRef<HTMLDetailsElement>(null);
   const [abierto, setAbierto] = useState(false);
   const [solida, setSolida] = useState(false);
   const ruta = usePathname();
@@ -96,7 +98,7 @@ export default function Navegacion({
       className="cabecera fixed inset-x-0 top-0 z-40"
       data-solida={condensada ? "" : undefined}
     >
-      <div className="barra mx-auto flex w-full max-w-6xl items-center gap-6 px-6">
+      <div className="barra mx-auto flex w-full max-w-6xl items-center gap-3 px-6 xl:gap-6">
         <Link href={`/${lang}/`} className="shrink-0" aria-label="González-Regalado Gourmet">
           <Image
             src="/marca/logo.png"
@@ -110,7 +112,7 @@ export default function Navegacion({
 
         {/* En `lg` y no en `md`: en versalitas y con la letra suelta el menú
             mide casi un tercio más que en redonda, y a 768 px ya no cabía. */}
-        <nav className="ml-auto hidden items-center gap-8 lg:flex">
+        <nav className="ml-auto hidden items-center gap-5 lg:flex xl:gap-8">
           {etiquetas.map((e) => {
             const activo = ruta === e.href;
             return (
@@ -134,7 +136,7 @@ export default function Navegacion({
           {/* Con siete idiomas la fila de códigos era un muro de abreviaturas
               y cada uno medía 16 px de alto. `details` da el desplegable sin
               estado propio ni JS: es el elemento del navegador para esto. */}
-          <details className="group relative">
+          <details ref={selectorIdioma} className="group relative">
             <summary className="flex h-11 cursor-pointer list-none items-center gap-1.5 font-sans text-[0.78rem] font-medium uppercase tracking-[0.12em] text-[var(--tinta-nav)] transition-colors duration-200 hover:text-[var(--tinta-nav-fuerte)] [&::-webkit-details-marker]:hidden">
               <span className="text-[var(--tinta-nav-activo)]">{lang.toUpperCase()}</span>
               <span
@@ -166,12 +168,17 @@ export default function Navegacion({
           </details>
         </nav>
 
+        <BotonCarrito cerrarMenu={() => {
+          setAbierto(false);
+          if (selectorIdioma.current) selectorIdioma.current.open = false;
+        }} />
+
         <button
           type="button"
           onClick={() => setAbierto((v) => !v)}
           aria-expanded={abierto}
           aria-label={textoMenu}
-          className="-mr-2 ml-auto grid h-11 w-11 place-items-center lg:hidden"
+          className="-mr-2 grid h-11 w-11 place-items-center lg:hidden"
         >
           <span className="relative block h-4 w-6">
             <span className={`absolute left-0 block h-px w-6 bg-[var(--tinta-nav-fuerte)] transition-transform duration-200 ${abierto ? "top-2 rotate-45" : "top-0"}`} />

@@ -8,6 +8,7 @@ import {
   IDIOMAS, NOMBRE_IDIOMA, RUTAS_LEGALES, T, CONTACTO, SITIO, FERIAS, PUBLICACIONES, ESTUDIO,
   esIdioma, pagina, type Idioma,
 } from "@/lib/contenido";
+import CatalogoCarrito from "./products/catalogo-carrito";
 import Navegacion from "./navegacion";
 import Colaboracion from "./colaboracion";
 import { Analytics } from "@vercel/analytics/next";
@@ -82,32 +83,34 @@ export default async function Layout({
           dispara un aviso de hidratación que no viene de este código. Se
           silencia solo en este nodo, no en el árbol. */}
       <body className="flex min-h-screen flex-col" suppressHydrationWarning>
-        {/* El orden del menú se declara aquí, entero y a la vista: primero lo
-            que vende, luego dónde se le encuentra y qué se ha publicado sobre
-            la casa, y al final quiénes son y cómo contactar.
-            Ferias y publicaciones entran solas en cuanto haya una entrada en
-            su JSON; sin contenido no se anuncia una sección vacía. */}
-        <Navegacion
-          lang={lang as Idioma}
-          etiquetas={[
-            { href: `/${lang}/products/`, texto: pagina(lang, "products").titulo },
-            ...(FERIAS.length ? [{ href: `/${lang}/events/`, texto: t.ferias }] : []),
-            ...(PUBLICACIONES.length
-              ? [{ href: `/${lang}/press/`, texto: t.publicaciones }]
-              : []),
-            {
-              href: `/${lang}/about/`,
-              // la web anterior titulaba la página "Sobre Nosotros" pero en el
-              // menú ponía "Quiénes somos"; se respeta esa distinción
-              texto: pagina(lang, "about").menu ?? pagina(lang, "about").titulo,
-            },
-            { href: `/${lang}/contact/`, texto: pagina(lang, "contact").titulo },
-          ]}
-          idiomas={IDIOMAS.map((l) => ({ codigo: l, nombre: NOMBRE_IDIOMA[l], href: `/${l}/` }))}
-          textoMenu={t.menu}
-        />
+        <CatalogoCarrito lang={lang}>
+          {/* El orden del menú se declara aquí, entero y a la vista: primero lo
+              que vende, luego dónde se le encuentra y qué se ha publicado sobre
+              la casa, y al final quiénes son y cómo contactar.
+              Ferias y publicaciones entran solas en cuanto haya una entrada en
+              su JSON; sin contenido no se anuncia una sección vacía. */}
+          <Navegacion
+            lang={lang as Idioma}
+            etiquetas={[
+              { href: `/${lang}/products/`, texto: pagina(lang, "products").titulo },
+              ...(FERIAS.length ? [{ href: `/${lang}/events/`, texto: t.ferias }] : []),
+              ...(PUBLICACIONES.length
+                ? [{ href: `/${lang}/press/`, texto: t.publicaciones }]
+                : []),
+              {
+                href: `/${lang}/about/`,
+                // la web anterior titulaba la página "Sobre Nosotros" pero en el
+                // menú ponía "Quiénes somos"; se respeta esa distinción
+                texto: pagina(lang, "about").menu ?? pagina(lang, "about").titulo,
+              },
+              { href: `/${lang}/contact/`, texto: pagina(lang, "contact").titulo },
+            ]}
+            idiomas={IDIOMAS.map((l) => ({ codigo: l, nombre: NOMBRE_IDIOMA[l], href: `/${l}/` }))}
+            textoMenu={t.menu}
+          />
 
-        <main className="flex-1">{children}</main>
+          <main className="flex-1">{children}</main>
+        </CatalogoCarrito>
 
         {/* Sin margen superior. Lo llevaba, y sobraba dos veces: la última
             sección de cada página ya trae su propio `py`, así que en las

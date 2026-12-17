@@ -1,10 +1,7 @@
-import { notFound } from "next/navigation";
-import { bloquesDe, CATEGORIAS, CONTACTO, esIdioma, fichasDe, T } from "@/lib/contenido";
+import { bloquesDe, CATEGORIAS, CONTACTO, type Idioma, fichasDe, T } from "@/lib/contenido";
 import { Carrito } from "./carrito";
 
-export default async function Catalogo({ children, params }: LayoutProps<"/[lang]/products">) {
-  const { lang } = await params;
-  if (!esIdioma(lang)) notFound();
+export default function CatalogoCarrito({ children, lang }: { children: React.ReactNode; lang: Idioma }) {
   const t = T[lang];
   // Solo datos públicos. Las filas de tarifa y los códigos internos se quedan en el servidor.
   const articulos = CATEGORIAS.filter((c) => !c.galeria?.length)

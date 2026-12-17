@@ -18,6 +18,9 @@ const almacenamiento = "gr:carrito:v1";
 const Contexto = createContext<{
   abrir: (clave: string) => void;
   agregar: string;
+  titulo: string;
+  total: number;
+  verCarrito: () => void;
 } | null>(null);
 
 function descripcion(catalogo: Map<string, Articulo>, linea: Linea) {
@@ -29,6 +32,27 @@ function descripcion(catalogo: Map<string, Articulo>, linea: Linea) {
     opcion.valores.find((v) => v.id === linea.seleccion[i])?.texto);
   if (formatos.some((v) => !v)) return null;
   return [articulo.antetitulo, articulo.titulo, articulo.caracter, ...formatos].filter(Boolean).join(" · ");
+}
+
+export function BotonCarrito({ cerrarMenu }: { cerrarMenu: () => void }) {
+  const { titulo, total, verCarrito } = useContext(Contexto)!;
+  return (
+    <button type="button" aria-label={`${titulo} (${total})`} aria-haspopup="dialog"
+      onClick={() => { cerrarMenu(); verCarrito(); }}
+      className="relative ml-auto grid size-11 shrink-0 cursor-pointer place-items-center text-[var(--tinta-nav-fuerte)] hover:text-[var(--tinta-nav-activo)] lg:ml-0">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="size-6">
+        <path d="M1.5 3H4l3.2 12.2a2 2 0 0 0 2 1.5h9.3M5 6h17l-2.2 7H6.7" />
+        <circle cx="9" cy="20.5" r="1.15" />
+        <circle cx="18" cy="20.5" r="1.15" />
+      </svg>
+      {total > 0 && (
+        <span aria-hidden="true" className="absolute -top-0.5 left-6 grid h-5 min-w-5 place-items-center rounded-full bg-oro px-1 font-sans text-[0.65rem] font-bold text-negro shadow-sm">
+          {total > 999 ? "999+" : total}
+        </span>
+      )}
+    </button>
+  );
 }
 
 export function Agregar({ clave }: { clave: string }) {
@@ -98,17 +122,15 @@ export function Carrito({ lang, articulos, email, cerrar, solicitar, children }:
   const correo = `mailto:${email}?subject=${encodeURIComponent(solicitar)}&body=${encodeURIComponent(cuerpo)}`;
 
   return (
-    <Contexto.Provider value={{ agregar, abrir: (clave) => mostrar(catalogo.get(clave)!) }}>
+    <Contexto.Provider value={{
+      agregar, titulo, total,
+      abrir: (clave) => mostrar(catalogo.get(clave)!),
+      verCarrito: () => dialogo.current?.showModal(),
+    }}>
       {children}
       {producto && (
         <FichaCompra articulo={producto} lang={lang} cerrar={cerrar}
           salir={() => mostrar(null)} incluir={incluir} />
-      )}
-      {total > 0 && (
-        <button type="button" onClick={() => dialogo.current?.showModal()}
-          className="fixed right-4 bottom-5 z-30 cursor-pointer rounded-sm bg-negro px-5 py-3 font-sans text-sm text-oro shadow-lg">
-          {titulo} ({total})
-        </button>
       )}
       <dialog ref={dialogo} aria-labelledby="titulo-carrito"
         className="m-auto max-h-[85dvh] w-md max-w-[94vw] rounded-sm bg-white p-5 text-tinta backdrop:bg-black/50">

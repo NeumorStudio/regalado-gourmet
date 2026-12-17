@@ -56,9 +56,9 @@ function Rejilla({ fichas, lang }: { fichas: Ficha[]; lang: Idioma }) {
   // ejemplo) no se reserva nada y no sobra un hueco en cada tarjeta.
   const conAntetitulo = fichas.some((f) => f.antetitulo);
   return (
-    <ul className="mt-8 grid grid-cols-2 items-start gap-x-5 gap-y-9 sm:grid-cols-3 lg:grid-cols-4">
+    <ul className="mt-8 grid grid-cols-2 gap-x-5 gap-y-9 sm:grid-cols-3 lg:grid-cols-4">
       {fichas.map((f) => (
-        <li key={f.clave} className="group flex flex-col">
+        <li key={f.clave} className="group flex min-w-0 flex-col">
           <div className="grabado grabado-menudo relative aspect-square overflow-hidden rounded-sm border border-linea bg-white">
             {f.foto ? (
               <Image

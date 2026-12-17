@@ -571,52 +571,83 @@ body:has(main .colaboracion-pagina) .colaboracion-pie {
   display: none;
 }
 
-/* ------------------------------------------ formatos y curación de la ficha
-   Los pesos van en placas con el filete impreso por dentro: el mismo gesto que
-   los botones y el borde de las tarjetas, así que se leen como impresas sobre
-   la etiqueta. Sin sombra y sin `hover` a propósito —no se pulsan, y cualquier
-   reacción al cursor prometería que sí—, que es lo único que separa una placa
-   impresa de un botón de talla en una tienda. */
-.formatos {
+/* Formatos y curación. La etiqueta pasa encima si la ficha es estrecha. */
+.opcion-producto {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.3rem;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 0.6rem;
+  min-height: 2.875rem;
+  padding: 0.25rem 0.125rem;
+  border-block: 1px solid var(--color-linea);
+  font-size: 0.9rem;
 }
-.placa-formato {
-  position: relative;
-  padding: 0.34rem 0.6rem;
-  border: 1px solid var(--color-linea);
-  border-radius: 2px;
-  background: #fff;
-  font-family: var(--font-sans);
-  font-size: 0.7rem;
-  line-height: 1.15;
-  letter-spacing: 0.02em;
-  color: var(--color-tinta-2);
-  /* "½ pieza" y "3 × 250 g" son una unidad: no se parten. */
-  white-space: nowrap;
+.opcion-producto + .opcion-producto {
+  border-top: 0;
 }
-.placa-formato::before {
-  content: "";
-  position: absolute;
-  inset: 2px;
-  border: 1px solid var(--color-oro);
-  border-radius: 1px;
-  opacity: 0.3;
-  pointer-events: none;
+.opcion-producto:has(select) {
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.opcion-producto:has(select):is(:hover, :focus-within) {
+  border-bottom-color: var(--color-oro-fuerte);
+  background: var(--color-crema);
+}
+.opcion-producto select {
+  appearance: none;
+  cursor: pointer;
+  width: 100%;
+  padding-right: 1.4rem;
+  min-height: 2.25rem;
+  text-align: right;
+  text-overflow: ellipsis;
+}
+@media (max-width: 48rem) {
+  .opcion-producto {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 0.6rem;
+  }
+  .opcion-producto select {
+    text-align: left;
+  }
 }
 
-/* La curación no es un dato de la ficha, es lo que el producto ES: va en
-   versalitas doradas, como el antetítulo. Más pequeña que `.etiqueta` porque
-   aquí tienen que caber tres palabras largas en una tarjeta de 230 px. */
-.curaciones {
-  font-family: var(--font-sans);
-  font-size: 0.64rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  line-height: 1.5;
-  text-transform: uppercase;
-  color: var(--color-oro-tinta);
+/* En navegadores compatibles, el menú abierto también usa la paleta de la web. */
+@supports (appearance: base-select) {
+  .opcion-producto select,
+  .opcion-producto select::picker(select) {
+    appearance: base-select;
+  }
+  .opcion-producto select {
+    align-items: center;
+    justify-content: end;
+    border: 0;
+    background: transparent;
+    border-radius: 0;
+    padding-left: 0;
+  }
+  .opcion-producto select::picker-icon {
+    display: none;
+  }
+  .opcion-producto select::picker(select) {
+    border: 1px solid var(--color-linea);
+    border-radius: 2px;
+    color: var(--color-tinta);
+    box-shadow: 0 8px 22px rgb(var(--sombra-rgb) / 0.14);
+  }
+  .opcion-producto option {
+    padding: 0.75rem;
+    font: inherit;
+  }
+  .opcion-producto option:is(:hover, :focus, :checked) {
+    background: var(--color-crema);
+    color: var(--color-oro-tinta);
+  }
+  @media (max-width: 48rem) {
+    .opcion-producto select { justify-content: start; }
+  }
 }
 
 /* ------------------------------------------------- pie de la tarjeta

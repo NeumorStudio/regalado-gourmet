@@ -43,24 +43,35 @@ export function Agregar({ clave }: { clave: string }) {
   const [seleccion, seleccionar] = useState(() => articulo.opciones.map((o) => o.valores[0].id));
 
   return (
-    <div className="mt-4 grid gap-2 font-sans text-sm">
+    <div className="mt-auto pt-5">
       {articulo.opciones.map(({ etiqueta, valores }, i) => (
-        valores.length === 1 ? (
-          <span key={etiqueta} className="placa-formato justify-self-start">{valores[0].texto}</span>
-        ) : (
-          <label key={etiqueta} className="grid min-w-0 gap-1 text-xs text-tinta-2">
+        <label key={etiqueta} className="opcion-producto">
+          <span className="font-sans text-[0.65rem] font-semibold tracking-[0.11em] text-oro-tinta uppercase">
             {etiqueta}
-            <select className="min-h-11 w-full min-w-0 rounded-sm border border-linea bg-crema px-1 text-sm text-tinta"
-              value={seleccion[i]} onChange={(e) =>
+          </span>
+          {valores.length === 1 ? (
+            <span>{valores[0].texto}</span>
+          ) : (
+            <span className="relative min-w-0">
+              <select aria-label={etiqueta} value={seleccion[i]} onChange={(e) =>
                 seleccionar(seleccion.map((id, j) => i === j ? e.target.value : id))}>
-              {valores.map((v) => <option key={v.id} value={v.id}>{v.texto}</option>)}
-            </select>
-          </label>
-        )
+                {valores.map((v) => <option key={v.id} value={v.id}>{v.texto}</option>)}
+              </select>
+              <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                className="pointer-events-none absolute top-1/2 right-0 size-4 -translate-y-1/2 text-oro-tinta">
+                <path d="m3 6 5 5 5-5" strokeWidth="1.5" />
+              </svg>
+            </span>
+          )}
+        </label>
       ))}
-      <button type="button" className="min-h-11 cursor-pointer rounded-sm border border-oro-tinta text-oro-tinta hover:bg-crema"
+      <button type="button" className="placa placa-oro mt-5 flex min-h-12 w-full cursor-pointer items-center justify-center gap-2.5 bg-negro px-2 font-sans text-xs font-semibold tracking-[0.12em] text-crema uppercase hover:bg-tinta-2"
         onClick={() => incluir({ clave, seleccion, cantidad: 1 })}>
-        + {agregar}
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          strokeWidth="1.5" className="size-5 shrink-0 text-oro">
+          <path d="M5 8h14l1 13H4L5 8ZM9 10V6a3 3 0 0 1 6 0v4" />
+        </svg>
+        {agregar}
       </button>
     </div>
   );

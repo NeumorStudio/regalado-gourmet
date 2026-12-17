@@ -1,0 +1,270 @@
+.modal[data-ficha] {
+  --dorado: #b18b40;
+  --marfil: #fbf8f1;
+  --borde: #ded5c4;
+  --suave: #f7f0df;
+  --acento: #825d17;
+  --secundario: #655f55;
+  --fondo: #fffefa;
+  background: var(--fondo);
+}
+.modal[data-ficha]::backdrop {
+  background: rgb(18 15 10 / 55%);
+  backdrop-filter: blur(4px);
+}
+.modal[data-ficha] .cerrar {
+  color: inherit;
+  font-weight: 400;
+  font-family: var(--font-sans);
+}
+.modal[data-ficha] :is(.opciones, .tarifas) label {
+  border-color: var(--borde);
+}
+.modal[data-ficha] :is(.opciones, .tarifas) label:hover,
+.modal[data-ficha] :is(.opciones, .tarifas) label:has(:checked) {
+  background: var(--suave);
+  color: var(--acento);
+  border-color: var(--dorado);
+}
+.modal[data-ficha] :is(.nota, .datos legend, .datos header p:first-child) {
+  color: var(--acento);
+}
+.modal[data-ficha] :is(.datos legend, .datos header p:first-child) {
+  font-size: .68rem;
+  letter-spacing: .17em;
+}
+.modal[data-ficha] :is(.datos header p:last-child, .cantidad output span, .tarifas label span:nth-of-type(2)) {
+  color: var(--secundario);
+}
+.modal[data-ficha] .tarifas, .modal[data-ficha] .cantidad > div { border-color: var(--borde); }
+.modal[data-ficha] .tarifas input { accent-color: var(--acento); }
+.modal[data-ficha] .comprar { letter-spacing: .16em; }
+.modal[data-ficha] .nota { font-size: .71rem; }
+.modal[data-ficha] .foto { overflow: hidden; }
+
+/* 01 · Ficha clásica, con paspartú y marca sobre la fotografía. */
+.modal[data-ficha=clasica] {
+  --fondo: #fffdf9;
+  width: 990px;
+  outline: 1px solid #c9ab7066;
+  outline-offset: -9px;
+}
+.modal[data-ficha=clasica] .foto::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid #ffedba80;
+}
+.modal[data-ficha=clasica] .opciones label:has(:checked) {
+  box-shadow: inset 0 0 0 2px var(--fondo), inset 0 0 0 3px #ddcaa3;
+}
+.modal[data-ficha=clasica] .cerrar { top: 8px; right: 8px; }
+@media (min-width: 768px) {
+  .modal[data-ficha=clasica] .panel { grid-template-columns: 46% 1fr; }
+  .modal[data-ficha=clasica] .foto::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 8% 30% auto;
+    height: 14%;
+    background: url('/marca/logo.png') center / contain no-repeat;
+    filter: brightness(0) invert(1);
+    opacity: .9;
+  }
+  .modal[data-ficha=clasica] .datos { padding-inline: clamp(24px, 4vw, 52px); }
+  .modal[data-ficha=clasica] .datos header { text-align: center; padding: 0; }
+  .modal[data-ficha=clasica] .datos header::after {
+    content: "";
+    display: block;
+    margin: 18px auto 0;
+    width: 46px;
+    height: 1px;
+    background: var(--dorado);
+  }
+}
+
+/* 02 · Reserva. El nombre se superpone a la imagen. */
+.modal[data-ficha=reserva] {
+  --fondo: #191916;
+  --borde: #474338;
+  --acento: #ecd39a;
+  --secundario: #c8c0b1;
+  --suave: #373124;
+  color: #fffaf0;
+  width: 1000px;
+}
+.modal[data-ficha=reserva] .foto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg,#100e09e8,transparent 68%);
+}
+.modal[data-ficha=reserva] .datos header {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 44%;
+  padding: 36px;
+  color: white;
+}
+.modal[data-ficha=reserva] .datos header h2 { font-size: clamp(2.25rem,3vw,2.85rem); }
+.modal[data-ficha=reserva] .datos header p:last-child { color: #fff8e9; margin-top: 12px; }
+.modal[data-ficha=reserva] .opciones:first-of-type { margin-top: 0; }
+.modal[data-ficha=reserva] .opciones label:has(:checked) {
+  background: #e4c78c;
+  color: #191611;
+}
+.modal[data-ficha=reserva] .tarifas label { border: 0; border-top: 1px solid var(--borde); }
+.modal[data-ficha=reserva] .tarifas input { color-scheme: dark; }
+.modal[data-ficha=reserva] .comprar {
+  background: linear-gradient(110deg,#cba65b,#f4dca6,#d6b66f);
+  color: #18150e;
+  --filete: #5e4519;
+}
+.modal[data-ficha=reserva] .comprar:hover { filter: brightness(1.08); }
+.modal[data-ficha=reserva] .cantidad output { color: var(--acento); }
+.modal[data-ficha=reserva] .cerrar { top: 0; right: 0; }
+
+/* 03 · Panel de compra lateral. */
+.modal[data-ficha=lateral] {
+  margin: 0 0 0 auto;
+  width: 530px;
+  max-height: 100dvh;
+  height: 100dvh;
+  border-radius: 0;
+}
+.modal[data-ficha=lateral]::backdrop { backdrop-filter: none; background: rgb(24 19 10 / 36%); }
+.modal[data-ficha=lateral] .panel {
+  display: block;
+  --margen: clamp(22px, 3vw, 42px);
+}
+.modal[data-ficha=lateral] .datos { padding: var(--margen); }
+.modal[data-ficha=lateral] .foto {
+  position: absolute;
+  top: var(--margen);
+  left: var(--margen);
+  width: 110px;
+  height: 128px;
+  border-radius: 3px;
+}
+.modal[data-ficha=lateral] .datos header {
+  padding: 0 0 24px 132px;
+  min-height: 152px;
+  border-bottom: 1px solid var(--borde);
+}
+.modal[data-ficha=lateral] .opciones label { border-radius: 32px; }
+.modal[data-ficha=lateral] .opciones label:has(:checked) {
+  background: #2a3229;
+  border-color: #2a3229;
+  color: white;
+}
+.modal[data-ficha=lateral] .tarifas { border: 0; }
+.modal[data-ficha=lateral] .tarifas label {
+  border: 1px solid var(--borde);
+  padding: 14px;
+  margin-bottom: 7px;
+  border-radius: 5px;
+}
+.modal[data-ficha=lateral] .tarifas label:has(:checked) { border-color: var(--dorado); }
+.modal[data-ficha=lateral] .cantidad { border-top: 1px solid var(--borde); padding-top: 20px; }
+.modal[data-ficha=lateral] .cantidad > div { border-radius: 32px; }
+.modal[data-ficha=lateral] .comprar { background: #2a3229; border-radius: 32px; }
+.modal[data-ficha=lateral] .comprar:hover { background: #424e40; }
+.modal[data-ficha=lateral] .comprar::before { display: none; }
+
+/* 04 · Comparación de tarifas en columnas. */
+.modal[data-ficha=comparativa] {
+  width: 850px;
+  --fondo: #fbf8f1;
+}
+.modal[data-ficha=comparativa] .panel {
+  padding: 36px;
+  grid-template-columns: 31% minmax(0,1fr);
+  column-gap: 32px;
+}
+.modal[data-ficha=comparativa] .datos { display: contents; }
+.modal[data-ficha=comparativa] .foto {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+}
+.modal[data-ficha=comparativa] :is(.opciones, .datos header) { grid-column: 2; }
+.modal[data-ficha=comparativa] .opciones label { background: white; }
+.modal[data-ficha=comparativa] .opciones label:has(:checked) {
+  color: #fff;
+  background: #765026;
+  border-color: #765026;
+}
+.modal[data-ficha=comparativa] .tarifas {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 12px;
+  border: 0;
+  grid-column: 1/-1;
+  margin-top: 26px;
+}
+.modal[data-ficha=comparativa] .tarifas label {
+  flex-direction: column;
+  text-align: center;
+  gap: 4px;
+  padding: 18px 4px;
+  background: white;
+  border: 1px solid var(--borde);
+  position: relative;
+}
+.modal[data-ficha=comparativa] .tarifas label:has(:checked) {
+  background: #30271f;
+  border-color: #30271f;
+  color: white;
+}
+.modal[data-ficha=comparativa] .tarifas label:has(:checked) span:nth-of-type(2) { color: #e0d2b8; }
+.modal[data-ficha=comparativa] .tarifas label:has(:checked) span:last-child { color: #f1d594; }
+.modal[data-ficha=comparativa] .tarifas label span:last-child { text-align: center; font-size: 1.5rem; margin-top: 6px; min-width: 0; }
+.modal[data-ficha=comparativa] .tarifas input { position: absolute; opacity: 0; pointer-events: none; }
+.modal[data-ficha=comparativa] .nota { grid-column: 1/-1; }
+.modal[data-ficha=comparativa] .cantidad { grid-column: 1/-1; grid-row: 6; width: 53%; }
+.modal[data-ficha=comparativa] .comprar { grid-column: 1/-1; grid-row: 6; justify-self: end; width: 42%; background: #30271f; }
+
+@media (max-width: 767px) {
+  .modal[data-ficha] .opciones { margin-top: 14px; }
+  .modal[data-ficha] .opciones label { font-size: .81rem; padding-inline: 5px; }
+  .modal[data-ficha] .tarifas { margin-top: 16px; }
+  .modal[data-ficha] .datos legend { margin-bottom: 6px; }
+  .modal[data-ficha] .cantidad { margin-top: 14px; }
+  .modal[data-ficha=clasica] .foto::after { inset: 3px; }
+  .modal[data-ficha=clasica] .datos { padding: 24px; }
+  .modal[data-ficha=clasica] .foto { top: 24px; left: 24px; }
+  .modal[data-ficha=reserva] .panel { display: block; }
+  .modal[data-ficha=reserva] .foto { position: relative; inset: auto; width: 100%; height: 185px; }
+  .modal[data-ficha=reserva] .foto img { object-position: center 63%; }
+  .modal[data-ficha=reserva] .foto::after { background: linear-gradient(0deg,#12100cf5,transparent 95%); }
+  .modal[data-ficha=reserva] .datos header {
+    bottom: auto;
+    top: 0;
+    width: 100%;
+    padding: 0 20px 14px;
+    height: 185px;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+  }
+  .modal[data-ficha=reserva] .datos header h2 { font-size: 1.8rem; }
+  .modal[data-ficha=reserva] .datos header p:last-child { margin-top: 4px; font-size: .78rem; }
+  .modal[data-ficha=reserva] .cerrar { background: #17161166; }
+  .modal[data-ficha=lateral] .panel { --margen: 20px; }
+  .modal[data-ficha=lateral] .foto { width: 85px; height: 106px; }
+  .modal[data-ficha=lateral] .datos header { padding: 0 14px 18px 98px; min-height: 124px; }
+  .modal[data-ficha=lateral] .tarifas label { padding: 12px 8px; }
+  .modal[data-ficha=comparativa] .panel { padding: 20px; column-gap: 14px; }
+  .modal[data-ficha=comparativa] .datos header { padding: 0 14px 0 0; }
+  .modal[data-ficha=comparativa] .foto { grid-row: 1; }
+  .modal[data-ficha=comparativa] .datos .opciones { grid-column: 1/-1; }
+  .modal[data-ficha=comparativa] .tarifas { gap: 5px; }
+  .modal[data-ficha=comparativa] .tarifas label { justify-content: end; padding: 12px 2px; font-size: .71rem; }
+  .modal[data-ficha=comparativa] .tarifas label span:last-child { font-size: 1rem; }
+  .modal[data-ficha=comparativa] :is(.cantidad,.comprar) { width: 100%; grid-row: auto; }
+}

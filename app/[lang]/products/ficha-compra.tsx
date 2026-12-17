@@ -1,5 +1,6 @@
 "use client";
 
+import estilos from "./propuestas.module.css";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { Idioma } from "@/lib/contenido";
@@ -64,7 +65,15 @@ export function FichaCompra({ articulo, lang, cerrar, salir, incluir }: Props) {
   ];
   const activo = exportacion ? 2 : cantidad >= minimoMayor ? 1 : 0;
 
-  useEffect(() => { dialogo.current?.showModal(); }, []);
+  useEffect(() => {
+    const ficha = dialogo.current!;
+    // Las alternativas se activan solo al abrir el catálogo con ?ficha=…
+    const propuesta = new URLSearchParams(window.location.search).get("ficha");
+    if (articulo.foto && propuesta && ["clasica", "reserva", "lateral", "comparativa"].includes(propuesta)) {
+      ficha.dataset.ficha = propuesta;
+    }
+    ficha.showModal();
+  }, [articulo.foto]);
 
   function elegir(i: number) {
     exportar(i === 2);
@@ -76,24 +85,24 @@ export function FichaCompra({ articulo, lang, cerrar, salir, incluir }: Props) {
   return (
     <dialog ref={dialogo} aria-labelledby="nombre-producto" onClose={salir}
       onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close(); }}
-      className="m-auto max-h-[94dvh] w-[940px] max-w-[94vw] overscroll-contain rounded-sm bg-white text-tinta shadow-2xl backdrop:bg-negro/65 backdrop:backdrop-blur-sm">
-      <div className="relative grid md:grid-cols-[44%_1fr]">
+      className={`${estilos.modal} m-auto max-h-[94dvh] w-[940px] max-w-[94vw] overscroll-contain rounded-sm bg-white text-tinta shadow-2xl backdrop:bg-negro/65 backdrop:backdrop-blur-sm`}>
+      <div className={`${estilos.panel} relative grid md:grid-cols-[44%_1fr]`}>
         <button type="button" aria-label={cerrar} onClick={() => dialogo.current?.close()}
-          className="absolute top-1 right-1 z-10 size-11 cursor-pointer text-2xl text-tinta-2 hover:text-oro-tinta">×</button>
+          className={`${estilos.cerrar} absolute top-1 right-1 z-10 size-11 cursor-pointer text-2xl text-tinta-2 hover:text-oro-tinta`}>×</button>
         {articulo.foto && (
-          <div className="absolute top-5 left-5 size-20 md:relative md:inset-auto md:h-full md:w-full md:bg-crema">
-            <Image src={articulo.foto} alt="" fill sizes="(min-width: 768px) 415px, 80px"
+          <div className={`${estilos.foto} absolute top-5 left-5 size-20 md:relative md:inset-auto md:h-full md:w-full md:bg-crema`}>
+            <Image src={articulo.foto} alt="" fill sizes="(min-width: 768px) 460px, 180px"
               className="object-cover" />
           </div>
         )}
-        <div className={`min-w-0 p-5 md:p-8 lg:p-10 ${articulo.foto ? "" : "md:col-span-2"}`}>
+        <div className={`${estilos.datos} min-w-0 p-5 md:p-8 lg:p-10 ${articulo.foto ? "" : "md:col-span-2"}`}>
           <header className={`pr-5 ${articulo.foto ? "min-h-20 pl-24 md:min-h-0 md:pl-0" : ""}`}>
             {articulo.antetitulo && <p className="etiqueta">{articulo.antetitulo}</p>}
             <h2 id="nombre-producto" className="mt-1 text-[1.65rem] leading-[1.05] md:text-4xl">{articulo.titulo}</h2>
             {articulo.caracter && <p className="mt-1 font-sans text-sm text-tinta-2">{articulo.caracter}</p>}
           </header>
           {articulo.opciones.map(({ etiqueta, valores }, i) => (
-            <fieldset key={etiqueta} className="mt-5 min-w-0">
+            <fieldset key={etiqueta} className={`${estilos.opciones} mt-5 min-w-0`}>
               <legend className="etiqueta mb-2">{etiqueta}</legend>
               <div className="flex flex-wrap gap-2">
                 {valores.map((v) => (
@@ -106,7 +115,7 @@ export function FichaCompra({ articulo, lang, cerrar, salir, incluir }: Props) {
               </div>
             </fieldset>
           ))}
-          <fieldset className="mt-5 min-w-0 border-b border-linea">
+          <fieldset className={`${estilos.tarifas} mt-5 min-w-0 border-b border-linea`}>
             <legend className="etiqueta mb-2">{t.precio}</legend>
             {tramos.map((tramo, i) => (
               <label key={tramo.nombre} className="flex min-h-12 cursor-pointer items-center gap-2 border-b border-linea px-2 py-2 font-sans text-xs last:border-0 hover:bg-crema has-checked:bg-crema has-focus-visible:outline-2 md:text-sm">
@@ -117,8 +126,8 @@ export function FichaCompra({ articulo, lang, cerrar, salir, incluir }: Props) {
               </label>
             ))}
           </fieldset>
-          <p className="mt-2 font-sans text-xs text-oro-tinta">{t.aviso}</p>
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-2">
+          <p className={`${estilos.nota} mt-2 font-sans text-xs text-oro-tinta`}>{t.aviso}</p>
+          <div className={`${estilos.cantidad} mt-5 flex flex-wrap items-center justify-between gap-2`}>
             <div className="flex items-center border border-linea font-sans text-sm">
               <button type="button" className="size-11 cursor-pointer disabled:opacity-30" disabled={!valida || cantidad <= minimo}
                 onClick={() => cambiar(String(cantidad - 1))}>−</button>
@@ -139,7 +148,7 @@ export function FichaCompra({ articulo, lang, cerrar, salir, incluir }: Props) {
               dialogo.current?.close();
               incluir({ clave: articulo.clave, seleccion, cantidad, exportacion });
             }}
-            className="placa placa-oro mt-4 min-h-13 w-full cursor-pointer bg-negro px-2 font-sans text-xs font-semibold tracking-[0.12em] text-crema uppercase hover:bg-tinta-2 disabled:opacity-50">
+            className={`${estilos.comprar} placa placa-oro mt-4 min-h-13 w-full cursor-pointer bg-negro px-2 font-sans text-xs font-semibold tracking-[0.12em] text-crema uppercase hover:bg-tinta-2 disabled:opacity-50`}>
             {t.agregar}
           </button>
         </div>

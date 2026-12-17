@@ -1,4 +1,4 @@
-import { bloquesDe, CATEGORIAS, CONTACTO, type Idioma, fichasDe, T } from "@/lib/contenido";
+import { bloquesDe, CATEGORIAS, type Idioma, fichasDe, T } from "@/lib/contenido";
 import { Carrito } from "./carrito";
 
 export default function CatalogoCarrito({ children, lang }: { children: React.ReactNode; lang: Idioma }) {
@@ -20,8 +20,7 @@ export default function CatalogoCarrito({ children, lang }: { children: React.Re
     }));
 
   return (
-    <Carrito lang={lang} articulos={articulos} email={CONTACTO.email}
-      cerrar={t.cerrar} solicitar={t.solicitarPrecio}>
+    <Carrito lang={lang} articulos={articulos} cerrar={t.cerrar}>
       {children}
     </Carrito>
   );

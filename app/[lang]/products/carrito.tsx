@@ -1,18 +1,11 @@
 "use client";
 
-import { createContext, useContext, useEffect, useRef, useState } from "react";
-import { FichaCompra, tarifas, minimoExportacion, type Articulo, type Linea } from "./ficha-compra";
+import { createContext, useContext, useEffect, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { FichaCompra } from "./ficha-compra";
+import { textosCarrito, minimoExportacion, type Articulo, type Linea } from "@/lib/ventas";
 import type { Idioma } from "@/lib/contenido";
-
-const textos = {
-  es: ["Carrito", "Añadir", "Quitar", "El carrito está vacío", "Se abrirá tu correo para solicitar precios y disponibilidad. El envío no confirma un pedido."],
-  en: ["Cart", "Add", "Remove", "Your cart is empty", "Your email app will open to request prices and availability. Sending the email does not confirm an order."],
-  nb: ["Handlekurv", "Legg til", "Fjern", "Handlekurven er tom", "E-postappen åpnes for å be om pris og tilgjengelighet. E-posten bekrefter ingen bestilling."],
-  fr: ["Panier", "Ajouter", "Retirer", "Votre panier est vide", "Votre messagerie s’ouvrira pour demander les prix et les disponibilités. L’envoi ne confirme aucune commande."],
-  pt: ["Carrinho", "Adicionar", "Remover", "O carrinho está vazio", "O seu e-mail abrirá para consultar preços e disponibilidade. O envio não confirma a encomenda."],
-  it: ["Carrello", "Aggiungi", "Rimuovi", "Il carrello è vuoto", "Si aprirà la posta per richiedere prezzi e disponibilità. L’invio non conferma un ordine."],
-  de: ["Warenkorb", "Hinzufügen", "Entfernen", "Ihr Warenkorb ist leer", "Ihr E-Mail-Programm öffnet sich zur Anfrage von Preisen und Verfügbarkeit. Der Versand bestätigt keine Bestellung."],
-} satisfies Record<Idioma, string[]>;
 
 const almacenamiento = "gr:carrito:v1";
 const Contexto = createContext<{
@@ -20,10 +13,18 @@ const Contexto = createContext<{
   agregar: string;
   titulo: string;
   total: number;
-  verCarrito: () => void;
+  lang: Idioma;
+  listo: boolean;
+  catalogo: Map<string, Articulo>;
+  lineas: Linea[];
+  cambiar: (linea: Linea, cantidad: number) => void;
 } | null>(null);
 
-function descripcion(catalogo: Map<string, Articulo>, linea: Linea) {
+export function useCarrito() {
+  return useContext(Contexto)!;
+}
+
+export function descripcion(catalogo: Map<string, Articulo>, linea: Linea) {
   const articulo = catalogo.get(linea?.clave);
   if (!articulo || (linea.exportacion && linea.cantidad < minimoExportacion) || !Array.isArray(linea.seleccion) ||
       articulo.opciones.length !== linea.seleccion.length ||
@@ -35,10 +36,9 @@ function descripcion(catalogo: Map<string, Articulo>, linea: Linea) {
 }
 
 export function BotonCarrito({ cerrarMenu }: { cerrarMenu: () => void }) {
-  const { titulo, total, verCarrito } = useContext(Contexto)!;
+  const { titulo, total, lang } = useCarrito();
   return (
-    <button type="button" aria-label={`${titulo} (${total})`} aria-haspopup="dialog"
-      onClick={() => { cerrarMenu(); verCarrito(); }}
+    <Link href={`/${lang}/cart/`} aria-label={`${titulo} (${total})`} onClick={cerrarMenu}
       className="relative ml-auto grid size-11 shrink-0 cursor-pointer place-items-center text-[var(--tinta-nav-fuerte)] hover:text-[var(--tinta-nav-activo)] lg:ml-0">
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
         strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="size-6">
@@ -51,12 +51,12 @@ export function BotonCarrito({ cerrarMenu }: { cerrarMenu: () => void }) {
           {total > 999 ? "999+" : total}
         </span>
       )}
-    </button>
+    </Link>
   );
 }
 
 export function Agregar({ clave }: { clave: string }) {
-  const { abrir, agregar } = useContext(Contexto)!;
+  const { abrir, agregar } = useCarrito();
   return (
     <div className="mt-auto">
       <button type="button" className="placa placa-oro mt-5 flex min-h-12 w-full cursor-pointer items-center justify-center gap-2.5 bg-negro px-2 font-sans text-xs font-semibold tracking-[0.12em] text-crema uppercase hover:bg-tinta-2"
@@ -74,15 +74,14 @@ export function Agregar({ clave }: { clave: string }) {
 type Props = {
   lang: Idioma;
   articulos: Articulo[];
-  email: string;
   cerrar: string;
-  solicitar: string;
   children: React.ReactNode;
 };
 
-export function Carrito({ lang, articulos, email, cerrar, solicitar, children }: Props) {
-  const [titulo, agregar, quitar, vacio, nota] = textos[lang];
-  const dialogo = useRef<HTMLDialogElement>(null);
+export function Carrito({ lang, articulos, cerrar, children }: Props) {
+  const [titulo, agregar] = textosCarrito[lang];
+  const router = useRouter();
+  const [listo, marcarListo] = useState(false);
   const [catalogo] = useState(() => new Map(articulos.map((a) => [a.clave, a])));
   const [producto, mostrar] = useState<Articulo | null>(null);
   const [lineas, actualizar] = useState<Linea[]>([]);
@@ -92,6 +91,7 @@ export function Carrito({ lang, articulos, email, cerrar, solicitar, children }:
       const datos = JSON.parse(localStorage.getItem(almacenamiento) ?? "[]");
       if (Array.isArray(datos)) actualizar(datos.filter((l) => descripcion(catalogo, l)));
     } catch { /* El carrito funciona en memoria si el navegador bloquea el almacenamiento. */ }
+    marcarListo(true);
   }, [catalogo]);
 
   function guardar(nuevas: Linea[]) {
@@ -102,7 +102,7 @@ export function Carrito({ lang, articulos, email, cerrar, solicitar, children }:
   }
 
   function cambiar(linea: Linea, cantidad: number) {
-    if (!Number.isSafeInteger(cantidad)) return;
+    if (!Number.isSafeInteger(cantidad) || (cantidad !== 0 && cantidad < (linea.exportacion ? minimoExportacion : 1))) return;
     guardar(cantidad > 0
       ? lineas.map((l) => l === linea ? { ...l, cantidad } : l)
       : lineas.filter((l) => l !== linea));
@@ -113,55 +113,23 @@ export function Carrito({ lang, articulos, email, cerrar, solicitar, children }:
       l.seleccion.every((v, i) => v === linea.seleccion[i]));
     if (previa) cambiar(previa, previa.cantidad + linea.cantidad);
     else guardar([...lineas, linea]);
-    dialogo.current?.showModal();
+    mostrar(null);
+    router.push(`/${lang}/cart/`);
   }
 
   const total = lineas.reduce((suma, l) => suma + l.cantidad, 0);
-  const destino = (l: Linea) => l.exportacion ? tarifas[lang].exterior : tarifas[lang].pais;
-  const cuerpo = lineas.map((l) => `${l.cantidad} × ${descripcion(catalogo, l)} — ${destino(l)}`).join("\r\n");
-  const correo = `mailto:${email}?subject=${encodeURIComponent(solicitar)}&body=${encodeURIComponent(cuerpo)}`;
 
   return (
     <Contexto.Provider value={{
       agregar, titulo, total,
       abrir: (clave) => mostrar(catalogo.get(clave)!),
-      verCarrito: () => dialogo.current?.showModal(),
+      lang, listo, catalogo, lineas, cambiar,
     }}>
       {children}
       {producto && (
         <FichaCompra articulo={producto} lang={lang} cerrar={cerrar}
           salir={() => mostrar(null)} incluir={incluir} />
       )}
-      <dialog ref={dialogo} aria-labelledby="titulo-carrito"
-        className="m-auto max-h-[85dvh] w-md max-w-[94vw] rounded-sm bg-white p-5 text-tinta backdrop:bg-black/50">
-        <div className="flex items-center justify-between">
-          <h2 id="titulo-carrito" className="text-3xl">{titulo} ({total})</h2>
-          <button type="button" className="size-11 cursor-pointer text-2xl" aria-label={cerrar}
-            onClick={() => dialogo.current?.close()}>×</button>
-        </div>
-        <ul className="divide-y divide-linea">
-          {lineas.map((l) => (
-            <li key={JSON.stringify([l.clave, l.seleccion, l.exportacion])} className="py-4">
-              <p className="etiqueta">{destino(l)}</p>
-              {descripcion(catalogo, l)}
-              <div className="mt-2 flex items-center gap-3 font-sans text-sm">
-                <button className="size-11 cursor-pointer bg-crema disabled:opacity-40"
-                  disabled={l.cantidad <= (l.exportacion ? minimoExportacion : 1)} onClick={() => cambiar(l, l.cantidad - 1)}>−</button>
-                <span aria-live="polite">{l.cantidad}</span>
-                <button className="size-11 cursor-pointer bg-crema" onClick={() => cambiar(l, l.cantidad + 1)}>+</button>
-                <button className="ml-auto min-h-11 cursor-pointer underline" onClick={() => cambiar(l, 0)}>{quitar}</button>
-              </div>
-            </li>
-          ))}
-        </ul>
-        {total ? (
-          <>
-            <p className="border-t border-linea py-4 font-sans text-sm text-tinta-2">{nota}</p>
-            <a href={correo} className="block rounded-sm bg-oro p-3 text-center font-sans font-semibold">{solicitar}</a>
-            <p className="mt-2 text-center font-sans text-xs">{email}</p>
-          </>
-        ) : <p className="py-5">{vacio}</p>}
-      </dialog>
     </Contexto.Provider>
   );
 }

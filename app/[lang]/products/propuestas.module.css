@@ -83,8 +83,8 @@
   }
 }
 
-/* 02 · Reserva. El nombre se superpone a la imagen. */
-.modal[data-ficha=reserva] {
+/* 02 · Reserva. La variante reserva-tarjeta mantiene el encabezado en la ficha. */
+.modal[data-ficha|=reserva] {
   --fondo: #191916;
   --borde: #474338;
   --acento: #ecd39a;
@@ -110,20 +110,20 @@
 .modal[data-ficha=reserva] .datos header h2 { font-size: clamp(2.25rem,3vw,2.85rem); }
 .modal[data-ficha=reserva] .datos header p:last-child { color: #fff8e9; margin-top: 12px; }
 .modal[data-ficha=reserva] .opciones:first-of-type { margin-top: 0; }
-.modal[data-ficha=reserva] .opciones label:has(:checked) {
+.modal[data-ficha|=reserva] .opciones label:has(:checked) {
   background: #e4c78c;
   color: #191611;
 }
-.modal[data-ficha=reserva] .tarifas label { border: 0; border-top: 1px solid var(--borde); }
-.modal[data-ficha=reserva] .tarifas input { color-scheme: dark; }
-.modal[data-ficha=reserva] .comprar {
+.modal[data-ficha|=reserva] .tarifas label { border: 0; border-top: 1px solid var(--borde); }
+.modal[data-ficha|=reserva] .tarifas input { color-scheme: dark; }
+.modal[data-ficha|=reserva] .comprar {
   background: linear-gradient(110deg,#cba65b,#f4dca6,#d6b66f);
   color: #18150e;
   --filete: #5e4519;
 }
-.modal[data-ficha=reserva] .comprar:hover { filter: brightness(1.08); }
-.modal[data-ficha=reserva] .cantidad output { color: var(--acento); }
-.modal[data-ficha=reserva] .cerrar { top: 0; right: 0; }
+.modal[data-ficha|=reserva] .comprar:hover { filter: brightness(1.08); }
+.modal[data-ficha|=reserva] .cantidad output { color: var(--acento); }
+.modal[data-ficha|=reserva] .cerrar { top: 0; right: 0; }
 
 /* 03 · Panel de compra lateral. */
 .modal[data-ficha=lateral] {

@@ -69,7 +69,7 @@ export function FichaCompra({ articulo, lang, cerrar, salir, incluir }: Props) {
     const ficha = dialogo.current!;
     // Las alternativas se activan solo al abrir el catálogo con ?ficha=…
     const propuesta = new URLSearchParams(window.location.search).get("ficha");
-    if (articulo.foto && propuesta && ["clasica", "reserva", "lateral", "comparativa"].includes(propuesta)) {
+    if (articulo.foto && propuesta && ["clasica", "reserva", "reserva-tarjeta", "lateral", "comparativa"].includes(propuesta)) {
       ficha.dataset.ficha = propuesta;
     }
     ficha.showModal();

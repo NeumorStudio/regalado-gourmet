@@ -71,7 +71,10 @@ export function FichaCompra({ articulo, lang, cerrar, formato, salir, incluir }:
           )}
           <div className={`${estilos.tarifas} mt-5 flex items-baseline justify-between gap-2 border-b border-linea pb-3`}>
             <span className="etiqueta">{t.precio}</span>
-            <span className="font-display text-2xl tabular-nums">{euros(lang, precio)}</span>
+            <span className="text-right font-display text-2xl tabular-nums">
+              {euros(lang, precio)}
+              <span className="block font-sans text-xs text-tinta-2">{t.sinIva}</span>
+            </span>
           </div>
           <p className={`${estilos.nota} mt-2 font-sans text-xs text-oro-tinta`}>{t.aviso}</p>
           <div className={`${estilos.cantidad} mt-5 flex flex-wrap items-center justify-between gap-2`}>
@@ -86,7 +89,7 @@ export function FichaCompra({ articulo, lang, cerrar, formato, salir, incluir }:
                 onClick={() => cambiar(String(valida ? cantidad + 1 : 1))}>+</button>
             </div>
             <output className="ml-auto text-right text-xl tabular-nums md:text-2xl">
-              <span className="block font-sans text-xs text-tinta-2">{t.total}</span>
+              <span className="block font-sans text-xs text-tinta-2">{t.total} · {t.sinIva}</span>
               {valida ? euros(lang, precio * cantidad) : "—"}
             </output>
           </div>

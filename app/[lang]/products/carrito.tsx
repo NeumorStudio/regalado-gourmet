@@ -59,7 +59,12 @@ export function Agregar({ clave }: { clave: string }) {
   const precios = [...new Set(venta?.map((v) => v.precio))].sort((a, b) => a - b);
   return (
     <div className="mt-auto">
-      {venta && <p className="mt-3 text-lg tabular-nums">{precios.map((p) => euros(lang, p)).join(" – ")}</p>}
+      {venta && (
+        <p className="mt-3 text-lg tabular-nums">
+          {precios.map((p) => euros(lang, p)).join(" – ")}
+          <span className="block font-sans text-xs text-tinta-2">{tarifas[lang].sinIva}</span>
+        </p>
+      )}
       {!venta?.some((v) => v.stock > 0) ? (
         <p className={`${venta ? "mt-2" : "mt-5"} flex min-h-12 items-center justify-center border border-linea px-2 text-center font-sans text-xs text-tinta-2`}>
           {tarifas[lang].agotado}

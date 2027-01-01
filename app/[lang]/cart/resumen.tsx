@@ -59,11 +59,19 @@ export default function Resumen({ email }: { email: string }) {
     return { linea, articulo, variante: articulo.venta.find((v) => v.id === linea.variante)! };
   });
   const importe = detalle.reduce((s, d) => s + d.variante.precio * d.linea.cantidad, 0);
-  const portes = importe > envioGratisDesde ? 0 : gastosEnvio;
+  // Un solo redondeo por tipo de IVA, como en una factura.
+  const impuestos = [...new Set(detalle.map((d) => d.articulo.iva))].sort((a, b) => a - b).map((tipo) => ({
+    nombre: `${t.iva} ${new Intl.NumberFormat(lang, { style: "percent" }).format(tipo / 100)}`,
+    cuota: Math.round(detalle.reduce((s, d) =>
+      d.articulo.iva === tipo ? s + d.variante.precio * d.linea.cantidad : s, 0) * tipo / 100),
+  }));
+  const conIva = impuestos.reduce((s, i) => s + i.cuota, importe);
+  const portes = conIva > envioGratisDesde ? 0 : gastosEnvio;
   const textoEnvio = portes ? precio(portes) : t.gratis;
   const cuerpo = [...detalle.map(({ linea, variante }) =>
     `${linea.cantidad} × ${descripcion(catalogo, linea)} — ${precio(variante.precio * linea.cantidad)}`),
-    "", `${envio}: ${textoEnvio}`, `${t.total}: ${precio(importe + portes)}`].join("\r\n");
+    "", `${productos} (${t.sinIva}): ${precio(importe)}`, ...impuestos.map((i) => `${i.nombre}: ${precio(i.cuota)}`),
+    `${envio}: ${textoEnvio}`, `${t.total}: ${precio(conIva + portes)}`].join("\r\n");
   const correo = `mailto:${email}?subject=${encodeURIComponent(t.pedir)}&body=${encodeURIComponent(cuerpo)}`;
   const ruta = `/${lang}/products/`;
 
@@ -92,7 +100,7 @@ export default function Resumen({ email }: { email: string }) {
           <div className="min-w-0">
             <div className="flex items-center justify-between border-b border-tinta pb-4">
               <h2 className="etiqueta">{productos} ({total} {t.unidad})</h2>
-              <span className="etiqueta">{t.total}</span>
+              <span className="etiqueta text-right">{t.total} · {t.sinIva}</span>
             </div>
             <ul className="divide-y divide-linea border-b border-linea">
               {detalle.map(({ linea, articulo: a, variante }) => {
@@ -134,9 +142,12 @@ export default function Resumen({ email }: { email: string }) {
               <h2 className="text-3xl leading-tight text-oro">{resumen}</h2>
               <dl className="mt-6 grid gap-4 font-sans text-sm tabular-nums">
                 <div className="flex justify-between gap-3"><dt>{productos} ({total})</dt><dd>{precio(importe)}</dd></div>
+                {impuestos.map((i) => (
+                  <div key={i.nombre} className="flex justify-between gap-3"><dt>{i.nombre}</dt><dd>{precio(i.cuota)}</dd></div>
+                ))}
                 <div className="flex justify-between gap-3"><dt>{envio}</dt><dd>{textoEnvio}</dd></div>
                 <div className="flex flex-wrap items-baseline justify-between gap-2 border-t border-oro/35 pt-5 font-display">
-                  <dt className="text-base">{estimado}</dt><dd className="text-2xl" aria-live="polite">{precio(importe + portes)}</dd>
+                  <dt className="text-base">{estimado}</dt><dd className="text-2xl" aria-live="polite">{precio(conIva + portes)}</dd>
                 </div>
               </dl>
               <p className="mt-2 font-sans text-xs text-oro">{t.aviso}</p>

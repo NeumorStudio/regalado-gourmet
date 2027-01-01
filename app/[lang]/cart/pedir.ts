@@ -15,6 +15,8 @@ export type Solicitud = {
   id: string;
   lang: string;
   cliente: Cliente;
+  /** País del prefijo del teléfono, en código ISO. */
+  prefijo: string;
   lineas: Linea[];
   /** El total que ha visto el cliente, en céntimos. Si ya no es ese, no se guarda. */
   total: number;
@@ -34,7 +36,7 @@ function limpiar(s: Solicitud): Solicitud | null {
   if (!Number.isSafeInteger(s.total) || !Array.isArray(s.lineas) || !s.lineas.length || s.lineas.length > 50) return null;
   const lineas = s.lineas.map((l) => ({ clave: String(l?.clave), variante: String(l?.variante), cantidad: l?.cantidad }));
   if (lineas.some((l) => !Number.isSafeInteger(l.cantidad) || l.cantidad < 1 || l.cantidad > 10000)) return null;
-  return { ...s, lineas, cliente: limpiarCliente(s.cliente) };
+  return { ...s, prefijo: String(s.prefijo), lineas, cliente: limpiarCliente(s.cliente) };
 }
 
 export async function pedir(solicitud: Solicitud): Promise<Respuesta> {
@@ -42,8 +44,8 @@ export async function pedir(solicitud: Solicitud): Promise<Respuesta> {
   if (!s || s.web) return { error: "datos" };
   const campos = revisarCliente(s.cliente);
   if (!campos.pais && !seEnviaA(s.cliente.pais)) campos.pais = "raro";
-  const telefono = telefonoInternacional(s.cliente.telefono, s.cliente.pais);
-  if (!telefono && !campos.telefono && !campos.pais) campos.telefono = "telefono";
+  const telefono = telefonoInternacional(s.cliente.telefono, s.prefijo);
+  if (!telefono && !campos.telefono) campos.telefono = "telefono";
   if (!telefono || Object.keys(campos).length) return { error: "datos", campos };
   // Edu lee el país en español y el teléfono listo para marcar.
   const cliente: Cliente = { ...s.cliente, telefono, pais: nombrePais(s.cliente.pais, "es") };

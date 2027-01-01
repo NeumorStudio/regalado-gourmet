@@ -52,7 +52,7 @@ function Cantidad({ linea, nombre }: { linea: Linea; nombre: string }) {
   );
 }
 
-export default function Resumen({ email, paises }: { email: string; paises: Pais[] }) {
+export default function Resumen({ email, paises, prefijos }: { email: string; paises: Pais[]; prefijos: Pais[] }) {
   const { lang, catalogo, lineas, total, cambiar, vaciar, listo } = useCarrito();
   const [enviando, marcarEnviando] = useState(false);
   // Aquí y no en el formulario: si se agota lo único que había, el formulario desaparece.
@@ -160,7 +160,7 @@ export default function Resumen({ email, paises }: { email: string; paises: Pais
                 );
               })}
             </ul>
-            <Formulario lang={lang} paises={paises} lineas={lineas} total={conIva + portes} correo={correo}
+            <Formulario lang={lang} paises={paises} prefijos={prefijos} lineas={lineas} total={conIva + portes} correo={correo}
               error={error} avisar={avisar} enviando={marcarEnviando}
               hecho={(numero, email) => { recibir({ numero, email }); vaciar(); }} />
           </div>

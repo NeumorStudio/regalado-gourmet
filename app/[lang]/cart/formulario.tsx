@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, useTransition } from "react";
-import { CAMPOS, esOpcional, limpiarCliente, revisarCliente, type Errores } from "@/lib/cliente";
+import { CAMPOS, esOpcional, limpiarCliente, revisarCliente, separarPrefijo, type Errores } from "@/lib/cliente";
 import type { Idioma } from "@/lib/contenido";
 import type { Pais } from "@/lib/paises";
 import type { Linea } from "@/lib/ventas";
@@ -10,14 +10,15 @@ import { pedir, type Respuesta } from "./pedir";
 import { textosPedido } from "./textos-pedido";
 
 export const ID_FORMULARIO = "pedido";
-/** El país que sale marcado en cada idioma, si se envía allí y hay más de uno. */
-const PAIS: Record<Idioma, string> = { es: "ES", en: "", nb: "NO", fr: "FR", pt: "PT", it: "IT", de: "DE" };
+/** El país que sale marcado en cada idioma: el de envío, si se envía allí, y el del teléfono. */
+const PAIS: Record<Idioma, string> = { es: "ES", en: "ES", nb: "NO", fr: "FR", pt: "PT", it: "IT", de: "DE" };
 
 export type Fallo = Extract<Respuesta, { error: string }>["error"] | null;
 
 type Props = {
   lang: Idioma;
   paises: Pais[];
+  prefijos: Pais[];
   lineas: Linea[];
   total: number;
   /** Correo ya redactado, por si el envío falla. */
@@ -28,11 +29,12 @@ type Props = {
   hecho: (numero: number, email: string) => void;
 };
 
-export function Formulario({ lang, paises, lineas, total, correo, error, avisar, enviando, hecho }: Props) {
+export function Formulario({ lang, paises, prefijos, lineas, total, correo, error, avisar, enviando, hecho }: Props) {
   const t = textosPedido[lang];
   const [pendiente, empezar] = useTransition();
   const [pais, elegirPais] = useState(() =>
     paises.length === 1 ? paises[0].codigo : paises.find((p) => p.codigo === PAIS[lang])?.codigo ?? "");
+  const [prefijo, elegirPrefijo] = useState(PAIS[lang]);
   const [errores, marcar] = useState<Errores>({});
   // Mismo carrito, mismo identificador: reintentar no crea otro pedido.
   const intento = useRef({ carrito: "", id: "" });
@@ -65,7 +67,7 @@ export function Formulario({ lang, paises, lineas, total, correo, error, avisar,
     empezar(async () => {
       let r: Respuesta;
       try {
-        r = await pedir({ id: intento.current.id, lang, cliente, lineas, total, web: String(datos.get("web") ?? "") });
+        r = await pedir({ id: intento.current.id, lang, cliente, prefijo, lineas, total, web: String(datos.get("web") ?? "") });
       } catch {
         r = { error: "fallo" };
       }
@@ -104,13 +106,26 @@ export function Formulario({ lang, paises, lineas, total, correo, error, avisar,
                   </select>
                 ) : nombre === "telefono" ? (
                   <div className="flex items-center gap-2">
-                    <span className="min-w-10 shrink-0 text-base text-tinta-2 tabular-nums">{paises.find((p) => p.codigo === pais)?.prefijo}</span>
-                    <input type={tipo} maxLength={max} {...comun} />
+                    {/* Cerrado se ve solo el prefijo; al abrirlo, la lista de países. */}
+                    <div className="relative shrink-0 rounded-sm border border-linea bg-white focus-within:outline-2 focus-within:outline-oro">
+                      <span aria-hidden className="flex items-center gap-1.5 px-3 py-2.5 text-base tabular-nums">
+                        {prefijos.find((p) => p.codigo === prefijo)?.prefijo}<span className="text-xs text-tinta-2">▾</span>
+                      </span>
+                      <select aria-label={t.prefijo} value={prefijo} autoComplete="tel-country-code"
+                        onChange={(e) => { elegirPrefijo(e.target.value); marcar({ ...errores, telefono: undefined }); }}
+                        className="absolute inset-0 w-full cursor-pointer text-base opacity-0">
+                        {prefijos.map((p) => <option key={p.codigo} value={p.codigo}>{p.nombre} ({p.prefijo})</option>)}
+                      </select>
+                    </div>
+                    <input type={tipo} maxLength={max} {...comun} onBlur={(e) => {
+                      const r = separarPrefijo(e.target.value, prefijos);
+                      if (!r) return;
+                      elegirPrefijo(r.codigo);
+                      e.target.value = r.telefono;
+                    }} />
                   </div>
                 ) : <input type={tipo} maxLength={max} {...comun} />}
-              {nombre === "pais" && paises.length < 6 && (
-                <p className="mt-1.5 text-xs text-tinta-2">{t.enviamos}: {paises.map((p) => p.nombre).join(", ")}.</p>
-              )}
+              {nombre === "pais" && <p className="mt-1.5 text-xs text-tinta-2">{t.enviamos}</p>}
               {error && <p id={`${id}-error`} className="mt-1.5 text-xs text-red-700">{t.campos[error]}</p>}
             </div>
           );

@@ -10,7 +10,7 @@ type Fila = {
 export const ETIQUETA_PRECIOS = "precios";
 
 /**
- * Precio (sin IVA), tipo de IVA y stock de lo que está a la venta, desde Supabase.
+ * Precio (con IVA), tipo de IVA y stock de lo que está a la venta, desde Supabase.
  * Pasado un minuto, la siguiente visita pide los datos nuevos y la que viene detrás ya los ve.
  *
  * Si la base no responde se lanza el error a propósito: Next sigue sirviendo la

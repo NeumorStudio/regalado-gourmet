@@ -15,17 +15,14 @@ export type Articulo = {
 };
 export type Linea = { clave: string; variante: string; cantidad: number };
 
-/** El precio que ve el cliente, en céntimos. En la base se guarda sin IVA; se redondea por unidad
- *  para que dos unidades cuesten justo el doble. `crear_pedido` hace la misma cuenta. */
-export const conIva = (precio: number, iva: number) => Math.round(precio * (100 + iva) / 100);
-
 /** En céntimos. Si los productos con IVA superan `envioGratisDesde` el envío no se
  *  cobra; si no, cuesta `gastosEnvio`, sin IVA añadido. Los dos importes salen también en `aviso`. */
 export const envioGratisDesde = 5000;
 export const gastosEnvio = 550;
 
 /** El desglose de un carrito, en céntimos. `precio` lleva el IVA: `cuota` es la parte de `productos`
- *  que es IVA, no se suma. Un solo redondeo por tipo, como en una factura. */
+ *  que es IVA, no se suma. Un solo redondeo por tipo, como en una factura.
+ *  `crear_pedido` hace la misma cuenta. */
 export function cuentas(lineas: { precio: number; iva: number; cantidad: number }[]) {
   const productos = lineas.reduce((s, l) => s + l.precio * l.cantidad, 0);
   const impuestos = [...new Set(lineas.map((l) => l.iva))].sort((a, b) => a - b).map((tipo) => ({

@@ -100,8 +100,8 @@ export function enIdioma(m: Multi, lang: Idioma): string {
  */
 /** Formatos que se venden online. `id` es la clave de la variante en la base,
  *  que es la que da precio, IVA y stock (`lib/precios.ts`). Una ficha sin
- *  `venta` es solo catálogo. */
-export type Venta = { id: string; texto: string | Multi };
+ *  `venta` es solo catálogo. `etiqueta` lleva lo que cambia de un formato a otro. */
+export type Venta = { id: string; texto: string | Multi; etiqueta?: Partial<Etiqueta> };
 export type Grupo = {
   venta?: Venta[];
   etiqueta?: Etiqueta;
@@ -254,7 +254,7 @@ export type Ficha = {
   caracter: string;
   foto: string;
   formatos: { forma: Formato["forma"]; valores: { id: string; texto: string }[] }[];
-  venta?: { id: string; texto: string }[];
+  venta?: { id: string; texto: string; info?: InfoProducto }[];
   info?: InfoProducto;
 };
 
@@ -277,9 +277,11 @@ function aFicha(g: Grupo, fotoRespaldo: string, lang: Idioma): Ficha {
     // si la ficha no fija foto se queda con la de su primera fila
     foto: g.foto || fotoRespaldo,
     info: g.etiqueta && infoProducto(g.etiqueta, lang),
-    venta: g.venta?.map((v) => ({
-      ...v,
-      texto: typeof v.texto === "string" ? v.texto : enIdioma(v.texto, lang),
+    venta: g.venta?.map(({ id, texto, etiqueta }) => ({
+      id,
+      texto: typeof texto === "string" ? texto : enIdioma(texto, lang),
+      // Cuando la etiqueta cambia con el formato, lo suyo completa lo común.
+      info: etiqueta && infoProducto({ ...g.etiqueta, ...etiqueta }, lang),
     })),
     formatos: (g.formatos ?? []).map((f) => ({
       forma: f.forma,

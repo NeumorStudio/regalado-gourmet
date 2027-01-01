@@ -23,7 +23,7 @@ export function FichaCompra({ articulo, lang, cerrar, formato, salir, incluir, l
   const [variante, elegirVariante] = useState(() => articulo.venta.find((v) => v.stock > 0)!.id);
   const [valor, cambiar] = useState("1");
   const t = tarifas[lang];
-  const { precio, stock } = articulo.venta.find((v) => v.id === variante)!;
+  const { precio, stock, info = articulo.info } = articulo.venta.find((v) => v.id === variante)!;
   const cantidad = Number(valor);
   // Lo que ya está en el carrito también cuenta.
   const puestas = lineas.find((l) => l.clave === articulo.clave && l.variante === variante)?.cantidad ?? 0;
@@ -108,10 +108,10 @@ export function FichaCompra({ articulo, lang, cerrar, formato, salir, incluir, l
             className={`${estilos.comprar} placa placa-oro max-md:sticky! max-md:bottom-3 max-md:z-10 max-md:shadow-[0_0_0_12px_var(--fondo,white)] mt-4 min-h-13 w-full cursor-pointer bg-negro px-2 font-sans text-xs font-semibold tracking-[0.12em] text-crema uppercase hover:bg-tinta-2 disabled:opacity-50`}>
             {t.agregar}
           </button>
-          {articulo.info && (
+          {info && (
             <details className="mt-3 border-t border-linea">
-              <summary className="etiqueta min-h-11 cursor-pointer py-3">{articulo.info.titulo}</summary>
-              <DatosProducto info={articulo.info} />
+              <summary className="etiqueta min-h-11 cursor-pointer py-3">{info.titulo}</summary>
+              <DatosProducto info={info} />
             </details>
           )}
         </div>

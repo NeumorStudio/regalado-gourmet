@@ -1318,7 +1318,21 @@
    "venta": [
     {
      "id": "Gran Reserva / 230 g",
-     "texto": "Gran Reserva · 230 g"
+     "texto": "Gran Reserva · 230 g",
+     "etiqueta": {
+      "neto": "230 g",
+      "nutricion": {
+       "por": "100 g",
+       "kj": "1916",
+       "kcal": "460",
+       "grasas": "39",
+       "saturadas": "29",
+       "hidratos": "<0.5",
+       "azucares": "<0.5",
+       "proteinas": "27",
+       "sal": "1.7"
+      }
+     }
     },
     {
      "id": "Curado / 240 g",
@@ -1330,9 +1344,72 @@
       "pt": "Curado · 240 g",
       "it": "Stagionato · 240 g",
       "de": "Gereift · 240 g"
+     },
+     "etiqueta": {
+      "neto": "240 g",
+      "nutricion": {
+       "por": "100 g",
+       "kj": "1863",
+       "kcal": "450",
+       "grasas": "38",
+       "saturadas": "28",
+       "hidratos": "<0.5",
+       "azucares": "<0.5",
+       "proteinas": "25",
+       "sal": "1.6"
+      }
      }
     }
-   ]
+   ],
+   "etiqueta": {
+    "nombre": {
+     "es": "Queso Manchego D.O.P. artesano, elaborado con leche cruda de oveja manchega. Corteza natural.",
+     "en": "Artisan Manchego cheese PDO, made with raw milk from Manchega sheep. Natural rind.",
+     "nb": "Håndverksprodusert manchego-ost med BOB, laget av upasteurisert melk fra manchega-sau. Naturlig skorpe.",
+     "fr": "Fromage Manchego artisanal AOP, au lait cru de brebis manchega. Croûte naturelle.",
+     "pt": "Queijo Manchego DOP artesanal, elaborado com leite cru de ovelha manchega. Casca natural.",
+     "it": "Formaggio Manchego DOP artigianale, prodotto con latte crudo di pecora manchega. Crosta naturale.",
+     "de": "Handwerklich hergestellter Manchego-Käse g. U. aus Rohmilch vom Manchega-Schaf. Naturrinde."
+    },
+    "ingredientes": {
+     "es": "LECHE DE OVEJA (98,32 %), sal (1,56 %), fermentos lácticos (0,06 %) y cuajo (0,06 %).",
+     "en": "SHEEP’S MILK (98.32%), salt (1.56%), lactic cultures (0.06%) and rennet (0.06%).",
+     "nb": "SAUEMELK (98,32 %), salt (1,56 %), melkesyrekultur (0,06 %) og løpe (0,06 %).",
+     "fr": "LAIT DE BREBIS (98,32 %), sel (1,56 %), ferments lactiques (0,06 %) et présure (0,06 %).",
+     "pt": "LEITE DE OVELHA (98,32 %), sal (1,56 %), fermentos lácteos (0,06 %) e coalho (0,06 %).",
+     "it": "LATTE DI PECORA (98,32 %), sale (1,56 %), fermenti lattici (0,06 %) e caglio (0,06 %).",
+     "de": "SCHAFMILCH (98,32 %), Salz (1,56 %), Milchsäurekulturen (0,06 %) und Lab (0,06 %)."
+    },
+    "alergenos": {
+     "es": "Contiene leche. Sin lactosa, según el elaborador.",
+     "en": "Contains milk. Lactose-free, according to the producer.",
+     "nb": "Inneholder melk. Laktosefri, ifølge produsenten.",
+     "fr": "Contient du lait. Sans lactose, selon le producteur.",
+     "pt": "Contém leite. Sem lactose, segundo o produtor.",
+     "it": "Contiene latte. Senza lattosio, secondo il produttore.",
+     "de": "Enthält Milch. Laktosefrei laut Hersteller."
+    },
+    "denominacion": "D.O.P. Queso Manchego",
+    "conservacion": {
+     "es": "Refrigerado, entre 0 y 10 °C. Se recomienda no mantenerlo más de 2 horas sin refrigeración.",
+     "en": "Refrigerated, between 0 and 10 °C. We recommend not keeping it unrefrigerated for more than 2 hours.",
+     "nb": "I kjøleskap, mellom 0 og 10 °C. Bør ikke stå mer enn 2 timer uten kjøling.",
+     "fr": "Au réfrigérateur, entre 0 et 10 °C. Il est recommandé de ne pas le laisser plus de 2 heures hors du réfrigérateur.",
+     "pt": "Refrigerado, entre 0 e 10 °C. Recomenda-se não o manter mais de 2 horas sem refrigeração.",
+     "it": "In frigorifero, tra 0 e 10 °C. Si consiglia di non tenerlo più di 2 ore fuori dal frigorifero.",
+     "de": "Gekühlt bei 0 bis 10 °C. Nicht länger als 2 Stunden ungekühlt aufbewahren."
+    },
+    "origen": {
+     "es": "España",
+     "en": "Spain",
+     "nb": "Spania",
+     "fr": "Espagne",
+     "pt": "Espanha",
+     "it": "Spagna",
+     "de": "Spanien"
+    },
+    "productor": "Dehesa de Los Llanos S.L., Ctra. de Peñas de San Pedro km 5,5, 02080 Albacete"
+   }
   },
   {
    "slug": "manchego-estuche",

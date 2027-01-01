@@ -8,9 +8,10 @@ export type Articulo = {
   caracter: string;
   foto: string;
   /** `precio` en céntimos y con IVA. Con `stock` 0 se ve el precio pero no se puede comprar. */
-  venta: { id: string; texto: string; precio: number; stock: number }[];
+  venta: { id: string; texto: string; precio: number; stock: number; info?: InfoProducto }[];
   /** Tipo de IVA en %. */
   iva: number;
+  /** La etiqueta común; la de una variante, si la tiene, va en `venta`. */
   info?: InfoProducto;
 };
 export type Linea = { clave: string; variante: string; cantidad: number };

@@ -4159,7 +4159,7 @@
   {
    "slug": "pate-txuleton",
    "categoria": "otros-productos-salsas",
-   "foto": "",
+   "foto": "/productos/pate-txuleton.jpg",
    "antetitulo": "",
    "titulo": {
     "es": "Paté de txuletón con foie gras",
@@ -4353,7 +4353,7 @@
   {
    "slug": "mermelada-pimiento",
    "categoria": "otros-productos-salsas",
-   "foto": "",
+   "foto": "/productos/mermelada-pimiento.jpg",
    "antetitulo": "",
    "titulo": {
     "es": "Mermelada de pimiento dulce",
@@ -4605,7 +4605,7 @@
   {
    "slug": "mermelada-frutos-rojos",
    "categoria": "otros-productos-salsas",
-   "foto": "",
+   "foto": "/productos/mermelada-frutos-rojos.jpg",
    "antetitulo": "",
    "titulo": {
     "es": "Mermelada de frutos rojos",
@@ -4689,7 +4689,7 @@
   {
    "slug": "mermelada-mango",
    "categoria": "otros-productos-salsas",
-   "foto": "",
+   "foto": "/productos/mermelada-mango.jpg",
    "antetitulo": "",
    "titulo": {
     "es": "Mermelada de mango",

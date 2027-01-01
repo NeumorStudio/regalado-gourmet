@@ -170,7 +170,7 @@ export default function Resumen({ email, paises, prefijos }: { email: string; pa
                   <dt className="text-base">{estimado}</dt><dd className="text-2xl" aria-live="polite">{precio(aPagar)}</dd>
                 </div>
               </dl>
-              <p className="mt-2 font-sans text-xs text-oro">{t.aviso}<br />{t.entrega}</p>
+              <p className="mt-2 font-sans text-xs text-oro">{t.aviso}<br />{t.entrega}<br /><Link href={`/${lang}/contact/`} className="underline underline-offset-2">{t.exportar}</Link></p>
               <button type="submit" form={ID_FORMULARIO} disabled={enviando}
                 className="placa oro-lamina mt-7 block w-full cursor-pointer px-3 py-4 text-center font-sans text-xs font-semibold tracking-widest text-negro uppercase disabled:cursor-default disabled:opacity-60">
                 {enviando ? p.enviando : <>{t.pedir} <span aria-hidden>→</span></>}

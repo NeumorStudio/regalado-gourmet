@@ -2,6 +2,7 @@
 
 import estilos from "./propuestas.module.css";
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { Idioma } from "@/lib/contenido";
 
@@ -80,7 +81,7 @@ export function FichaCompra({ articulo, lang, cerrar, formato, salir, incluir, l
               <span className="block font-sans text-xs text-tinta-2">{t.conIva}</span>
             </span>
           </div>
-          <p className={`${estilos.nota} mt-2 font-sans text-xs text-oro-tinta`}>{t.aviso}<br />{t.entrega}</p>
+          <p className={`${estilos.nota} mt-2 font-sans text-xs text-oro-tinta`}>{t.aviso}<br />{t.entrega}<br /><Link href={`/${lang}/contact/`} className="underline underline-offset-2">{t.exportar}</Link></p>
           <div className={`${estilos.cantidad} mt-5 flex flex-wrap items-center justify-between gap-2`}>
             <div className="flex items-center border border-linea font-sans text-sm">
               <button type="button" className="size-11 cursor-pointer disabled:opacity-30" disabled={!valida || cantidad <= 1}

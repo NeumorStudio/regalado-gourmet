@@ -2,9 +2,9 @@
 
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { FichaCompra } from "./ficha-compra";
-import { textosCarrito, tarifas, euros, type Articulo, type Linea } from "@/lib/ventas";
+import { textosAviso, textosCarrito, tarifas, euros, type Articulo, type Linea } from "@/lib/ventas";
 import type { Idioma } from "@/lib/contenido";
 
 const almacenamiento = "gr:carrito:v2";
@@ -99,11 +99,12 @@ type Props = {
 
 export function Carrito({ lang, articulos, cerrar, formato, children }: Props) {
   const [titulo, agregar] = textosCarrito[lang];
-  const router = useRouter();
+  const [enAviso, enlaceAviso] = textosAviso[lang];
   const pagina = usePathname();
   const [listo, marcarListo] = useState(false);
   const catalogo = useMemo(() => new Map(articulos.map((a) => [a.clave, a])), [articulos]);
   const [producto, mostrar] = useState<Articulo | null>(null);
+  const [anadido, avisar] = useState<Linea | null>(null);
   const [guardadas, actualizar] = useState<Linea[]>([]);
   const lineas = useMemo(() => ajustar(catalogo, guardadas), [catalogo, guardadas]);
 
@@ -116,7 +117,16 @@ export function Carrito({ lang, articulos, cerrar, formato, children }: Props) {
   }, []);
 
   // La ficha vive en la plantilla común: sin esto seguiría abierta al ir a otra página.
-  useEffect(() => mostrar(null), [pagina]);
+  useEffect(() => {
+    mostrar(null);
+    avisar(null);
+  }, [pagina]);
+
+  useEffect(() => {
+    if (!anadido) return;
+    const reloj = setTimeout(() => avisar(null), 7000);
+    return () => clearTimeout(reloj);
+  }, [anadido]);
 
   function guardar(nuevas: Linea[]) {
     actualizar(nuevas);
@@ -138,7 +148,7 @@ export function Carrito({ lang, articulos, cerrar, formato, children }: Props) {
     if (previa) cambiar(previa, Math.min(stock, previa.cantidad + linea.cantidad));
     else guardar([...lineas, linea]);
     mostrar(null);
-    router.push(`/${lang}/cart/`);
+    avisar(linea);
   }
 
   const total = lineas.reduce((suma, l) => suma + l.cantidad, 0);
@@ -154,6 +164,20 @@ export function Carrito({ lang, articulos, cerrar, formato, children }: Props) {
         <FichaCompra articulo={producto} lang={lang} cerrar={cerrar} formato={formato}
           salir={() => mostrar(null)} incluir={incluir} lineas={lineas} />
       )}
+      {/* Siempre en la página, aunque vacío: así los lectores de pantalla leen el aviso al aparecer. */}
+      <div role="status" className="pointer-events-none fixed inset-x-4 bottom-4 z-40 flex justify-center sm:inset-x-6 sm:bottom-6 sm:justify-end">
+        {anadido && (
+          <div className="entra pointer-events-auto flex w-full max-w-md items-center justify-between gap-5 rounded-sm bg-negro py-3 pr-3 pl-5 font-sans text-sm text-crema shadow-2xl">
+            <p className="min-w-0">
+              <span className="block font-semibold text-oro">{enAviso}</span>
+              <span className="block truncate text-xs">{catalogo.get(anadido.clave)?.titulo}</span>
+            </p>
+            <Link href={`/${lang}/cart/`} className="flex min-h-11 shrink-0 items-center px-3 text-xs font-semibold underline underline-offset-4 hover:text-oro">
+              {enlaceAviso}
+            </Link>
+          </div>
+        )}
+      </div>
     </Contexto.Provider>
   );
 }

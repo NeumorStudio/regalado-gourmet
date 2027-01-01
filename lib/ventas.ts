@@ -70,6 +70,17 @@ const textosQuedan: Record<Idioma, [una: string, varias: string, carrito: string
   de: ["Nur noch 1 Stück verfügbar", "Nur noch # Stück verfügbar", "In Ihrem Warenkorb"],
 };
 
+/** Aviso al añadir un producto y enlace al carrito. */
+export const textosAviso: Record<Idioma, [string, string]> = {
+  es: ["Añadido al carrito", "Ver carrito"],
+  en: ["Added to your cart", "View cart"],
+  nb: ["Lagt i handlekurven", "Se handlekurven"],
+  fr: ["Ajouté au panier", "Voir le panier"],
+  pt: ["Adicionado ao carrinho", "Ver carrinho"],
+  it: ["Aggiunto al carrello", "Vedi il carrello"],
+  de: ["In den Warenkorb gelegt", "Warenkorb ansehen"],
+};
+
 export const textosCarrito = {
   es: ["Carrito", "Añadir", "Quitar", "El carrito está vacío"],
   en: ["Cart", "Add", "Remove", "Your cart is empty"],

@@ -10,7 +10,7 @@ import { pedir, type Respuesta } from "./pedir";
 import { textosPedido } from "./textos-pedido";
 
 export const ID_FORMULARIO = "pedido";
-/** El país que sale marcado en cada idioma. En inglés puede ser cualquiera. */
+/** El país que sale marcado en cada idioma, si se envía allí y hay más de uno. */
 const PAIS: Record<Idioma, string> = { es: "ES", en: "", nb: "NO", fr: "FR", pt: "PT", it: "IT", de: "DE" };
 
 export type Fallo = Extract<Respuesta, { error: string }>["error"] | null;
@@ -31,7 +31,8 @@ type Props = {
 export function Formulario({ lang, paises, lineas, total, correo, error, avisar, enviando, hecho }: Props) {
   const t = textosPedido[lang];
   const [pendiente, empezar] = useTransition();
-  const [pais, elegirPais] = useState(PAIS[lang]);
+  const [pais, elegirPais] = useState(() =>
+    paises.length === 1 ? paises[0].codigo : paises.find((p) => p.codigo === PAIS[lang])?.codigo ?? "");
   const [errores, marcar] = useState<Errores>({});
   // Mismo carrito, mismo identificador: reintentar no crea otro pedido.
   const intento = useRef({ carrito: "", id: "" });
@@ -107,6 +108,9 @@ export function Formulario({ lang, paises, lineas, total, correo, error, avisar,
                     <input type={tipo} maxLength={max} {...comun} />
                   </div>
                 ) : <input type={tipo} maxLength={max} {...comun} />}
+              {nombre === "pais" && paises.length < 6 && (
+                <p className="mt-1.5 text-xs text-tinta-2">{t.enviamos}: {paises.map((p) => p.nombre).join(", ")}.</p>
+              )}
               {error && <p id={`${id}-error`} className="mt-1.5 text-xs text-red-700">{t.campos[error]}</p>}
             </div>
           );

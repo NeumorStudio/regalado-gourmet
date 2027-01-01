@@ -9,7 +9,7 @@ const es = {
   recibido: "Hemos recibido tu pedido", numero: "Número de pedido", siguiente: "Te escribiremos para confirmarlo a",
   porCorreo: "Enviar el pedido por correo",
   agotado: "Lo que habías elegido se acaba de agotar.",
-  opcional: "opcional", elige: "Elige un país",
+  opcional: "opcional", elige: "Elige un país", enviamos: "Por ahora solo enviamos a",
   campos: {
     falta: "Falta este dato.",
     raro: "Hay algún carácter que no vale. Revísalo.",
@@ -37,7 +37,7 @@ export const textosPedido: Record<Idioma, typeof es> = {
     recibido: "We have received your order", numero: "Order number", siguiente: "We will write to confirm it at",
     porCorreo: "Send the order by email",
     agotado: "What you had chosen has just sold out.",
-    opcional: "optional", elige: "Choose a country",
+    opcional: "optional", elige: "Choose a country", enviamos: "For now we only deliver to",
     campos: {
       falta: "This is required.",
       raro: "Some characters are not allowed. Please check it.",
@@ -62,7 +62,7 @@ export const textosPedido: Record<Idioma, typeof es> = {
     recibido: "Vi har mottatt bestillingen din", numero: "Bestillingsnummer", siguiente: "Vi skriver for å bekrefte den til",
     porCorreo: "Send bestillingen på e-post",
     agotado: "Det du hadde valgt, er nettopp blitt utsolgt.",
-    opcional: "valgfritt", elige: "Velg et land",
+    opcional: "valgfritt", elige: "Velg et land", enviamos: "Foreløpig leverer vi bare til",
     campos: {
       falta: "Dette feltet må fylles ut.",
       raro: "Noen tegn er ikke tillatt. Kontroller feltet.",
@@ -87,7 +87,7 @@ export const textosPedido: Record<Idioma, typeof es> = {
     recibido: "Nous avons bien reçu votre commande", numero: "Numéro de commande", siguiente: "Nous vous écrirons pour la confirmer à",
     porCorreo: "Envoyer la commande par e-mail",
     agotado: "Ce que vous aviez choisi vient d’être épuisé.",
-    opcional: "facultatif", elige: "Choisissez un pays",
+    opcional: "facultatif", elige: "Choisissez un pays", enviamos: "Livraison pour le moment uniquement",
     campos: {
       falta: "Ce champ est obligatoire.",
       raro: "Certains caractères ne sont pas acceptés. Vérifiez ce champ.",
@@ -112,7 +112,7 @@ export const textosPedido: Record<Idioma, typeof es> = {
     recibido: "Recebemos a sua encomenda", numero: "Número da encomenda", siguiente: "Escreveremos para a confirmar para",
     porCorreo: "Enviar a encomenda por e-mail",
     agotado: "O que tinha escolhido acabou de esgotar.",
-    opcional: "opcional", elige: "Escolha um país",
+    opcional: "opcional", elige: "Escolha um país", enviamos: "Por agora só enviamos para",
     campos: {
       falta: "Falta este dado.",
       raro: "Há caracteres que não são aceites. Verifique.",
@@ -137,7 +137,7 @@ export const textosPedido: Record<Idioma, typeof es> = {
     recibido: "Abbiamo ricevuto il tuo ordine", numero: "Numero d’ordine", siguiente: "Ti scriveremo per confermarlo a",
     porCorreo: "Invia l’ordine per e-mail",
     agotado: "Quello che avevi scelto è appena andato esaurito.",
-    opcional: "facoltativo", elige: "Scegli un paese",
+    opcional: "facoltativo", elige: "Scegli un paese", enviamos: "Spedizione per ora solo",
     campos: {
       falta: "Questo dato è obbligatorio.",
       raro: "Alcuni caratteri non sono ammessi. Controlla.",
@@ -162,7 +162,7 @@ export const textosPedido: Record<Idioma, typeof es> = {
     recibido: "Wir haben Ihre Bestellung erhalten", numero: "Bestellnummer", siguiente: "Zur Bestätigung schreiben wir an",
     porCorreo: "Bestellung per E-Mail senden",
     agotado: "Die gewählten Produkte sind soeben ausverkauft.",
-    opcional: "optional", elige: "Land wählen",
+    opcional: "optional", elige: "Land wählen", enviamos: "Lieferung derzeit nur",
     campos: {
       falta: "Diese Angabe fehlt.",
       raro: "Einige Zeichen sind nicht erlaubt. Bitte prüfen.",

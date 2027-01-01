@@ -6,7 +6,7 @@ import { articulosEnVenta } from "@/lib/articulos";
 import { limpiarCliente, revisarCliente, type Cliente, type Errores } from "@/lib/cliente";
 import { esIdioma } from "@/lib/contenido";
 import { avisarPedido } from "@/lib/correo";
-import { existePais, nombrePais, telefonoInternacional } from "@/lib/paises";
+import { nombrePais, seEnviaA, telefonoInternacional } from "@/lib/paises";
 import { crearPedido, marcarAvisado } from "@/lib/pedidos";
 import { ETIQUETA_PRECIOS } from "@/lib/precios";
 import { nombreDe, type Linea } from "@/lib/ventas";
@@ -41,7 +41,7 @@ export async function pedir(solicitud: Solicitud): Promise<Respuesta> {
   const s = limpiar(solicitud);
   if (!s || s.web) return { error: "datos" };
   const campos = revisarCliente(s.cliente);
-  if (!campos.pais && !existePais(s.cliente.pais)) campos.pais = "raro";
+  if (!campos.pais && !seEnviaA(s.cliente.pais)) campos.pais = "raro";
   const telefono = telefonoInternacional(s.cliente.telefono, s.cliente.pais);
   if (!telefono && !campos.telefono && !campos.pais) campos.telefono = "telefono";
   if (!telefono || Object.keys(campos).length) return { error: "datos", campos };

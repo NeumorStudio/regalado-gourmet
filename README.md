@@ -38,7 +38,8 @@ la raíz.
 | Qué formatos se pueden vender | `venta` de cada grupo; su `id` es la `clave` de la variante en la base |
 | Gastos de envío | `lib/ventas.ts` |
 | Pedidos | Supabase, tabla `comercio.pedidos`. Pasar `estado` a `cancelado` devuelve las unidades al stock |
-| Qué se admite en cada campo del pedido | `lib/cliente.ts`; países y teléfonos, `lib/paises.ts` |
+| Qué se admite en cada campo del pedido | `lib/cliente.ts`; teléfonos, `lib/paises.ts` |
+| A qué países se envía | `ENVIOS` en `lib/paises.ts` |
 | A quién avisa un pedido | Variable `PEDIDOS_PARA`; sin ella, el correo de contacto |
 | Desde qué buzón avisa | Variables `CORREO_SERVIDOR`, `CORREO_USUARIO` y `CORREO_CLAVE`. El de la tienda es `smtp.dondominio.com` |
 | Ferias y eventos | `content/ferias.json` |

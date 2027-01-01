@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Idioma } from "@/lib/contenido";
 import type { Pais } from "@/lib/paises";
-import { envioGratisDesde, euros, gastosEnvio, nombreDe, quedan, tarifas, textosCarrito, type Linea } from "@/lib/ventas";
+import { cuentas, euros, nombreDe, quedan, tarifas, textosCarrito, type Linea } from "@/lib/ventas";
 import { useCarrito } from "../products/carrito";
 import { type Fallo, Formulario, ID_FORMULARIO } from "./formulario";
 import { textosPedido } from "./textos-pedido";
@@ -71,20 +71,16 @@ export default function Resumen({ email, paises, prefijos }: { email: string; pa
     const articulo = catalogo.get(linea.clave)!;
     return { linea, articulo, variante: articulo.venta.find((v) => v.id === linea.variante)! };
   });
-  const importe = detalle.reduce((s, d) => s + d.variante.precio * d.linea.cantidad, 0);
-  // Un solo redondeo por tipo de IVA, como en una factura.
-  const impuestos = [...new Set(detalle.map((d) => d.articulo.iva))].sort((a, b) => a - b).map((tipo) => ({
-    nombre: `${t.iva} ${new Intl.NumberFormat(lang, { style: "percent" }).format(tipo / 100)}`,
-    cuota: Math.round(detalle.reduce((s, d) =>
-      d.articulo.iva === tipo ? s + d.variante.precio * d.linea.cantidad : s, 0) * tipo / 100),
+  const { importe, portes, total: aPagar, ...c } = cuentas(detalle.map(({ linea, articulo, variante }) =>
+    ({ precio: variante.precio, iva: articulo.iva, cantidad: linea.cantidad })));
+  const impuestos = c.impuestos.map(({ tipo, cuota }) => ({
+    nombre: `${t.iva} ${new Intl.NumberFormat(lang, { style: "percent" }).format(tipo / 100)}`, cuota,
   }));
-  const conIva = impuestos.reduce((s, i) => s + i.cuota, importe);
-  const portes = conIva > envioGratisDesde ? 0 : gastosEnvio;
   const textoEnvio = portes ? precio(portes) : t.gratis;
   const cuerpo = [...detalle.map(({ linea, articulo, variante }) =>
     `${linea.cantidad} × ${nombreDe(articulo, linea.variante)} — ${precio(variante.precio * linea.cantidad)}`),
     "", `${productos} (${t.sinIva}): ${precio(importe)}`, ...impuestos.map((i) => `${i.nombre}: ${precio(i.cuota)}`),
-    `${envio}: ${textoEnvio}`, `${t.total}: ${precio(conIva + portes)}`].join("\r\n");
+    `${envio}: ${textoEnvio}`, `${t.total}: ${precio(aPagar)}`].join("\r\n");
   const correo = `mailto:${email}?subject=${encodeURIComponent(t.pedir)}&body=${encodeURIComponent(cuerpo)}`;
   const ruta = `/${lang}/products/`;
 
@@ -160,7 +156,7 @@ export default function Resumen({ email, paises, prefijos }: { email: string; pa
                 );
               })}
             </ul>
-            <Formulario lang={lang} paises={paises} prefijos={prefijos} lineas={lineas} total={conIva + portes} correo={correo}
+            <Formulario lang={lang} paises={paises} prefijos={prefijos} lineas={lineas} total={aPagar} correo={correo}
               error={error} avisar={avisar} enviando={marcarEnviando}
               hecho={(numero, email) => { recibir({ numero, email }); vaciar(); }} />
           </div>
@@ -174,7 +170,7 @@ export default function Resumen({ email, paises, prefijos }: { email: string; pa
                 ))}
                 <div className="flex justify-between gap-3"><dt>{envio}</dt><dd>{textoEnvio}</dd></div>
                 <div className="flex flex-wrap items-baseline justify-between gap-2 border-t border-oro/35 pt-5 font-display">
-                  <dt className="text-base">{estimado}</dt><dd className="text-2xl" aria-live="polite">{precio(conIva + portes)}</dd>
+                  <dt className="text-base">{estimado}</dt><dd className="text-2xl" aria-live="polite">{precio(aPagar)}</dd>
                 </div>
               </dl>
               <p className="mt-2 font-sans text-xs text-oro">{t.aviso}</p>

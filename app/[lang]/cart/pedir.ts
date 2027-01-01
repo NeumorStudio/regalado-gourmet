@@ -9,7 +9,7 @@ import { avisarPedido } from "@/lib/correo";
 import { nombrePais, seEnviaA, telefonoInternacional } from "@/lib/paises";
 import { crearPedido, marcarAvisado } from "@/lib/pedidos";
 import { ETIQUETA_PRECIOS } from "@/lib/precios";
-import { nombreDe, type Linea } from "@/lib/ventas";
+import { cuentas, nombreDe, type Linea } from "@/lib/ventas";
 
 export type Solicitud = {
   id: string;
@@ -54,7 +54,15 @@ export async function pedir(solicitud: Solicitud): Promise<Respuesta> {
     const articulos = new Map((await articulosEnVenta("es")).map((a) => [a.clave, a]));
     const lineas = s.lineas.map((l) => {
       const a = articulos.get(l.clave);
-      return { ...l, descripcion: a ? nombreDe(a, l.variante) : l.clave };
+      const v = a?.venta.find((v) => v.id === l.variante);
+      return {
+        ...l,
+        descripcion: a ? nombreDe(a, l.variante) : l.clave,
+        titulo: a?.titulo ?? l.clave,
+        detalle: [a?.antetitulo, a?.caracter, v?.texto].filter(Boolean).join(" · "),
+        precio: v?.precio ?? 0,
+        iva: a?.iva ?? 0,
+      };
     });
     const r = await crearPedido({ ...s, cliente, lineas });
     updateTag(ETIQUETA_PRECIOS);
@@ -62,7 +70,9 @@ export async function pedir(solicitud: Solicitud): Promise<Respuesta> {
     if (!r.repetido) {
       after(async () => {
         try {
-          await avisarPedido({ numero: r.numero, idioma: s.lang, cliente, lineas, total: s.total });
+          // El total ya lo ha comprobado la base. Si los precios de aquí no dan lo mismo, van sin desglose.
+          const c = cuentas(lineas);
+          await avisarPedido({ numero: r.numero, idioma: s.lang, cliente, lineas, total: s.total, desglose: c.total === s.total ? c : null });
           await marcarAvisado(s.id);
         } catch (e) {
           // El pedido ya está guardado; queda con `avisado` a false.

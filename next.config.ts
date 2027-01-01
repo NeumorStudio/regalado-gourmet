@@ -15,6 +15,9 @@ const nextConfig: NextConfig = {
     permanent: false,
   }],
 
+  // El correo del pedido lleva el logo dentro y lo lee del disco.
+  outputFileTracingIncludes: { "/[lang]/cart": ["./public/marca/logo-correo.png"] },
+
   images: {
     // Sin tocar imageSizes/deviceSizes: recortarlos hace que Next pida anchos
     // que ya no existen y el optimizador responde 400 (imágenes rotas).

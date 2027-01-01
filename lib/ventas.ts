@@ -20,6 +20,18 @@ export type Linea = { clave: string; variante: string; cantidad: number };
 export const envioGratisDesde = 5000;
 export const gastosEnvio = 550;
 
+/** El desglose de un carrito, en céntimos. Un solo redondeo por tipo de IVA, como en una factura. */
+export function cuentas(lineas: { precio: number; iva: number; cantidad: number }[]) {
+  const importe = lineas.reduce((s, l) => s + l.precio * l.cantidad, 0);
+  const impuestos = [...new Set(lineas.map((l) => l.iva))].sort((a, b) => a - b).map((tipo) => ({
+    tipo,
+    cuota: Math.round(lineas.reduce((s, l) => l.iva === tipo ? s + l.precio * l.cantidad : s, 0) * tipo / 100),
+  }));
+  const conIva = impuestos.reduce((s, i) => s + i.cuota, importe);
+  const portes = conIva > envioGratisDesde ? 0 : gastosEnvio;
+  return { importe, impuestos, portes, total: conIva + portes };
+}
+
 export const nombreDe = (a: Articulo, variante: string) =>
   [a.antetitulo, a.titulo, a.caracter, a.venta.find((v) => v.id === variante)?.texto].filter(Boolean).join(" · ");
 

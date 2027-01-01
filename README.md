@@ -40,6 +40,7 @@ la raíz.
 | Pedidos | Supabase, tabla `comercio.pedidos`. Pasar `estado` a `cancelado` devuelve las unidades al stock |
 | Qué se admite en cada campo del pedido | `lib/cliente.ts`; teléfonos, `lib/paises.ts` |
 | A dónde se envía | países, `ENVIOS` en `lib/paises.ts`; códigos postales excluidos, `lib/cliente.ts` |
+| Diseño del correo de pedido | `lib/correo-pedido.ts` |
 | A quién avisa un pedido | Variable `PEDIDOS_PARA`; sin ella, el correo de contacto |
 | Desde qué buzón avisa | Variables `CORREO_SERVIDOR`, `CORREO_USUARIO` y `CORREO_CLAVE`. El de la tienda es `smtp.dondominio.com` |
 | Ferias y eventos | `content/ferias.json` |

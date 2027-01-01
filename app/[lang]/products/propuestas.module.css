@@ -237,7 +237,6 @@
   .modal[data-ficha] .cantidad { margin-top: 14px; }
   .modal[data-ficha=clasica] .foto::after { inset: 3px; }
   .modal[data-ficha=clasica] .datos { padding: 24px; }
-  .modal[data-ficha=clasica] .foto { top: 24px; left: 24px; }
   .modal[data-ficha=reserva] .panel { display: block; }
   .modal[data-ficha=reserva] .foto { position: relative; inset: auto; width: 100%; height: 185px; }
   .modal[data-ficha=reserva] .foto img { object-position: center 63%; }

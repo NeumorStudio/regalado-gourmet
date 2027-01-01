@@ -42,17 +42,17 @@ export function FichaCompra({ articulo, lang, cerrar, formato, salir, incluir }:
       className={`${estilos.modal} m-auto max-h-[94dvh] w-[940px] max-w-[94vw] overscroll-contain rounded-sm bg-white text-tinta shadow-2xl backdrop:bg-negro/65 backdrop:backdrop-blur-sm`}>
       <div className={`${estilos.panel} relative grid md:grid-cols-[44%_1fr]`}>
         <button type="button" aria-label={cerrar} onClick={() => dialogo.current?.close()}
-          className={`${estilos.cerrar} absolute top-1 right-1 z-10 size-11 cursor-pointer text-2xl text-tinta-2 hover:text-oro-tinta`}>×</button>
+          className={`${estilos.cerrar} absolute top-2 right-2 z-10 size-11 cursor-pointer rounded-full bg-white/85 text-2xl md:bg-transparent text-tinta-2 hover:text-oro-tinta`}>×</button>
         {articulo.foto && (
-          <div className={`${estilos.foto} absolute top-5 left-5 size-20 md:relative md:inset-auto md:h-full md:w-full md:bg-crema`}>
-            <Image src={articulo.foto} alt="" fill sizes="(min-width: 768px) 460px, 180px"
-              className="object-cover" />
+          <div className={`${estilos.foto} relative h-52 w-full md:h-full md:bg-crema`}>
+            <Image src={articulo.foto} alt="" fill sizes="(min-width: 768px) 460px, 94vw"
+              className="object-contain md:object-cover" />
           </div>
         )}
         <div className={`${estilos.datos} min-w-0 p-5 md:p-8 lg:p-10 ${articulo.foto ? "" : "md:col-span-2"}`}>
-          <header className={`pr-5 ${articulo.foto ? "min-h-20 pl-24 md:min-h-0 md:pl-0" : ""}`}>
+          <header className={"pr-5"}>
             {articulo.antetitulo && <p className="etiqueta">{articulo.antetitulo}</p>}
-            <h2 id="nombre-producto" className="mt-1 text-[1.65rem] leading-[1.05] md:text-4xl">{articulo.titulo}</h2>
+            <h2 id="nombre-producto" className="mt-1 text-[1.65rem] leading-[1.05] md:text-4xl">{articulo.titulo.replaceAll(" %", "\u00a0%")}</h2>
             {articulo.caracter && <p className="mt-1 font-sans text-sm text-tinta-2">{articulo.caracter}</p>}
           </header>
           {articulo.venta.some((v) => v.texto) && (
@@ -95,7 +95,7 @@ export function FichaCompra({ articulo, lang, cerrar, formato, salir, incluir }:
               dialogo.current?.close();
               incluir({ clave: articulo.clave, variante, cantidad });
             }}
-            className={`${estilos.comprar} placa placa-oro mt-4 min-h-13 w-full cursor-pointer bg-negro px-2 font-sans text-xs font-semibold tracking-[0.12em] text-crema uppercase hover:bg-tinta-2 disabled:opacity-50`}>
+            className={`${estilos.comprar} placa placa-oro max-md:sticky! max-md:bottom-3 max-md:z-10 max-md:shadow-[0_0_0_12px_var(--fondo,white)] mt-4 min-h-13 w-full cursor-pointer bg-negro px-2 font-sans text-xs font-semibold tracking-[0.12em] text-crema uppercase hover:bg-tinta-2 disabled:opacity-50`}>
             {t.agregar}
           </button>
           {articulo.info && (

@@ -1,5 +1,5 @@
 import type { Cliente } from "./cliente";
-import type { Idioma } from "./contenido";
+import { type Idioma, SITIO } from "./contenido";
 import { euros, ivaIncluido, tarifas, type cuentas } from "./ventas";
 
 export type Aviso = {
@@ -17,20 +17,20 @@ export type Aviso = {
 };
 export type Correo = { asunto: string; texto: string; html: string };
 
-const MARCA = "González-Regalado Gourmet";
+export const MARCA = "González-Regalado Gourmet";
 const AVISO = "Está pagado y el stock ya está descontado. Si el pedido no sigue adelante, hay que devolver el dinero en Stripe y cancelarlo para que las unidades vuelvan a la web.";
 const PRUEBA = "Pedido de prueba: no se ha cobrado dinero de verdad.";
 
 const textos: Record<Idioma, {
-  recibido: string; gracias: string; pedido: string; productos: string; envio: string; conTodo: string; entrega: string; pago: string; dudas: string;
+  recibido: string; gracias: string; pedido: string; productos: string; envio: string; conTodo: string; entrega: string; pago: string; dudas: string; cuenta: string;
 }> = {
-  es: { recibido: "Hemos recibido tu pedido", gracias: "Gracias por tu pedido", pedido: "Pedido", productos: "Productos", envio: "Envío", conTodo: "Total con IVA y envío", entrega: "Entregar a", pago: "Hemos recibido el pago. Tu pedido está confirmado.", dudas: "Si tienes alguna duda, o si no has hecho tú este pedido, responde a este correo." },
-  en: { recibido: "We have received your order", gracias: "Thank you for your order", pedido: "Order", productos: "Products", envio: "Shipping", conTodo: "Total including VAT and shipping", entrega: "Deliver to", pago: "We have received your payment. Your order is confirmed.", dudas: "If you have any questions, or if you did not place this order, please reply to this email." },
-  nb: { recibido: "Vi har mottatt bestillingen din", gracias: "Takk for bestillingen", pedido: "Bestilling", productos: "Produkter", envio: "Frakt", conTodo: "Totalt inkl. mva. og frakt", entrega: "Leveres til", pago: "Vi har mottatt betalingen. Bestillingen din er bekreftet.", dudas: "Har du spørsmål, eller har du ikke lagt inn denne bestillingen, kan du svare på denne e-posten." },
-  fr: { recibido: "Nous avons bien reçu votre commande", gracias: "Merci pour votre commande", pedido: "Commande", productos: "Produits", envio: "Livraison", conTodo: "Total TVA et livraison incluses", entrega: "Livrer à", pago: "Nous avons bien reçu votre paiement. Votre commande est confirmée.", dudas: "Pour toute question, ou si vous n’êtes pas à l’origine de cette commande, répondez à cet e-mail." },
-  pt: { recibido: "Recebemos a sua encomenda", gracias: "Obrigado pela sua encomenda", pedido: "Encomenda", productos: "Produtos", envio: "Envio", conTodo: "Total com IVA e envio", entrega: "Entregar a", pago: "Recebemos o pagamento. A sua encomenda está confirmada.", dudas: "Se tiver alguma dúvida, ou se não fez esta encomenda, responda a este e-mail." },
-  it: { recibido: "Abbiamo ricevuto il tuo ordine", gracias: "Grazie per il tuo ordine", pedido: "Ordine", productos: "Prodotti", envio: "Spedizione", conTodo: "Totale con IVA e spedizione", entrega: "Consegnare a", pago: "Abbiamo ricevuto il pagamento. Il tuo ordine è confermato.", dudas: "Per qualsiasi domanda, o se non hai effettuato tu questo ordine, rispondi a questa e-mail." },
-  de: { recibido: "Wir haben Ihre Bestellung erhalten", gracias: "Vielen Dank für Ihre Bestellung", pedido: "Bestellung", productos: "Produkte", envio: "Versand", conTodo: "Gesamt inkl. MwSt. und Versand", entrega: "Lieferung an", pago: "Wir haben Ihre Zahlung erhalten. Ihre Bestellung ist bestätigt.", dudas: "Bei Fragen, oder falls Sie diese Bestellung nicht aufgegeben haben, antworten Sie bitte auf diese E-Mail." },
+  es: { recibido: "Hemos recibido tu pedido", gracias: "Gracias por tu pedido", pedido: "Pedido", productos: "Productos", envio: "Envío", conTodo: "Total con IVA y envío", entrega: "Entregar a", pago: "Hemos recibido el pago. Tu pedido está confirmado.", dudas: "Si tienes alguna duda, o si no has hecho tú este pedido, responde a este correo.", cuenta: "Ver mis pedidos" },
+  en: { recibido: "We have received your order", gracias: "Thank you for your order", pedido: "Order", productos: "Products", envio: "Shipping", conTodo: "Total including VAT and shipping", entrega: "Deliver to", pago: "We have received your payment. Your order is confirmed.", dudas: "If you have any questions, or if you did not place this order, please reply to this email.", cuenta: "View my orders" },
+  nb: { recibido: "Vi har mottatt bestillingen din", gracias: "Takk for bestillingen", pedido: "Bestilling", productos: "Produkter", envio: "Frakt", conTodo: "Totalt inkl. mva. og frakt", entrega: "Leveres til", pago: "Vi har mottatt betalingen. Bestillingen din er bekreftet.", dudas: "Har du spørsmål, eller har du ikke lagt inn denne bestillingen, kan du svare på denne e-posten.", cuenta: "Se mine bestillinger" },
+  fr: { recibido: "Nous avons bien reçu votre commande", gracias: "Merci pour votre commande", pedido: "Commande", productos: "Produits", envio: "Livraison", conTodo: "Total TVA et livraison incluses", entrega: "Livrer à", pago: "Nous avons bien reçu votre paiement. Votre commande est confirmée.", dudas: "Pour toute question, ou si vous n’êtes pas à l’origine de cette commande, répondez à cet e-mail.", cuenta: "Voir mes commandes" },
+  pt: { recibido: "Recebemos a sua encomenda", gracias: "Obrigado pela sua encomenda", pedido: "Encomenda", productos: "Produtos", envio: "Envio", conTodo: "Total com IVA e envio", entrega: "Entregar a", pago: "Recebemos o pagamento. A sua encomenda está confirmada.", dudas: "Se tiver alguma dúvida, ou se não fez esta encomenda, responda a este e-mail.", cuenta: "Ver as minhas encomendas" },
+  it: { recibido: "Abbiamo ricevuto il tuo ordine", gracias: "Grazie per il tuo ordine", pedido: "Ordine", productos: "Prodotti", envio: "Spedizione", conTodo: "Totale con IVA e spedizione", entrega: "Consegnare a", pago: "Abbiamo ricevuto il pagamento. Il tuo ordine è confermato.", dudas: "Per qualsiasi domanda, o se non hai effettuato tu questo ordine, rispondi a questa e-mail.", cuenta: "Vedi i miei ordini" },
+  de: { recibido: "Wir haben Ihre Bestellung erhalten", gracias: "Vielen Dank für Ihre Bestellung", pedido: "Bestellung", productos: "Produkte", envio: "Versand", conTodo: "Gesamt inkl. MwSt. und Versand", entrega: "Lieferung an", pago: "Wir haben Ihre Zahlung erhalten. Ihre Bestellung ist bestätigt.", dudas: "Bei Fragen, oder falls Sie diese Bestellung nicht aufgegeben haben, antworten Sie bitte auf diese E-Mail.", cuenta: "Meine Bestellungen ansehen" },
 };
 
 const enlaceCorreo = (email: string) => `mailto:${encodeURIComponent(email).replace("%40", "@")}`;
@@ -64,7 +64,7 @@ const e = (texto: string) => texto
 
 // Los programas de correo no cargan hojas de estilo ni las fuentes de la web: tablas, estilos en
 // línea y Georgia, que es la fuente de reserva de la web. Los colores son los de `globals.css`.
-const SERIF = "font-family:Georgia,'Times New Roman',serif;";
+export const SERIF = "font-family:Georgia,'Times New Roman',serif;";
 const SANS = "font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;";
 const etiqueta = (texto: string) =>
   `<p style="margin:0 0 10px;${SANS}font-size:11px;line-height:16px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:#7d600f;">${texto}</p>`;
@@ -115,7 +115,7 @@ ${e(c.direccion)}<br>${e(poblacion(c))}<br>${e(c.pais)}
 </td></tr>`;
 
 /** `logo` es la dirección de la imagen; sin ella va el nombre escrito. `filas` ya es HTML. */
-function marco(p: { lang: Idioma; logo: string | null; previa: string; antetitulo: string; titulo: string; fecha: string; filas: string; pie: string }) {
+export function marco(p: { lang: Idioma; logo: string | null; previa: string; antetitulo: string; titulo: string; fecha?: string; filas: string; pie: string }) {
   return `<!DOCTYPE html>
 <html lang="${p.lang}">
 <head>
@@ -137,7 +137,7 @@ ${p.logo ? `<img src="${p.logo}" width="170" alt="${MARCA}" style="display:block
 <tr><td style="padding:32px 24px 0;">
 ${etiqueta(p.antetitulo)}
 <h1 style="margin:0;${SERIF}font-size:32px;line-height:38px;font-weight:normal;color:#17181c;">${p.titulo}</h1>
-<p style="margin:6px 0 0;${SANS}font-size:14px;line-height:22px;color:#4a4f5a;">${p.fecha}</p>
+${p.fecha ? `<p style="margin:6px 0 0;${SANS}font-size:14px;line-height:22px;color:#4a4f5a;">${p.fecha}</p>` : ""}
 </td></tr>
 ${p.filas}
 
@@ -150,7 +150,7 @@ ${p.filas}
 </html>`;
 }
 
-const filaDestacada = (html: string) => `
+export const filaDestacada = (html: string) => `
 <tr><td style="padding:24px 24px 0;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
 <td style="padding:16px 18px;background:#fcf7ec;border-left:2px solid #e8c570;${SANS}font-size:15px;line-height:24px;color:#17181c;word-break:break-word;">
@@ -203,6 +203,7 @@ export function correoCliente(a: Aviso, logo: string | null): Correo {
   const { cliente: c, idioma: lang } = a;
   const t = textos[lang];
   const pedido = `${t.pedido} ${a.numero}`;
+  const cuenta = `${SITIO}/${lang}/account/`;
   return {
     asunto: `${t.recibido} · ${a.numero}`,
     texto: [
@@ -210,6 +211,7 @@ export function correoCliente(a: Aviso, logo: string | null): Correo {
       t.pago, "",
       ...textoCompra(a, lang), "",
       `${t.entrega}:`, c.nombre, c.direccion, poblacion(c), c.pais, "",
+      `${t.cuenta}: ${cuenta}`, "",
       t.dudas, "",
       MARCA,
     ].join("\n"),
@@ -219,7 +221,7 @@ export function correoCliente(a: Aviso, logo: string | null): Correo {
       antetitulo: pedido, titulo: t.gracias, fecha: fechaDe(a, lang), pie: t.dudas,
       filas: `${filaDestacada(t.pago)}${filasCompra(a, lang)}
 ${filaEntrega(c, lang)}
-<tr><td style="padding:0 0 32px;font-size:0;line-height:0;">&nbsp;</td></tr>`,
+<tr><td style="padding:28px 24px 24px;">${boton(t.cuenta, cuenta, "#0e0e11", "#fcf7ec")}</td></tr>`,
     }),
   };
 }

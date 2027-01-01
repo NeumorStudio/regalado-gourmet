@@ -160,7 +160,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Vi lagrer opplysningene om hver bestilling, og du kan be oss om en kopi. Du kan bestille på alle språkene på nettstedet."
+    "texto": "Vi lagrer opplysningene om hver bestilling, og du kan be oss om en kopi. Du kan bestille på alle språkene på nettstedet. Det er valgfritt å ha en konto. Oppretter du en, kan du også se bestillingene som er betalt med e-posten din, der."
    },
    {
     "tipo": "h2",
@@ -362,11 +362,15 @@
    },
    {
     "tipo": "p",
-    "texto": "Dette nettstedet har ingen brukerregistrering. Følgende opplysninger behandles:"
+    "texto": "Du kan handle uten å registrere deg. Det er valgfritt å opprette en konto. Følgende opplysninger behandles:"
    },
    {
     "tipo": "li",
     "texto": "Bestillingsopplysninger du fyller inn i handlekurven: navn, e-post, telefon, leveringsadresse, produkter og merknader."
+   },
+   {
+    "tipo": "li",
+    "texto": "Opplysninger om kontoen din, hvis du oppretter en: e-post, kontakt- og leveringsopplysningene du lagrer i den, og tekniske data om innloggingene dine. For å hindre misbruk når det bes om innloggingskoder, registrerer vi e-posten og IP-adressen i kodet form i en kort periode."
    },
    {
     "tipo": "li",
@@ -394,6 +398,10 @@
    },
    {
     "tipo": "li",
+    "texto": "Administrere kontoen din, hvis du oppretter en: la deg logge inn, se bestillingene dine og lagre opplysningene dine til senere kjøp. Rettslig grunnlag: oppfyllelse av en avtale (GDPR art. 6 nr. 1 bokstav b) og, for å hindre misbruk, berettiget interesse (GDPR art. 6 nr. 1 bokstav f)."
+   },
+   {
+    "tipo": "li",
     "texto": "Å besvare henvendelser og håndtere kundeforholdet til både privatpersoner og profesjonelle. Rettslig grunnlag: tiltak før avtaleinngåelse eller oppfyllelse av en avtale, og ellers berettiget interesse (artikkel 6 nr. 1 bokstav b og f i personvernforordningen, GDPR)."
    },
    {
@@ -418,7 +426,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Bestillingene lagres hos Supabase, som leverer databasen, på servere i Den europeiske union (Paris). Leveringsadressen og kontaktopplysningene gis til transportøren for å levere bestillingen. Varsler og oppsummeringer av bestillinger sendes via e-postleverandøren vår."
+    "texto": "Bestillingene og kontoene lagres hos Supabase, som leverer databasen, på servere i Den europeiske union (Paris). Leveringsadressen og kontaktopplysningene gis til transportøren for å levere bestillingen. Varsler og oppsummeringer av bestillinger og innloggingskoder sendes via e-postleverandøren vår."
    },
    {
     "tipo": "p",
@@ -434,7 +442,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Opplysninger fra henvendelser og forretningsforholdet lagres så lenge forholdet varer og deretter i foreldelsesfristene for eventuelt rettslig ansvar. Tekniske logger lagres i henhold til vertsleverandørens retningslinjer. Opplysninger om bestillinger lagres så lenge skatte- og regnskapsreglene krever, og så lenge det kan fremmes krav."
+    "texto": "Opplysninger fra henvendelser og forretningsforholdet lagres så lenge forholdet varer og deretter i foreldelsesfristene for eventuelt rettslig ansvar. Tekniske logger lagres i henhold til vertsleverandørens retningslinjer. Opplysninger om bestillinger lagres så lenge skatte- og regnskapsreglene krever, og så lenge det kan fremmes krav. Opplysningene i kontoen din lagres til du sletter den. Sletting fjerner ikke bestillinger som allerede er gjort; de følger disse fristene."
    },
    {
     "tipo": "h2",
@@ -442,7 +450,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Dette nettstedet bruker ingen egne eller tredjeparts informasjonskapsler som krever samtykke, og viser derfor ikke noe banner for informasjonskapsler."
+    "texto": "Dette nettstedet bruker ingen egne eller tredjeparts informasjonskapsler som krever samtykke, og viser derfor ikke noe banner for informasjonskapsler. Hvis du logger inn på kontoen din, bruker vi tekniske informasjonskapsler bare for å holde deg innlogget. De utløper etter 30 dager uten bruk eller når du logger ut."
    },
    {
     "tipo": "h2",
@@ -450,7 +458,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Du kan utøve retten til innsyn, retting, sletting, innsigelse, begrenset behandling og dataportabilitet ved å skrive til contacto@regaladogourmet.com, oppgi hvilken rettighet du utøver og legge ved kopi av et identifikasjonsdokument."
+    "texto": "Du kan utøve retten til innsyn, retting, sletting, innsigelse, begrenset behandling og dataportabilitet ved å skrive til contacto@regaladogourmet.com, oppgi hvilken rettighet du utøver og legge ved kopi av et identifikasjonsdokument. Har du en konto, kan du rette de lagrede opplysningene og slette kontoen på selve nettstedet."
    },
    {
     "tipo": "p",

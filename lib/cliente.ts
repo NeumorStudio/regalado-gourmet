@@ -23,6 +23,7 @@ export const esOpcional = (campo: Campo, pais: string) => campo === "notas" || (
 const NOMBRE = /^[\p{L}\p{M}\p{N} .,'’`´&ºª°/()·–-]+$/u;
 const DIRECCION = /^[\p{L}\p{M}\p{N} .,'’`´&ºª°/()·#:;+"“”«»–-]+$/u;
 const EMAIL = /^[a-z0-9_%+'-]+(\.[a-z0-9_%+'-]+)*@([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/i;
+export const esEmail = (texto: string) => texto.length <= 200 && EMAIL.test(texto);
 const TELEFONO = /^\(?\+?[\d\s().\-/]{4,}$/;
 const POSTAL = new Map(Object.entries({
   ES: /^(0[1-9]|[1-4]\d|5[0-2])\d{3}$/,

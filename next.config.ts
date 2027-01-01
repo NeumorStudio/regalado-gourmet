@@ -15,8 +15,11 @@ const nextConfig: NextConfig = {
     permanent: false,
   }],
 
-  // El correo del pedido lleva el logo dentro y lo lee del disco.
-  outputFileTracingIncludes: { "/api/stripe": ["./public/marca/logo-correo.png"] },
+  // Los correos del pedido y de la cuenta llevan el logo dentro y lo leen del disco.
+  outputFileTracingIncludes: {
+    "/api/stripe": ["./public/marca/logo-correo.png"],
+    "/*/account": ["./public/marca/logo-correo.png"],
+  },
 
   images: {
     // Sin tocar imageSizes/deviceSizes: recortarlos hace que Next pida anchos

@@ -160,7 +160,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Conserviamo i dati di ogni ordine e può chiedercene una copia. L’ordine può essere effettuato in una qualsiasi delle lingue del sito."
+    "texto": "Conserviamo i dati di ogni ordine e può chiedercene una copia. L’ordine può essere effettuato in una qualsiasi delle lingue del sito. Avere un account è facoltativo. Se ne crea uno, potrà anche consultarvi gli ordini pagati con la Sua e-mail."
    },
    {
     "tipo": "h2",
@@ -362,11 +362,15 @@
    },
    {
     "tipo": "p",
-    "texto": "Questo sito web non prevede la registrazione degli utenti. Vengono trattati i seguenti dati:"
+    "texto": "Può acquistare senza registrarsi. Creare un account è facoltativo. Vengono trattati i seguenti dati:"
    },
    {
     "tipo": "li",
     "texto": "I dati dell'ordine che inserisce nel carrello: nome, posta elettronica, telefono, indirizzo di consegna, prodotti e note."
+   },
+   {
+    "tipo": "li",
+    "texto": "I dati del Suo account, se lo crea: posta elettronica, i dati di contatto e di consegna che vi salva e i dati tecnici dei Suoi accessi. Per evitare abusi nella richiesta dei codici di accesso, registriamo per un breve periodo l'indirizzo e-mail e l'indirizzo IP in forma codificata."
    },
    {
     "tipo": "li",
@@ -394,6 +398,10 @@
    },
    {
     "tipo": "li",
+    "texto": "Gestire il Suo account, se lo crea: consentirLe di accedere, consultare i Suoi ordini e salvare i Suoi dati per i prossimi acquisti. Base giuridica: esecuzione di un contratto (art. 6.1.b del GDPR) e, per evitare abusi, legittimo interesse (art. 6.1.f del GDPR)."
+   },
+   {
+    "tipo": "li",
     "texto": "Rispondere alle sue richieste e gestire il rapporto commerciale con i clienti, sia privati sia professionisti. Base giuridica: misure precontrattuali o esecuzione di un contratto e, in mancanza, legittimo interesse (art. 6, par. 1, lett. b) e f) del GDPR)."
    },
    {
@@ -418,7 +426,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Gli ordini sono conservati presso Supabase, fornitore del database, su server situati nell'Unione europea (Parigi). L'indirizzo di consegna e i dati di contatto vengono comunicati al corriere per consegnare l'ordine. Gli avvisi e i riepiloghi degli ordini vengono inviati tramite il nostro fornitore di posta elettronica."
+    "texto": "Gli ordini e gli account sono conservati presso Supabase, fornitore del database, su server situati nell'Unione europea (Parigi). L'indirizzo di consegna e i dati di contatto vengono comunicati al corriere per consegnare l'ordine. Gli avvisi e i riepiloghi degli ordini e i codici di accesso vengono inviati tramite il nostro fornitore di posta elettronica."
    },
    {
     "tipo": "p",
@@ -434,7 +442,7 @@
    },
    {
     "tipo": "p",
-    "texto": "I dati relativi alle richieste e al rapporto commerciale sono conservati per la durata del rapporto e, successivamente, per i termini di prescrizione delle responsabilità legali. I registri tecnici sono conservati secondo la politica del fornitore di hosting. I dati degli ordini sono conservati per i periodi richiesti dagli obblighi fiscali e contabili e finché possono essere presentati reclami."
+    "texto": "I dati relativi alle richieste e al rapporto commerciale sono conservati per la durata del rapporto e, successivamente, per i termini di prescrizione delle responsabilità legali. I registri tecnici sono conservati secondo la politica del fornitore di hosting. I dati degli ordini sono conservati per i periodi richiesti dagli obblighi fiscali e contabili e finché possono essere presentati reclami. I dati del Suo account sono conservati finché non lo elimina. L'eliminazione non cancella gli ordini già effettuati, che seguono questi termini."
    },
    {
     "tipo": "h2",
@@ -442,7 +450,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Questo sito non utilizza cookie propri o di terze parti che richiedano il consenso, e pertanto non mostra alcun banner dei cookie."
+    "texto": "Questo sito non utilizza cookie propri o di terze parti che richiedano il consenso, e pertanto non mostra alcun banner dei cookie. Se accede al Suo account, utilizziamo cookie tecnici solo per mantenere la sessione. Scadono dopo 30 giorni senza utilizzo o quando esce."
    },
    {
     "tipo": "h2",
@@ -450,7 +458,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Può esercitare i diritti di accesso, rettifica, cancellazione, opposizione, limitazione del trattamento e portabilità scrivendo a contacto@regaladogourmet.com, indicando il diritto che esercita e allegando copia di un documento di identità."
+    "texto": "Può esercitare i diritti di accesso, rettifica, cancellazione, opposizione, limitazione del trattamento e portabilità scrivendo a contacto@regaladogourmet.com, indicando il diritto che esercita e allegando copia di un documento di identità. Se ha un account, può correggere i dati salvati ed eliminarlo direttamente sul sito."
    },
    {
     "tipo": "p",

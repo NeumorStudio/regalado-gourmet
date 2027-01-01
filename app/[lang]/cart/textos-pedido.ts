@@ -10,6 +10,7 @@ const es = {
   porCorreo: "Enviar el pedido por correo",
   agotado: "Lo que habías elegido se acaba de agotar.",
   opcional: "opcional", elige: "Elige un país", prefijo: "Prefijo", enviamos: "Por ahora solo enviamos a la península.",
+  correoFijo: "Es el de tu cuenta. Para usar otro, cierra la sesión.",
   campos: {
     falta: "Falta este dato.",
     raro: "Hay algún carácter que no vale. Revísalo.",
@@ -39,6 +40,7 @@ export const textosPedido: Record<Idioma, typeof es> = {
     porCorreo: "Send the order by email",
     agotado: "What you had chosen has just sold out.",
     opcional: "optional", elige: "Choose a country", prefijo: "Country code", enviamos: "For now we only deliver to mainland Spain.",
+    correoFijo: "This is your account email. To use another one, sign out.",
     campos: {
       falta: "This is required.",
       raro: "Some characters are not allowed. Please check it.",
@@ -65,6 +67,7 @@ export const textosPedido: Record<Idioma, typeof es> = {
     porCorreo: "Send bestillingen på e-post",
     agotado: "Det du hadde valgt, er nettopp blitt utsolgt.",
     opcional: "valgfritt", elige: "Velg et land", prefijo: "Landkode", enviamos: "Foreløpig leverer vi bare til det spanske fastlandet.",
+    correoFijo: "Dette er e-posten til kontoen din. Logg ut for å bruke en annen.",
     campos: {
       falta: "Dette feltet må fylles ut.",
       raro: "Noen tegn er ikke tillatt. Kontroller feltet.",
@@ -91,6 +94,7 @@ export const textosPedido: Record<Idioma, typeof es> = {
     porCorreo: "Envoyer la commande par e-mail",
     agotado: "Ce que vous aviez choisi vient d’être épuisé.",
     opcional: "facultatif", elige: "Choisissez un pays", prefijo: "Indicatif", enviamos: "Pour le moment, nous livrons uniquement en Espagne péninsulaire.",
+    correoFijo: "C’est l’e-mail de votre compte. Pour en utiliser un autre, déconnectez-vous.",
     campos: {
       falta: "Ce champ est obligatoire.",
       raro: "Certains caractères ne sont pas acceptés. Vérifiez ce champ.",
@@ -117,6 +121,7 @@ export const textosPedido: Record<Idioma, typeof es> = {
     porCorreo: "Enviar a encomenda por e-mail",
     agotado: "O que tinha escolhido acabou de esgotar.",
     opcional: "opcional", elige: "Escolha um país", prefijo: "Indicativo", enviamos: "Por agora só enviamos para Espanha continental.",
+    correoFijo: "É o e-mail da sua conta. Para usar outro, termine a sessão.",
     campos: {
       falta: "Falta este dado.",
       raro: "Há caracteres que não são aceites. Verifique.",
@@ -143,6 +148,7 @@ export const textosPedido: Record<Idioma, typeof es> = {
     porCorreo: "Invia l’ordine per e-mail",
     agotado: "Quello che avevi scelto è appena andato esaurito.",
     opcional: "facoltativo", elige: "Scegli un paese", prefijo: "Prefisso", enviamos: "Per ora spediamo solo nella Spagna peninsulare.",
+    correoFijo: "È l’e-mail del tuo account. Per usarne un’altra, esci.",
     campos: {
       falta: "Questo dato è obbligatorio.",
       raro: "Alcuni caratteri non sono ammessi. Controlla.",
@@ -169,6 +175,7 @@ export const textosPedido: Record<Idioma, typeof es> = {
     porCorreo: "Bestellung per E-Mail senden",
     agotado: "Die gewählten Produkte sind soeben ausverkauft.",
     opcional: "optional", elige: "Land wählen", prefijo: "Ländervorwahl", enviamos: "Wir liefern derzeit nur auf das spanische Festland.",
+    correoFijo: "Das ist die E-Mail Ihres Kontos. Um eine andere zu verwenden, melden Sie sich ab.",
     campos: {
       falta: "Diese Angabe fehlt.",
       raro: "Einige Zeichen sind nicht erlaubt. Bitte prüfen.",

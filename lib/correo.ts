@@ -2,7 +2,8 @@ import "server-only";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import nodemailer from "nodemailer";
-import { CONTACTO } from "./contenido";
+import { CONTACTO, type Idioma } from "./contenido";
+import { correoBorrada, correoCodigo } from "./correo-cuenta";
 import { type Aviso, type Correo, correoCliente, correoTienda } from "./correo-pedido";
 
 type Direccion = { name: string; address: string };
@@ -43,3 +44,10 @@ export const avisarPedido = (a: Aviso) =>
 /** A quien compra. Responder escribe a la tienda. */
 export const confirmarPedido = (a: Aviso) =>
   enviar("González-Regalado Gourmet", comprador(a), tienda(), (logo) => correoCliente(a, logo));
+
+/** El código para entrar en la cuenta o para borrarla. */
+export const mandarCodigo = (email: string, codigo: string, lang: Idioma, para: "entrar" | "borrar") =>
+  enviar("González-Regalado Gourmet", email, tienda(), (logo) => correoCodigo(codigo, lang, para, logo));
+
+export const avisarBorrado = (email: string, lang: Idioma) =>
+  enviar("González-Regalado Gourmet", email, tienda(), (logo) => correoBorrada(lang, logo));

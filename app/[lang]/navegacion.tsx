@@ -38,11 +38,13 @@ export default function Navegacion({
   etiquetas,
   idiomas,
   textoMenu,
+  textoCuenta,
 }: {
   lang: Idioma;
   etiquetas: Enlace[];
   idiomas: Lengua[];
   textoMenu: string;
+  textoCuenta: string;
 }) {
   const selectorIdioma = useRef<HTMLDetailsElement>(null);
   const [abierto, setAbierto] = useState(false);
@@ -92,6 +94,11 @@ export default function Navegacion({
 
   // el menú desplegado necesita fondo sí o sí, aunque esté sobre el hero
   const condensada = solida || abierto;
+
+  function cerrarMenus() {
+    setAbierto(false);
+    if (selectorIdioma.current) selectorIdioma.current.open = false;
+  }
 
   return (
     <header
@@ -168,10 +175,16 @@ export default function Navegacion({
           </details>
         </nav>
 
-        <BotonCarrito cerrarMenu={() => {
-          setAbierto(false);
-          if (selectorIdioma.current) selectorIdioma.current.open = false;
-        }} />
+        {/* El mismo enlace para todos: así las páginas siguen siendo estáticas. */}
+        <Link href={`/${lang}/account/`} aria-label={textoCuenta} onClick={cerrarMenus}
+          className="ml-auto grid size-11 shrink-0 place-items-center text-[var(--tinta-nav-fuerte)] hover:text-[var(--tinta-nav-activo)] lg:ml-0">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="size-6">
+            <circle cx="12" cy="7.5" r="4" />
+            <path d="M4 21c.6-4.2 3.8-6.5 8-6.5s7.4 2.3 8 6.5" />
+          </svg>
+        </Link>
+        <BotonCarrito cerrarMenu={cerrarMenus} />
 
         <button
           type="button"

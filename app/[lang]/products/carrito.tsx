@@ -38,7 +38,7 @@ export function BotonCarrito({ cerrarMenu }: { cerrarMenu: () => void }) {
   const { titulo, total, lang } = useCarrito();
   return (
     <Link href={`/${lang}/cart/`} aria-label={`${titulo} (${total})`} onClick={cerrarMenu}
-      className="relative ml-auto grid size-11 shrink-0 cursor-pointer place-items-center text-[var(--tinta-nav-fuerte)] hover:text-[var(--tinta-nav-activo)] lg:ml-0">
+      className="relative -ml-2 grid size-11 shrink-0 cursor-pointer place-items-center text-[var(--tinta-nav-fuerte)] hover:text-[var(--tinta-nav-activo)]">
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
         strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="size-6">
         <path d="M1.5 3H4l3.2 12.2a2 2 0 0 0 2 1.5h9.3M5 6h17l-2.2 7H6.7" />

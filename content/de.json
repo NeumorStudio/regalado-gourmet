@@ -160,7 +160,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Wir speichern die Daten jeder Bestellung, und Sie können eine Kopie anfordern. Die Bestellung ist in allen Sprachen der Website möglich."
+    "texto": "Wir speichern die Daten jeder Bestellung, und Sie können eine Kopie anfordern. Die Bestellung ist in allen Sprachen der Website möglich. Ein Konto ist freiwillig. Wenn Sie eines anlegen, können Sie darin auch die mit Ihrer E-Mail bezahlten Bestellungen einsehen."
    },
    {
     "tipo": "h2",
@@ -362,11 +362,15 @@
    },
    {
     "tipo": "p",
-    "texto": "Diese Website hat keine Benutzerregistrierung. Folgende Daten werden verarbeitet:"
+    "texto": "Sie können ohne Registrierung einkaufen. Ein Konto anzulegen ist freiwillig. Folgende Daten werden verarbeitet:"
    },
    {
     "tipo": "li",
     "texto": "Bestelldaten, die Sie im Warenkorb eingeben: Name, E-Mail, Telefon, Lieferadresse, Produkte und Anmerkungen."
+   },
+   {
+    "tipo": "li",
+    "texto": "Daten Ihres Kontos, falls Sie eines anlegen: E-Mail, die darin gespeicherten Kontakt- und Lieferdaten und technische Daten Ihrer Anmeldungen. Um Missbrauch bei der Anforderung von Anmeldecodes zu verhindern, erfassen wir E-Mail und IP-Adresse für kurze Zeit in verschlüsselter Form."
    },
    {
     "tipo": "li",
@@ -394,6 +398,10 @@
    },
    {
     "tipo": "li",
+    "texto": "Verwaltung Ihres Kontos, falls Sie eines anlegen: Anmeldung, Einsicht in Ihre Bestellungen und Speicherung Ihrer Daten für künftige Einkäufe. Rechtsgrundlage: Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO) und zur Verhinderung von Missbrauch berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO)."
+   },
+   {
+    "tipo": "li",
     "texto": "Beantwortung Ihrer Anfragen und Pflege der Geschäftsbeziehung mit Kunden, sowohl Privatpersonen als auch gewerblichen Kunden. Rechtsgrundlage: vorvertragliche Maßnahmen oder Vertragserfüllung und, hilfsweise, berechtigtes Interesse (Art. 6 Abs. 1 lit. b und f DSGVO)."
    },
    {
@@ -418,7 +426,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Die Bestellungen werden bei Supabase, dem Anbieter der Datenbank, auf Servern in der Europäischen Union (Paris) gespeichert. Lieferadresse und Kontaktdaten werden zur Zustellung an das Transportunternehmen weitergegeben. Benachrichtigungen und Zusammenfassungen zu Bestellungen werden über unseren E-Mail-Anbieter versendet."
+    "texto": "Die Bestellungen und Konten werden bei Supabase, dem Anbieter der Datenbank, auf Servern in der Europäischen Union (Paris) gespeichert. Lieferadresse und Kontaktdaten werden zur Zustellung an das Transportunternehmen weitergegeben. Benachrichtigungen und Zusammenfassungen zu Bestellungen sowie Anmeldecodes werden über unseren E-Mail-Anbieter versendet."
    },
    {
     "tipo": "p",
@@ -434,7 +442,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Daten aus Anfragen und der Geschäftsbeziehung werden für die Dauer der Beziehung und danach für die Verjährungsfristen etwaiger rechtlicher Ansprüche gespeichert. Technische Protokolle werden gemäß den Richtlinien des Hosting-Anbieters gespeichert. Bestelldaten werden so lange gespeichert, wie es steuer- und buchhaltungsrechtliche Pflichten verlangen und solange Ansprüche geltend gemacht werden können."
+    "texto": "Daten aus Anfragen und der Geschäftsbeziehung werden für die Dauer der Beziehung und danach für die Verjährungsfristen etwaiger rechtlicher Ansprüche gespeichert. Technische Protokolle werden gemäß den Richtlinien des Hosting-Anbieters gespeichert. Bestelldaten werden so lange gespeichert, wie es steuer- und buchhaltungsrechtliche Pflichten verlangen und solange Ansprüche geltend gemacht werden können. Die Daten Ihres Kontos werden gespeichert, bis Sie es löschen. Die Löschung entfernt keine bereits aufgegebenen Bestellungen; für diese gelten die genannten Fristen."
    },
    {
     "tipo": "h2",
@@ -442,7 +450,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Diese Website verwendet keine eigenen oder fremden Cookies, die eine Einwilligung erfordern, und zeigt daher kein Cookie-Banner an."
+    "texto": "Diese Website verwendet keine eigenen oder fremden Cookies, die eine Einwilligung erfordern, und zeigt daher kein Cookie-Banner an. Wenn Sie sich in Ihrem Konto anmelden, verwenden wir technische Cookies nur, um Ihre Sitzung aufrechtzuerhalten. Sie laufen nach 30 Tagen ohne Nutzung oder beim Abmelden ab."
    },
    {
     "tipo": "h2",
@@ -450,7 +458,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Sie können Ihre Rechte auf Auskunft, Berichtigung, Löschung, Widerspruch, Einschränkung der Verarbeitung und Datenübertragbarkeit ausüben, indem Sie an contacto@regaladogourmet.com schreiben, das ausgeübte Recht angeben und eine Kopie eines Ausweisdokuments beifügen."
+    "texto": "Sie können Ihre Rechte auf Auskunft, Berichtigung, Löschung, Widerspruch, Einschränkung der Verarbeitung und Datenübertragbarkeit ausüben, indem Sie an contacto@regaladogourmet.com schreiben, das ausgeübte Recht angeben und eine Kopie eines Ausweisdokuments beifügen. Wenn Sie ein Konto haben, können Sie Ihre gespeicherten Daten direkt auf der Website berichtigen und das Konto dort löschen."
    },
    {
     "tipo": "p",

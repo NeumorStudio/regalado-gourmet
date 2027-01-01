@@ -6,11 +6,14 @@ import { useEffect, useState } from "react";
 import type { Idioma } from "@/lib/contenido";
 import type { Pais } from "@/lib/paises";
 import { cuentas, euros, ivaIncluido, nombreDe, quedan, tarifas, textosCarrito, type Linea } from "@/lib/ventas";
+import { misDatos } from "../account/acciones";
+import { textosCuenta } from "../account/textos-cuenta";
+import { desdeCuenta } from "../campos";
 import { useCarrito } from "../products/carrito";
 import { type Fallo, Formulario, ID_FORMULARIO } from "./formulario";
 import { dejarPago, pedidoPagado } from "./pedir";
 import { textosPedido } from "./textos-pedido";
-import { guardarVisita, leerVisita, type Visita } from "./visita";
+import { guardarVisita, leerVisita } from "./visita";
 
 const etiquetas = {
   es: ["Seguir comprando", "Resumen del pedido", "Productos", "Envío", "Explorar el catálogo"],
@@ -60,7 +63,8 @@ export default function Resumen({ email, paises, prefijos }: { email: string; pa
   // Aquí y no en el formulario: si se agota lo único que había, el formulario desaparece.
   const [error, avisar] = useState<Fallo>(null);
   const [pedido, recibir] = useState<{ numero: number; email?: string } | null>(null);
-  const [previo, recordar] = useState<Visita | null>(null);
+  const [previo, recordar] = useState<React.ComponentProps<typeof Formulario>["previo"]>(null);
+  const [conCuenta, entrar] = useState(false);
   // Hasta saber si viene de pagar no se enseña el carrito.
   const [mirando, mirar] = useState(true);
   useEffect(() => {
@@ -77,6 +81,14 @@ export default function Resumen({ email, paises, prefijos }: { email: string; pa
         recordar(visita);
         await dejarPago(visita.pedido).catch(() => {});
         guardarVisita(null);
+      }
+      // Quien no ha entrado no espera, y quien sí, como mucho tres segundos. Lo escrito antes de ir a pagar manda sobre lo guardado.
+      const mio = !numero && document.cookie.includes("gr_cuenta=1")
+        ? await Promise.race([misDatos().catch(() => null), new Promise<null>((r) => setTimeout(r, 3000, null))]) : null;
+      if (mio) {
+        const { cliente, prefijo } = visita ?? desdeCuenta(mio.datos ?? {}, prefijos);
+        recordar({ cliente: { ...cliente, email: mio.email }, prefijo });
+        entrar(true);
       }
       mirar(false);
     }
@@ -130,6 +142,9 @@ export default function Resumen({ email, paises, prefijos }: { email: string; pa
           )}
           <Link href={ruta} className="placa placa-oro mt-8 inline-block bg-negro px-7 py-4 font-sans text-xs font-semibold tracking-widest text-crema uppercase hover:bg-tinta-2">
             {explorar} <span aria-hidden>→</span>
+          </Link>
+          <Link href={`/${lang}/account/`} className="mx-auto mt-4 flex min-h-11 w-fit items-center font-sans text-sm text-oro-tinta underline underline-offset-4">
+            {textosCuenta[lang].ver}
           </Link>
         </div>
       ) : !total ? (
@@ -185,7 +200,7 @@ export default function Resumen({ email, paises, prefijos }: { email: string; pa
               })}
             </ul>
             <Formulario lang={lang} paises={paises} prefijos={prefijos} lineas={lineas} total={aPagar} correo={correo}
-              error={error} avisar={avisar} enviando={marcarEnviando} previo={previo} />
+              error={error} avisar={avisar} enviando={marcarEnviando} previo={previo} correoFijo={conCuenta} />
           </div>
           <aside className="rounded-sm bg-negro p-2 text-crema lg:sticky lg:top-28">
             <div className="border border-oro/35 px-5 py-7 sm:px-6">

@@ -161,7 +161,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Guardamos los datos de cada pedido y puede pedirnos una copia. El pedido se puede hacer en cualquiera de los idiomas de la web."
+    "texto": "Guardamos los datos de cada pedido y puede pedirnos una copia. El pedido se puede hacer en cualquiera de los idiomas de la web. Tener cuenta es opcional. Si crea una, también podrá consultar en ella los pedidos pagados con su correo."
    },
    {
     "tipo": "h2",
@@ -363,11 +363,15 @@
    },
    {
     "tipo": "p",
-    "texto": "Este sitio web no tiene registro de usuarios. Se tratan los siguientes datos:"
+    "texto": "Puede comprar sin registrarse. Crear una cuenta es opcional. Se tratan los siguientes datos:"
    },
    {
     "tipo": "li",
     "texto": "Datos del pedido que usted rellena en el carrito: nombre, correo electrónico, teléfono, dirección de entrega, productos y observaciones."
+   },
+   {
+    "tipo": "li",
+    "texto": "Datos de su cuenta, si la crea: correo electrónico, los datos de contacto y de entrega que guarde en ella y los datos técnicos de sus accesos. Para evitar abusos al pedir códigos de acceso, registramos durante un breve periodo el correo y la dirección IP de forma codificada."
    },
    {
     "tipo": "li",
@@ -395,6 +399,10 @@
    },
    {
     "tipo": "li",
+    "texto": "Gestionar su cuenta, si la crea: permitirle entrar, consultar sus pedidos y guardar sus datos para próximas compras. Base jurídica: ejecución de un contrato (art. 6.1.b del RGPD) y, para evitar abusos, interés legítimo (art. 6.1.f del RGPD)."
+   },
+   {
+    "tipo": "li",
     "texto": "Atender sus consultas y gestionar la relación comercial con los clientes, tanto particulares como profesionales. Base jurídica: medidas precontractuales o ejecución de un contrato y, en su defecto, interés legítimo (art. 6.1.b y 6.1.f del RGPD)."
    },
    {
@@ -419,7 +427,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Los pedidos se guardan en Supabase, proveedor de la base de datos, en servidores situados en la Unión Europea (París). La dirección de entrega y los datos de contacto se comunican a la empresa de transporte para entregar el pedido. Los avisos y resúmenes de los pedidos se envían a través de nuestro proveedor de correo electrónico."
+    "texto": "Los pedidos y las cuentas se guardan en Supabase, proveedor de la base de datos, en servidores situados en la Unión Europea (París). La dirección de entrega y los datos de contacto se comunican a la empresa de transporte para entregar el pedido. Los avisos y resúmenes de los pedidos y los códigos de acceso se envían a través de nuestro proveedor de correo electrónico."
    },
    {
     "tipo": "p",
@@ -435,7 +443,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Los datos de las consultas y de la relación comercial se conservan mientras dure la relación y, después, durante los plazos de prescripción de las responsabilidades legales. Los registros técnicos se conservan según la política del proveedor de alojamiento. Los datos de los pedidos se conservan durante los plazos que exigen las obligaciones fiscales y contables y mientras puedan presentarse reclamaciones."
+    "texto": "Los datos de las consultas y de la relación comercial se conservan mientras dure la relación y, después, durante los plazos de prescripción de las responsabilidades legales. Los registros técnicos se conservan según la política del proveedor de alojamiento. Los datos de los pedidos se conservan durante los plazos que exigen las obligaciones fiscales y contables y mientras puedan presentarse reclamaciones. Los datos de su cuenta se conservan hasta que usted la borre. Borrarla no elimina los pedidos ya hechos, que siguen estos plazos."
    },
    {
     "tipo": "h2",
@@ -443,7 +451,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Este sitio no utiliza cookies propias ni de terceros que requieran consentimiento, por lo que no muestra banner de cookies."
+    "texto": "Este sitio no utiliza cookies propias ni de terceros que requieran consentimiento, por lo que no muestra banner de cookies. Si entra en su cuenta, usamos cookies técnicas solo para mantener su sesión. Caducan a los 30 días sin usarla o cuando la cierra."
    },
    {
     "tipo": "h2",
@@ -451,7 +459,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Puede ejercer sus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad escribiendo a contacto@regaladogourmet.com, indicando el derecho que ejerce y adjuntando copia de un documento identificativo."
+    "texto": "Puede ejercer sus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad escribiendo a contacto@regaladogourmet.com, indicando el derecho que ejerce y adjuntando copia de un documento identificativo. Si tiene cuenta, puede corregir sus datos guardados y borrarla desde la propia web."
    },
    {
     "tipo": "p",

@@ -160,7 +160,7 @@
    },
    {
     "tipo": "p",
-    "texto": "We keep the details of each order and you can ask us for a copy. Orders can be placed in any of the languages of the website."
+    "texto": "We keep the details of each order and you can ask us for a copy. Orders can be placed in any of the languages of the website. Having an account is optional. If you create one, you can also view in it the orders paid for with your email."
    },
    {
     "tipo": "h2",
@@ -362,11 +362,15 @@
    },
    {
     "tipo": "p",
-    "texto": "This website has no user registration. The following data is processed:"
+    "texto": "You can buy without registering. Creating an account is optional. The following data is processed:"
    },
    {
     "tipo": "li",
     "texto": "Order details you fill in at the cart: name, email, telephone, delivery address, products and notes."
+   },
+   {
+    "tipo": "li",
+    "texto": "Details of your account, if you create one: email, the contact and delivery details you save in it and the technical data of your sign-ins. To prevent abuse when sign-in codes are requested, we record the email and IP address in encoded form for a short period."
    },
    {
     "tipo": "li",
@@ -394,6 +398,10 @@
    },
    {
     "tipo": "li",
+    "texto": "Managing your account, if you create one: letting you sign in, view your orders and save your details for future purchases. Legal basis: performance of a contract (Art. 6(1)(b) GDPR) and, to prevent abuse, legitimate interest (Art. 6(1)(f) GDPR)."
+   },
+   {
+    "tipo": "li",
     "texto": "To answer your enquiries and manage the business relationship with customers, both private individuals and professionals. Legal basis: pre-contractual measures or performance of a contract and, failing that, legitimate interest (Art. 6.1.b and 6.1.f GDPR)."
    },
    {
@@ -418,7 +426,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Orders are stored with Supabase, the database provider, on servers located in the European Union (Paris). The delivery address and contact details are passed to the carrier in order to deliver the order. Order notifications and summaries are sent through our email provider."
+    "texto": "Orders and accounts are stored with Supabase, the database provider, on servers located in the European Union (Paris). The delivery address and contact details are passed to the carrier in order to deliver the order. Order notifications and summaries and sign-in codes are sent through our email provider."
    },
    {
     "tipo": "p",
@@ -434,7 +442,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Data from enquiries and the business relationship is kept for as long as the relationship lasts and, afterwards, for the limitation periods of any legal liabilities. Technical logs are kept in accordance with the hosting provider's policy. Order data is kept for the periods required by tax and accounting obligations and for as long as claims may be made."
+    "texto": "Data from enquiries and the business relationship is kept for as long as the relationship lasts and, afterwards, for the limitation periods of any legal liabilities. Technical logs are kept in accordance with the hosting provider's policy. Order data is kept for the periods required by tax and accounting obligations and for as long as claims may be made. Your account data is kept until you delete the account. Deleting it does not remove orders already placed, which follow these periods."
    },
    {
     "tipo": "h2",
@@ -442,7 +450,7 @@
    },
    {
     "tipo": "p",
-    "texto": "This site does not use first-party or third-party cookies that require consent, so it does not show a cookie banner."
+    "texto": "This site does not use first-party or third-party cookies that require consent, so it does not show a cookie banner. If you sign in to your account, we use technical cookies only to keep you signed in. They expire after 30 days without use or when you sign out."
    },
    {
     "tipo": "h2",
@@ -450,7 +458,7 @@
    },
    {
     "tipo": "p",
-    "texto": "You may exercise your rights of access, rectification, erasure, objection, restriction of processing and portability by writing to contacto@regaladogourmet.com, stating the right you wish to exercise and attaching a copy of an identity document."
+    "texto": "You may exercise your rights of access, rectification, erasure, objection, restriction of processing and portability by writing to contacto@regaladogourmet.com, stating the right you wish to exercise and attaching a copy of an identity document. If you have an account, you can correct your saved details and delete the account on the website itself."
    },
    {
     "tipo": "p",

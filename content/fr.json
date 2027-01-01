@@ -160,7 +160,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Nous conservons les données de chaque commande et vous pouvez nous en demander une copie. La commande peut être passée dans toutes les langues du site."
+    "texto": "Nous conservons les données de chaque commande et vous pouvez nous en demander une copie. La commande peut être passée dans toutes les langues du site. Le compte est facultatif. Si vous en créez un, vous pourrez aussi y consulter les commandes payées avec votre adresse électronique."
    },
    {
     "tipo": "h2",
@@ -362,11 +362,15 @@
    },
    {
     "tipo": "p",
-    "texto": "Ce site web ne comporte pas d'inscription d'utilisateurs. Les données suivantes sont traitées :"
+    "texto": "Vous pouvez acheter sans vous inscrire. La création d'un compte est facultative. Les données suivantes sont traitées :"
    },
    {
     "tipo": "li",
     "texto": "Les données de commande que vous saisissez dans le panier : nom, adresse électronique, téléphone, adresse de livraison, produits et remarques."
+   },
+   {
+    "tipo": "li",
+    "texto": "Les données de votre compte, si vous en créez un : adresse électronique, coordonnées et adresse de livraison que vous y enregistrez et données techniques de vos connexions. Afin d'éviter les abus lors des demandes de codes de connexion, nous enregistrons pendant une courte période l'adresse électronique et l'adresse IP sous forme codée."
    },
    {
     "tipo": "li",
@@ -394,6 +398,10 @@
    },
    {
     "tipo": "li",
+    "texto": "Gérer votre compte, si vous en créez un : vous permettre de vous connecter, de consulter vos commandes et d'enregistrer vos coordonnées pour vos prochains achats. Base juridique : exécution d'un contrat (art. 6.1.b du RGPD) et, pour éviter les abus, intérêt légitime (art. 6.1.f du RGPD)."
+   },
+   {
+    "tipo": "li",
     "texto": "Répondre à vos demandes et gérer la relation commerciale avec les clients, particuliers comme professionnels. Base juridique : mesures précontractuelles ou exécution d'un contrat et, à défaut, intérêt légitime (art. 6.1.b et 6.1.f du RGPD)."
    },
    {
@@ -418,7 +426,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Les commandes sont enregistrées chez Supabase, fournisseur de la base de données, sur des serveurs situés dans l'Union européenne (Paris). L'adresse de livraison et les coordonnées sont communiquées au transporteur pour livrer la commande. Les avis et récapitulatifs de commande sont envoyés par l'intermédiaire de notre fournisseur de messagerie électronique."
+    "texto": "Les commandes et les comptes sont enregistrés chez Supabase, fournisseur de la base de données, sur des serveurs situés dans l'Union européenne (Paris). L'adresse de livraison et les coordonnées sont communiquées au transporteur pour livrer la commande. Les avis et récapitulatifs de commande et les codes de connexion sont envoyés par l'intermédiaire de notre fournisseur de messagerie électronique."
    },
    {
     "tipo": "p",
@@ -434,7 +442,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Les données relatives aux demandes et à la relation commerciale sont conservées pendant la durée de la relation puis, ensuite, pendant les délais de prescription des responsabilités légales. Les journaux techniques sont conservés selon la politique de l'hébergeur. Les données des commandes sont conservées pendant les durées exigées par les obligations fiscales et comptables et tant que des réclamations peuvent être présentées."
+    "texto": "Les données relatives aux demandes et à la relation commerciale sont conservées pendant la durée de la relation puis, ensuite, pendant les délais de prescription des responsabilités légales. Les journaux techniques sont conservés selon la politique de l'hébergeur. Les données des commandes sont conservées pendant les durées exigées par les obligations fiscales et comptables et tant que des réclamations peuvent être présentées. Les données de votre compte sont conservées jusqu'à ce que vous le supprimiez. Sa suppression n'efface pas les commandes déjà passées, qui suivent ces durées."
    },
    {
     "tipo": "h2",
@@ -442,7 +450,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Ce site n'utilise pas de cookies propres ou de tiers nécessitant un consentement et n'affiche donc pas de bandeau de cookies."
+    "texto": "Ce site n'utilise pas de cookies propres ou de tiers nécessitant un consentement et n'affiche donc pas de bandeau de cookies. Si vous vous connectez à votre compte, nous utilisons des cookies techniques uniquement pour maintenir votre session. Ils expirent après 30 jours sans utilisation ou lorsque vous vous déconnectez."
    },
    {
     "tipo": "h2",
@@ -450,7 +458,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Vous pouvez exercer vos droits d'accès, de rectification, d'effacement, d'opposition, de limitation du traitement et de portabilité en écrivant à contacto@regaladogourmet.com, en indiquant le droit exercé et en joignant une copie d'une pièce d'identité."
+    "texto": "Vous pouvez exercer vos droits d'accès, de rectification, d'effacement, d'opposition, de limitation du traitement et de portabilité en écrivant à contacto@regaladogourmet.com, en indiquant le droit exercé et en joignant une copie d'une pièce d'identité. Si vous avez un compte, vous pouvez corriger vos données enregistrées et le supprimer directement sur le site."
    },
    {
     "tipo": "p",

@@ -160,7 +160,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Guardamos os dados de cada encomenda e pode pedir-nos uma cópia. A encomenda pode ser feita em qualquer um dos idiomas do sítio."
+    "texto": "Guardamos os dados de cada encomenda e pode pedir-nos uma cópia. A encomenda pode ser feita em qualquer um dos idiomas do sítio. Ter conta é opcional. Se criar uma, também poderá consultar nela as encomendas pagas com o seu e-mail."
    },
    {
     "tipo": "h2",
@@ -362,11 +362,15 @@
    },
    {
     "tipo": "p",
-    "texto": "Este sítio web não tem registo de utilizadores. São tratados os seguintes dados:"
+    "texto": "Pode comprar sem se registar. Criar uma conta é opcional. São tratados os seguintes dados:"
    },
    {
     "tipo": "li",
     "texto": "Os dados da encomenda que preenche no carrinho: nome, correio eletrónico, telefone, morada de entrega, produtos e observações."
+   },
+   {
+    "tipo": "li",
+    "texto": "Os dados da sua conta, se a criar: correio eletrónico, os dados de contacto e de entrega que nela guardar e os dados técnicos dos seus acessos. Para evitar abusos nos pedidos de códigos de acesso, registamos durante um breve período o correio eletrónico e o endereço IP de forma codificada."
    },
    {
     "tipo": "li",
@@ -394,6 +398,10 @@
    },
    {
     "tipo": "li",
+    "texto": "Gerir a sua conta, se a criar: permitir-lhe entrar, consultar as suas encomendas e guardar os seus dados para próximas compras. Base jurídica: execução de um contrato (art. 6.º, n.º 1, alínea b), do RGPD) e, para evitar abusos, interesse legítimo (art. 6.º, n.º 1, alínea f), do RGPD)."
+   },
+   {
+    "tipo": "li",
     "texto": "Responder às suas questões e gerir a relação comercial com os clientes, tanto particulares como profissionais. Base jurídica: diligências pré-contratuais ou execução de um contrato e, na sua falta, interesse legítimo (art. 6.º, n.º 1, alíneas b) e f), do RGPD)."
    },
    {
@@ -418,7 +426,7 @@
    },
    {
     "tipo": "p",
-    "texto": "As encomendas são guardadas na Supabase, fornecedora da base de dados, em servidores situados na União Europeia (Paris). A morada de entrega e os dados de contacto são comunicados à transportadora para entregar a encomenda. Os avisos e resumos das encomendas são enviados através do nosso fornecedor de correio eletrónico."
+    "texto": "As encomendas e as contas são guardadas na Supabase, fornecedora da base de dados, em servidores situados na União Europeia (Paris). A morada de entrega e os dados de contacto são comunicados à transportadora para entregar a encomenda. Os avisos e resumos das encomendas e os códigos de acesso são enviados através do nosso fornecedor de correio eletrónico."
    },
    {
     "tipo": "p",
@@ -434,7 +442,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Os dados das questões e da relação comercial são conservados enquanto durar a relação e, depois, durante os prazos de prescrição das responsabilidades legais. Os registos técnicos são conservados de acordo com a política do fornecedor de alojamento. Os dados das encomendas são conservados durante os prazos exigidos pelas obrigações fiscais e contabilísticas e enquanto puderem ser apresentadas reclamações."
+    "texto": "Os dados das questões e da relação comercial são conservados enquanto durar a relação e, depois, durante os prazos de prescrição das responsabilidades legais. Os registos técnicos são conservados de acordo com a política do fornecedor de alojamento. Os dados das encomendas são conservados durante os prazos exigidos pelas obrigações fiscais e contabilísticas e enquanto puderem ser apresentadas reclamações. Os dados da sua conta são conservados até que a elimine. Eliminá-la não apaga as encomendas já feitas, que seguem estes prazos."
    },
    {
     "tipo": "h2",
@@ -442,7 +450,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Este sítio não utiliza cookies próprios nem de terceiros que exijam consentimento, pelo que não apresenta banner de cookies."
+    "texto": "Este sítio não utiliza cookies próprios nem de terceiros que exijam consentimento, pelo que não apresenta banner de cookies. Se entrar na sua conta, usamos cookies técnicos apenas para manter a sua sessão. Expiram após 30 dias sem utilização ou quando a termina."
    },
    {
     "tipo": "h2",
@@ -450,7 +458,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Pode exercer os direitos de acesso, retificação, apagamento, oposição, limitação do tratamento e portabilidade escrevendo para contacto@regaladogourmet.com, indicando o direito que exerce e anexando cópia de um documento de identificação."
+    "texto": "Pode exercer os direitos de acesso, retificação, apagamento, oposição, limitação do tratamento e portabilidade escrevendo para contacto@regaladogourmet.com, indicando o direito que exerce e anexando cópia de um documento de identificação. Se tiver conta, pode corrigir os seus dados guardados e eliminá-la no próprio sítio."
    },
    {
     "tipo": "p",

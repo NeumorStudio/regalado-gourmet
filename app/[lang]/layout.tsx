@@ -11,6 +11,7 @@ import {
 import CatalogoCarrito from "./products/catalogo-carrito";
 import Navegacion from "./navegacion";
 import Colaboracion from "./colaboracion";
+import { textosCuenta } from "./account/textos-cuenta";
 import { Analytics } from "@vercel/analytics/next";
 
 const lora = Lora({
@@ -107,6 +108,7 @@ export default async function Layout({
             ]}
             idiomas={IDIOMAS.map((l) => ({ codigo: l, nombre: NOMBRE_IDIOMA[l], href: `/${l}/` }))}
             textoMenu={t.menu}
+            textoCuenta={textosCuenta[lang].titulo}
           />
 
           <main className="flex-1">{children}</main>

@@ -41,6 +41,38 @@ export async function generateMetadata({
 }
 
 /**
+ * En qué formatos se sirve lo que no se vende online: el cliente quiere que un
+ * distribuidor vea las cantidades. Lo que sí se vende los enseña al comprar.
+ */
+function Formatos({ formatos, lang }: { formatos: Ficha["formatos"]; lang: Idioma }) {
+  const t = T[lang];
+  return (
+    <div>
+      <div className="filete mt-3.5" />
+      <dl className="mt-3">
+        {formatos.map((g) => (
+          <div key={g.forma || "todos"} className="mt-2.5 first:mt-0">
+            {/* Sin el `dt`, un lector de pantalla suelta cifras sin decir de qué son. */}
+            <dt className="sr-only">{g.forma ? t[g.forma] : t.formatos}</dt>
+            <dd>
+              {g.forma === "curacion" ? (
+                <p className="curaciones">{g.valores.map((v) => v.texto).join(" · ")}</p>
+              ) : (
+                <ul className="formatos">
+                  {g.valores.map((v) => (
+                    <li key={v.id} className="placa-formato">{v.texto}</li>
+                  ))}
+                </ul>
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
+
+/**
  * La rejilla de productos. Los formatos se solicitan por presupuesto y
  * la tarifa detallada se manda aparte.
  *
@@ -92,7 +124,9 @@ function Rejilla({ fichas, lang }: { fichas: Ficha[]; lang: Idioma }) {
             <p className="mt-1 font-sans text-xs text-tinta-3">{f.caracter}</p>
           )}
 
-          <Agregar clave={f.clave} />
+          <Agregar clave={f.clave}>
+            {f.formatos.length > 0 && <Formatos formatos={f.formatos} lang={lang} />}
+          </Agregar>
         </li>
       ))}
     </ul>

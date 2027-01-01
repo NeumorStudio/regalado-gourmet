@@ -54,12 +54,15 @@ export function BotonCarrito({ cerrarMenu }: { cerrarMenu: () => void }) {
   );
 }
 
-export function Agregar({ clave }: { clave: string }) {
+/** Precio y botón de lo que se vende. Lo demás enseña `children`: los formatos en que se sirve. */
+export function Agregar({ clave, children }: { clave: string; children?: React.ReactNode }) {
   const { abrir, agregar, catalogo, lang } = useCarrito();
   const venta = catalogo.get(clave)?.venta;
   // Sin `venta` no se vende online: lo dice, sin precio y sin botón. «Sin stock» es para lo que sí se vende y está agotado.
   const precios = [...new Set(venta?.map((v) => v.precio))].sort((a, b) => a - b);
   return (
+    <>
+    {!venta && children}
     <div className="mt-auto">
       {venta && (
         <p className="mt-3 text-lg tabular-nums">
@@ -82,6 +85,7 @@ export function Agregar({ clave }: { clave: string }) {
       </button>
       )}
     </div>
+    </>
   );
 }
 

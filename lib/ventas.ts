@@ -7,7 +7,7 @@ export type Articulo = {
   antetitulo: string;
   caracter: string;
   foto: string;
-  /** `precio` en céntimos y sin IVA. Con `stock` 0 se ve el precio pero no se puede comprar. */
+  /** `precio` en céntimos y con IVA. Con `stock` 0 se ve el precio pero no se puede comprar. */
   venta: { id: string; texto: string; precio: number; stock: number }[];
   /** Tipo de IVA en %. */
   iva: number;
@@ -15,38 +15,46 @@ export type Articulo = {
 };
 export type Linea = { clave: string; variante: string; cantidad: number };
 
+/** El precio que ve el cliente, en céntimos. En la base se guarda sin IVA; se redondea por unidad
+ *  para que dos unidades cuesten justo el doble. `crear_pedido` hace la misma cuenta. */
+export const conIva = (precio: number, iva: number) => Math.round(precio * (100 + iva) / 100);
+
 /** En céntimos. Si los productos con IVA superan `envioGratisDesde` el envío no se
  *  cobra; si no, cuesta `gastosEnvio`, sin IVA añadido. Los dos importes salen también en `aviso`. */
 export const envioGratisDesde = 5000;
 export const gastosEnvio = 550;
 
-/** El desglose de un carrito, en céntimos. Un solo redondeo por tipo de IVA, como en una factura. */
+/** El desglose de un carrito, en céntimos. `precio` lleva el IVA: `cuota` es la parte de `productos`
+ *  que es IVA, no se suma. Un solo redondeo por tipo, como en una factura. */
 export function cuentas(lineas: { precio: number; iva: number; cantidad: number }[]) {
-  const importe = lineas.reduce((s, l) => s + l.precio * l.cantidad, 0);
+  const productos = lineas.reduce((s, l) => s + l.precio * l.cantidad, 0);
   const impuestos = [...new Set(lineas.map((l) => l.iva))].sort((a, b) => a - b).map((tipo) => ({
     tipo,
-    cuota: Math.round(lineas.reduce((s, l) => l.iva === tipo ? s + l.precio * l.cantidad : s, 0) * tipo / 100),
+    cuota: Math.round(lineas.reduce((s, l) => l.iva === tipo ? s + l.precio * l.cantidad : s, 0) * tipo / (100 + tipo)),
   }));
-  const conIva = impuestos.reduce((s, i) => s + i.cuota, importe);
-  const portes = conIva > envioGratisDesde ? 0 : gastosEnvio;
-  return { importe, impuestos, portes, total: conIva + portes };
+  const portes = productos > envioGratisDesde ? 0 : gastosEnvio;
+  return { productos, impuestos, portes, total: productos + portes };
 }
 
 export const nombreDe = (a: Articulo, variante: string) =>
   [a.antetitulo, a.titulo, a.caracter, a.venta.find((v) => v.id === variante)?.texto].filter(Boolean).join(" · ");
+
+/** "IVA incluido (10 %)" */
+export const ivaIncluido = (lang: Idioma, tipo: number) =>
+  `${tarifas[lang].conIva} (${new Intl.NumberFormat(lang, { style: "percent", maximumFractionDigits: 2 }).format(tipo / 100)})`;
 
 export function euros(lang: Idioma, centimos: number) {
   return new Intl.NumberFormat(lang, { style: "currency", currency: "EUR" }).format(centimos / 100);
 }
 
 export const tarifas = {
-  es: { precio: "Precio por unidad", total: "Total", unidad: "ud.", aviso: "Envío: 5,50 €. Gratis en pedidos superiores a 50 €, IVA incluido", sinIva: "IVA no incluido", iva: "IVA", gratis: "Gratis", agotado: "Sin stock", cantidad: "Cantidad", agregar: "Añadir al carrito", pedir: "Solicitar pedido" },
-  en: { precio: "Unit price", total: "Total", unidad: "unit", aviso: "Shipping: €5.50. Free on orders over €50, VAT included", sinIva: "VAT not included", iva: "VAT", gratis: "Free", agotado: "Out of stock", cantidad: "Quantity", agregar: "Add to cart", pedir: "Request order" },
-  nb: { precio: "Enhetspris", total: "Totalt", unidad: "stk.", aviso: "Frakt: 5,50 €. Gratis på bestillinger over 50 €, inkl. mva.", sinIva: "Ekskl. mva.", iva: "Mva.", gratis: "Gratis", agotado: "Utsolgt", cantidad: "Antall", agregar: "Legg i handlekurven", pedir: "Send bestilling" },
-  fr: { precio: "Prix unitaire", total: "Total", unidad: "unité", aviso: "Livraison : 5,50 €. Offerte dès que la commande dépasse 50 € TVA incluse", sinIva: "TVA non incluse", iva: "TVA", gratis: "Offerte", agotado: "Rupture de stock", cantidad: "Quantité", agregar: "Ajouter au panier", pedir: "Demander la commande" },
-  pt: { precio: "Preço por unidade", total: "Total", unidad: "un.", aviso: "Envio: 5,50 €. Grátis em encomendas superiores a 50 €, IVA incluído", sinIva: "IVA não incluído", iva: "IVA", gratis: "Grátis", agotado: "Esgotado", cantidad: "Quantidade", agregar: "Adicionar ao carrinho", pedir: "Pedir encomenda" },
-  it: { precio: "Prezzo unitario", total: "Totale", unidad: "pz.", aviso: "Spedizione: 5,50 €. Gratuita per ordini superiori a 50 €, IVA inclusa", sinIva: "IVA esclusa", iva: "IVA", gratis: "Gratuita", agotado: "Esaurito", cantidad: "Quantità", agregar: "Aggiungi al carrello", pedir: "Richiedi ordine" },
-  de: { precio: "Stückpreis", total: "Gesamt", unidad: "Stk.", aviso: "Versand: 5,50 €. Kostenlos bei Bestellungen über 50 € inkl. MwSt.", sinIva: "Zzgl. MwSt.", iva: "MwSt.", gratis: "Kostenlos", agotado: "Nicht vorrätig", cantidad: "Menge", agregar: "In den Warenkorb", pedir: "Bestellung anfragen" },
+  es: { precio: "Precio por unidad", total: "Total", unidad: "ud.", aviso: "Envío: 5,50 €. Gratis en pedidos superiores a 50 €, IVA incluido", conIva: "IVA incluido", gratis: "Gratis", agotado: "Sin stock", cantidad: "Cantidad", agregar: "Añadir al carrito", pedir: "Solicitar pedido" },
+  en: { precio: "Unit price", total: "Total", unidad: "unit", aviso: "Shipping: €5.50. Free on orders over €50, VAT included", conIva: "VAT included", gratis: "Free", agotado: "Out of stock", cantidad: "Quantity", agregar: "Add to cart", pedir: "Request order" },
+  nb: { precio: "Enhetspris", total: "Totalt", unidad: "stk.", aviso: "Frakt: 5,50 €. Gratis på bestillinger over 50 €, inkl. mva.", conIva: "Inkl. mva.", gratis: "Gratis", agotado: "Utsolgt", cantidad: "Antall", agregar: "Legg i handlekurven", pedir: "Send bestilling" },
+  fr: { precio: "Prix unitaire", total: "Total", unidad: "unité", aviso: "Livraison : 5,50 €. Offerte dès que la commande dépasse 50 € TVA incluse", conIva: "TVA incluse", gratis: "Offerte", agotado: "Rupture de stock", cantidad: "Quantité", agregar: "Ajouter au panier", pedir: "Demander la commande" },
+  pt: { precio: "Preço por unidade", total: "Total", unidad: "un.", aviso: "Envio: 5,50 €. Grátis em encomendas superiores a 50 €, IVA incluído", conIva: "IVA incluído", gratis: "Grátis", agotado: "Esgotado", cantidad: "Quantidade", agregar: "Adicionar ao carrinho", pedir: "Pedir encomenda" },
+  it: { precio: "Prezzo unitario", total: "Totale", unidad: "pz.", aviso: "Spedizione: 5,50 €. Gratuita per ordini superiori a 50 €, IVA inclusa", conIva: "IVA inclusa", gratis: "Gratuita", agotado: "Esaurito", cantidad: "Quantità", agregar: "Aggiungi al carrello", pedir: "Richiedi ordine" },
+  de: { precio: "Stückpreis", total: "Gesamt", unidad: "Stk.", aviso: "Versand: 5,50 €. Kostenlos bei Bestellungen über 50 € inkl. MwSt.", conIva: "Inkl. MwSt.", gratis: "Kostenlos", agotado: "Nicht vorrätig", cantidad: "Menge", agregar: "In den Warenkorb", pedir: "Bestellung anfragen" },
 } satisfies Record<Idioma, Record<string, string>>;
 
 /** Por qué no se pueden pedir más. `puestas` son las que ya están en el carrito. */

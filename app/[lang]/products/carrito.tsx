@@ -64,7 +64,7 @@ export function Agregar({ clave }: { clave: string }) {
       {venta && (
         <p className="mt-3 text-lg tabular-nums">
           {precios.map((p) => euros(lang, p)).join(" – ")}
-          <span className="block font-sans text-xs text-tinta-2">{tarifas[lang].sinIva}</span>
+          <span className="block font-sans text-xs text-tinta-2">{tarifas[lang].conIva}</span>
         </p>
       )}
       {!venta?.some((v) => v.stock > 0) ? (

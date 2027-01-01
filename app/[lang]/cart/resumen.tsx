@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Idioma } from "@/lib/contenido";
 import type { Pais } from "@/lib/paises";
-import { cuentas, euros, nombreDe, quedan, tarifas, textosCarrito, type Linea } from "@/lib/ventas";
+import { cuentas, euros, ivaIncluido, nombreDe, quedan, tarifas, textosCarrito, type Linea } from "@/lib/ventas";
 import { useCarrito } from "../products/carrito";
 import { type Fallo, Formulario, ID_FORMULARIO } from "./formulario";
 import { textosPedido } from "./textos-pedido";
@@ -71,15 +71,12 @@ export default function Resumen({ email, paises, prefijos }: { email: string; pa
     const articulo = catalogo.get(linea.clave)!;
     return { linea, articulo, variante: articulo.venta.find((v) => v.id === linea.variante)! };
   });
-  const { importe, portes, total: aPagar, ...c } = cuentas(detalle.map(({ linea, articulo, variante }) =>
+  const { productos: importe, impuestos, portes, total: aPagar } = cuentas(detalle.map(({ linea, articulo, variante }) =>
     ({ precio: variante.precio, iva: articulo.iva, cantidad: linea.cantidad })));
-  const impuestos = c.impuestos.map(({ tipo, cuota }) => ({
-    nombre: `${t.iva} ${new Intl.NumberFormat(lang, { style: "percent" }).format(tipo / 100)}`, cuota,
-  }));
   const textoEnvio = portes ? precio(portes) : t.gratis;
   const cuerpo = [...detalle.map(({ linea, articulo, variante }) =>
     `${linea.cantidad} × ${nombreDe(articulo, linea.variante)} — ${precio(variante.precio * linea.cantidad)}`),
-    "", `${productos} (${t.sinIva}): ${precio(importe)}`, ...impuestos.map((i) => `${i.nombre}: ${precio(i.cuota)}`),
+    "", `${productos}: ${precio(importe)}`, ...impuestos.map((i) => `${ivaIncluido(lang, i.tipo)}: ${precio(i.cuota)}`),
     `${envio}: ${textoEnvio}`, `${t.total}: ${precio(aPagar)}`].join("\r\n");
   const correo = `mailto:${email}?subject=${encodeURIComponent(t.pedir)}&body=${encodeURIComponent(cuerpo)}`;
   const ruta = `/${lang}/products/`;
@@ -120,7 +117,7 @@ export default function Resumen({ email, paises, prefijos }: { email: string; pa
           <div className="min-w-0">
             <div className="flex items-center justify-between border-b border-tinta pb-4">
               <h2 className="etiqueta">{productos} ({total} {t.unidad})</h2>
-              <span className="etiqueta text-right">{t.total} · {t.sinIva}</span>
+              <span className="etiqueta text-right">{t.total} · {t.conIva}</span>
             </div>
             <ul className="divide-y divide-linea border-b border-linea">
               {detalle.map(({ linea, articulo: a, variante }) => {
@@ -166,7 +163,7 @@ export default function Resumen({ email, paises, prefijos }: { email: string; pa
               <dl className="mt-6 grid gap-4 font-sans text-sm tabular-nums">
                 <div className="flex justify-between gap-3"><dt>{productos} ({total})</dt><dd>{precio(importe)}</dd></div>
                 {impuestos.map((i) => (
-                  <div key={i.nombre} className="flex justify-between gap-3"><dt>{i.nombre}</dt><dd>{precio(i.cuota)}</dd></div>
+                  <div key={i.tipo} className="-mt-2 flex justify-between gap-3 text-xs text-crema/70"><dt>{ivaIncluido(lang, i.tipo)}</dt><dd>{precio(i.cuota)}</dd></div>
                 ))}
                 <div className="flex justify-between gap-3"><dt>{envio}</dt><dd>{textoEnvio}</dd></div>
                 <div className="flex flex-wrap items-baseline justify-between gap-2 border-t border-oro/35 pt-5 font-display">

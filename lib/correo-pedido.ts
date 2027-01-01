@@ -1,13 +1,13 @@
 import type { Cliente } from "./cliente";
 import type { Idioma } from "./contenido";
-import { euros, tarifas, type cuentas } from "./ventas";
+import { euros, ivaIncluido, tarifas, type cuentas } from "./ventas";
 
 export type Aviso = {
   numero: number;
   /** El de la web en la que se ha hecho el pedido. */
   idioma: Idioma;
   cliente: Cliente;
-  /** `precio` en céntimos, por unidad y sin IVA. */
+  /** `precio` en céntimos, por unidad y con IVA. */
   lineas: { titulo: string; detalle: string; cantidad: number; precio: number }[];
   total: number;
   desglose: ReturnType<typeof cuentas> | null;
@@ -41,9 +41,8 @@ const fechaDe = (a: Aviso, lang: Idioma) =>
 function sumas({ desglose: d }: Aviso, lang: Idioma): [string, string][] {
   const t = tarifas[lang];
   return d ? [
-    [`${textos[lang].productos} · ${t.sinIva}`, euros(lang, d.importe)],
-    ...d.impuestos.map((i): [string, string] =>
-      [`${t.iva} ${new Intl.NumberFormat(lang, { style: "percent" }).format(i.tipo / 100)}`, euros(lang, i.cuota)]),
+    [`${textos[lang].productos} · ${t.conIva}`, euros(lang, d.productos)],
+    ...d.impuestos.map((i): [string, string] => [ivaIncluido(lang, i.tipo), euros(lang, i.cuota)]),
     [textos[lang].envio, d.portes ? euros(lang, d.portes) : t.gratis],
   ] : [];
 }

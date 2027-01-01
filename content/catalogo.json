@@ -4103,7 +4103,59 @@
      "id": "500 ml",
      "texto": "500 ml"
     }
-   ]
+   ],
+   "etiqueta": {
+    "nombre": {
+     "es": "Aceite de oliva virgen extra. Aceite de oliva de categoría superior obtenido directamente de aceitunas y solo mediante procedimientos mecánicos.",
+     "en": "Extra virgin olive oil. Superior category olive oil obtained directly from olives and solely by mechanical means.",
+     "nb": "Ekstra virgin olivenolje. Olivenolje av høyeste kategori, utvunnet direkte fra oliven og utelukkende ved mekaniske metoder.",
+     "fr": "Huile d’olive vierge extra. Huile d’olive de catégorie supérieure obtenue directement des olives et uniquement par des procédés mécaniques.",
+     "pt": "Azeite virgem extra. Azeite de categoria superior obtido diretamente de azeitonas, unicamente por processos mecânicos.",
+     "it": "Olio extravergine di oliva. Olio d’oliva di categoria superiore ottenuto direttamente dalle olive e unicamente mediante procedimenti meccanici.",
+     "de": "Natives Olivenöl extra. Erste Güteklasse, direkt aus Oliven ausschließlich mit mechanischen Verfahren gewonnen."
+    },
+    "ingredientes": {
+     "es": "Aceite de oliva virgen extra de la variedad Hojiblanca.",
+     "en": "Extra virgin olive oil from Hojiblanca olives.",
+     "nb": "Ekstra virgin olivenolje av oliven av sorten Hojiblanca.",
+     "fr": "Huile d’olive vierge extra de la variété Hojiblanca.",
+     "pt": "Azeite virgem extra da variedade Hojiblanca.",
+     "it": "Olio extravergine di oliva della varietà Hojiblanca.",
+     "de": "Natives Olivenöl extra aus Oliven der Sorte Hojiblanca."
+    },
+    "denominacion": "D.O.P. Aceite de Lucena",
+    "neto": "500 ml",
+    "conservacion": {
+     "es": "Conservar en un lugar fresco y alejado de la luz y el calor.",
+     "en": "Store in a cool place, away from light and heat.",
+     "nb": "Oppbevares kjølig og beskyttet mot lys og varme.",
+     "fr": "À conserver dans un endroit frais, à l’abri de la lumière et de la chaleur.",
+     "pt": "Conservar em local fresco, ao abrigo da luz e do calor.",
+     "it": "Conservare in luogo fresco, al riparo dalla luce e dal calore.",
+     "de": "Kühl und vor Licht und Wärme geschützt lagern."
+    },
+    "origen": {
+     "es": "España",
+     "en": "Spain",
+     "nb": "Spania",
+     "fr": "Espagne",
+     "pt": "Espanha",
+     "it": "Spagna",
+     "de": "Spanien"
+    },
+    "productor": "Juan Carlos Cantero Solís, 14900 Lucena (Córdoba)",
+    "nutricion": {
+     "por": "100 g",
+     "kj": "3700",
+     "kcal": "888",
+     "grasas": "100",
+     "saturadas": "15",
+     "hidratos": "0",
+     "azucares": "0",
+     "proteinas": "0",
+     "sal": "0"
+    }
+   }
   },
   {
    "slug": "pate-campagne",

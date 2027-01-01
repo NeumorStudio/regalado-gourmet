@@ -1,10 +1,11 @@
 import type { Cliente } from "./cliente";
-import { euros, type cuentas } from "./ventas";
+import type { Idioma } from "./contenido";
+import { euros, tarifas, type cuentas } from "./ventas";
 
 export type Aviso = {
   numero: number;
   /** El de la web en la que se ha hecho el pedido. */
-  idioma: string;
+  idioma: Idioma;
   cliente: Cliente;
   /** `precio` en céntimos, por unidad y sin IVA. */
   lineas: { titulo: string; detalle: string; cantidad: number; precio: number }[];
@@ -12,41 +13,48 @@ export type Aviso = {
   desglose: ReturnType<typeof cuentas> | null;
   fecha?: Date;
 };
+export type Correo = { asunto: string; texto: string; html: string };
 
-const precio = (centimos: number) => euros("es", centimos);
+const MARCA = "González-Regalado Gourmet";
 const AVISO = "El stock ya está descontado. Si el pedido no sigue adelante, hay que cancelarlo para que las unidades vuelvan a la web.";
+
+const textos: Record<Idioma, {
+  recibido: string; gracias: string; pedido: string; productos: string; envio: string; conTodo: string; entrega: string; pago: string; dudas: string;
+}> = {
+  es: { recibido: "Hemos recibido tu pedido", gracias: "Gracias por tu pedido", pedido: "Pedido", productos: "Productos", envio: "Envío", conTodo: "Total con IVA y envío", entrega: "Entregar a", pago: "Todavía no se ha cobrado nada. Te escribiremos para confirmar el pedido.", dudas: "Si tienes alguna duda, o si no has hecho tú este pedido, responde a este correo." },
+  en: { recibido: "We have received your order", gracias: "Thank you for your order", pedido: "Order", productos: "Products", envio: "Shipping", conTodo: "Total including VAT and shipping", entrega: "Deliver to", pago: "You have not been charged yet. We will write to you to confirm the order.", dudas: "If you have any questions, or if you did not place this order, please reply to this email." },
+  nb: { recibido: "Vi har mottatt bestillingen din", gracias: "Takk for bestillingen", pedido: "Bestilling", productos: "Produkter", envio: "Frakt", conTodo: "Totalt inkl. mva. og frakt", entrega: "Leveres til", pago: "Du har ikke blitt belastet ennå. Vi skriver til deg for å bekrefte bestillingen.", dudas: "Har du spørsmål, eller har du ikke lagt inn denne bestillingen, kan du svare på denne e-posten." },
+  fr: { recibido: "Nous avons bien reçu votre commande", gracias: "Merci pour votre commande", pedido: "Commande", productos: "Produits", envio: "Livraison", conTodo: "Total TVA et livraison incluses", entrega: "Livrer à", pago: "Rien n’a encore été débité. Nous vous écrirons pour confirmer la commande.", dudas: "Pour toute question, ou si vous n’êtes pas à l’origine de cette commande, répondez à cet e-mail." },
+  pt: { recibido: "Recebemos a sua encomenda", gracias: "Obrigado pela sua encomenda", pedido: "Encomenda", productos: "Produtos", envio: "Envio", conTodo: "Total com IVA e envio", entrega: "Entregar a", pago: "Ainda não foi cobrado nada. Escreveremos para confirmar a encomenda.", dudas: "Se tiver alguma dúvida, ou se não fez esta encomenda, responda a este e-mail." },
+  it: { recibido: "Abbiamo ricevuto il tuo ordine", gracias: "Grazie per il tuo ordine", pedido: "Ordine", productos: "Prodotti", envio: "Spedizione", conTodo: "Totale con IVA e spedizione", entrega: "Consegnare a", pago: "Non è stato ancora addebitato nulla. Ti scriveremo per confermare l’ordine.", dudas: "Per qualsiasi domanda, o se non hai effettuato tu questo ordine, rispondi a questa e-mail." },
+  de: { recibido: "Wir haben Ihre Bestellung erhalten", gracias: "Vielen Dank für Ihre Bestellung", pedido: "Bestellung", productos: "Produkte", envio: "Versand", conTodo: "Gesamt inkl. MwSt. und Versand", entrega: "Lieferung an", pago: "Es wurde noch nichts abgebucht. Wir schreiben Ihnen, um die Bestellung zu bestätigen.", dudas: "Bei Fragen, oder falls Sie diese Bestellung nicht aufgegeben haben, antworten Sie bitte auf diese E-Mail." },
+};
 
 const enlaceCorreo = (email: string) => `mailto:${encodeURIComponent(email).replace("%40", "@")}`;
 const mayuscula = (texto: string) => texto.charAt(0).toUpperCase() + texto.slice(1);
-const nombreIdioma = (codigo: string) =>
+const nombreIdioma = (codigo: Idioma) =>
   codigo === "nb" ? "Noruego" : mayuscula(new Intl.DisplayNames("es", { type: "language" }).of(codigo) ?? codigo);
 const poblacion = (c: Cliente) => `${c.codigo_postal} ${c.localidad}${c.provincia && c.provincia !== c.localidad ? ` (${c.provincia})` : ""}`;
+const fechaDe = (a: Aviso, lang: Idioma) =>
+  mayuscula(new Intl.DateTimeFormat(lang, { dateStyle: "full", timeStyle: "short", timeZone: "Europe/Madrid" }).format(a.fecha ?? new Date()));
 
-function sumas({ desglose: d }: Aviso): [string, string][] {
+function sumas({ desglose: d }: Aviso, lang: Idioma): [string, string][] {
+  const t = tarifas[lang];
   return d ? [
-    ["Productos, sin IVA", precio(d.importe)],
-    ...d.impuestos.map((i): [string, string] => [`IVA ${i.tipo} %`, precio(i.cuota)]),
-    ["Envío", d.portes ? precio(d.portes) : "Gratis"],
+    [`${textos[lang].productos} · ${t.sinIva}`, euros(lang, d.importe)],
+    ...d.impuestos.map((i): [string, string] =>
+      [`${t.iva} ${new Intl.NumberFormat(lang, { style: "percent" }).format(i.tipo / 100)}`, euros(lang, i.cuota)]),
+    [textos[lang].envio, d.portes ? euros(lang, d.portes) : t.gratis],
   ] : [];
 }
 
-export function textoPedido(a: Aviso) {
-  const { cliente: c } = a;
-  return [
-    `Pedido ${a.numero}`,
-    "",
-    ...a.lineas.map((l) => `${l.cantidad} × ${[l.titulo, l.detalle].filter(Boolean).join(" · ")}${a.desglose ? ` — ${precio(l.precio * l.cantidad)}` : ""}`),
-    "",
-    ...sumas(a).map(([nombre, importe]) => `${nombre}: ${importe}`),
-    `Total con IVA y envío: ${precio(a.total)}`,
-    "",
-    c.nombre, c.direccion, poblacion(c), c.pais,
-    `Teléfono: ${c.telefono}`, `Correo: ${c.email}`, `Idioma: ${nombreIdioma(a.idioma)}`,
-    ...(c.notas ? ["", "Observaciones:", c.notas] : []),
-    "",
-    AVISO,
-  ].join("\n");
-}
+/** Productos y total, en texto. */
+const textoCompra = (a: Aviso, lang: Idioma) => [
+  ...a.lineas.map((l) => `${l.cantidad} × ${[l.titulo, l.detalle].filter(Boolean).join(" · ")}${a.desglose ? ` — ${euros(lang, l.precio * l.cantidad)}` : ""}`),
+  "",
+  ...sumas(a, lang).map(([nombre, importe]) => `${nombre}: ${importe}`),
+  `${textos[lang].conTodo}: ${euros(lang, a.total)}`,
+];
 
 /** Lo que escribe el cliente pasa siempre por aquí antes de entrar en el HTML. */
 const e = (texto: string) => texto
@@ -61,54 +69,23 @@ const etiqueta = (texto: string) =>
 const boton = (texto: string, enlace: string, fondo: string, color: string) =>
   `<a href="${e(enlace)}" style="display:inline-block;margin:0 8px 8px 0;padding:13px 20px;border:1px solid #0e0e11;background:${fondo};color:${color};${SANS}font-size:12px;line-height:16px;font-weight:600;letter-spacing:1px;text-decoration:none;text-transform:uppercase;">${texto}</a>`;
 
-/** `logo` es la dirección de la imagen; sin ella va el nombre escrito. */
-export function htmlPedido(a: Aviso, logo: string | null) {
-  const { cliente: c } = a;
-  const unidades = a.lineas.reduce((s, l) => s + l.cantidad, 0);
-  const fecha = mayuscula(new Intl.DateTimeFormat("es", { dateStyle: "full", timeStyle: "short", timeZone: "Europe/Madrid" }).format(a.fecha ?? new Date()));
-  const asunto = encodeURIComponent(`Pedido ${a.numero} · González-Regalado Gourmet`);
-
+/** Productos y total, en filas de la tabla principal. */
+function filasCompra(a: Aviso, lang: Idioma) {
   const productos = a.lineas.map((l) => `
 <tr>
 <td valign="top" style="padding:16px 12px 16px 0;border-bottom:1px solid #e7e2d6;${SERIF}font-size:17px;line-height:24px;color:#7d600f;white-space:nowrap;">${l.cantidad} ×</td>
 <td valign="top" width="100%" style="padding:16px 12px 16px 0;border-bottom:1px solid #e7e2d6;${SERIF}font-size:17px;line-height:24px;color:#17181c;">${e(l.titulo)}
 ${l.detalle ? `<br><span style="${SANS}font-size:13px;line-height:20px;color:#4a4f5a;">${e(l.detalle)}</span>` : ""}
-${a.desglose && l.cantidad > 1 ? `<br><span style="${SANS}font-size:13px;line-height:20px;color:#4a4f5a;">${precio(l.precio)} la unidad</span>` : ""}</td>
-<td valign="top" align="right" style="padding:16px 0;border-bottom:1px solid #e7e2d6;${SERIF}font-size:17px;line-height:24px;color:#17181c;white-space:nowrap;">${a.desglose ? precio(l.precio * l.cantidad) : ""}</td>
+${a.desglose && l.cantidad > 1 ? `<br><span style="${SANS}font-size:13px;line-height:20px;color:#4a4f5a;">${euros(lang, l.precio)}/${tarifas[lang].unidad}</span>` : ""}</td>
+<td valign="top" align="right" style="padding:16px 0;border-bottom:1px solid #e7e2d6;${SERIF}font-size:17px;line-height:24px;color:#17181c;white-space:nowrap;">${a.desglose ? euros(lang, l.precio * l.cantidad) : ""}</td>
 </tr>`).join("");
-
-  const resumen = sumas(a).map(([nombre, importe]) => `
+  const resumen = sumas(a, lang).map(([nombre, importe]) => `
 <tr>
 <td style="padding:0 0 10px;${SANS}font-size:14px;line-height:20px;color:#fcf7ec;">${nombre}</td>
 <td align="right" style="padding:0 0 10px;${SANS}font-size:14px;line-height:20px;color:#fcf7ec;white-space:nowrap;">${importe}</td>
 </tr>`).join("");
-
   const raya = a.desglose ? "padding:14px 0 0;border-top:1px solid #5d5235;" : "";
-
-  return `<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light">
-<title>Pedido ${a.numero}</title>
-</head>
-<body style="margin:0;padding:0;background:#f4efe3;">
-<div style="display:none;max-height:0;overflow:hidden;">${unidades} ${unidades === 1 ? "unidad" : "unidades"} para ${e(c.localidad)}. Total: ${precio(a.total)}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f4efe3;">
-<tr><td align="center" style="padding:24px 12px;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;background:#ffffff;border:1px solid #e7e2d6;">
-
-<tr><td align="center" style="padding:24px;background:#fcf7ec;border-bottom:1px solid #e8c570;${SERIF}font-size:22px;line-height:28px;color:#7d600f;">
-${logo ? `<img src="${logo}" width="170" alt="González-Regalado Gourmet" style="display:block;width:170px;height:auto;border:0;">` : "González-Regalado Gourmet"}
-</td></tr>
-
-<tr><td style="padding:32px 24px 0;">
-${etiqueta("Nuevo pedido en la web")}
-<h1 style="margin:0;${SERIF}font-size:34px;line-height:40px;font-weight:normal;color:#17181c;">Pedido ${a.numero}</h1>
-<p style="margin:6px 0 0;${SANS}font-size:14px;line-height:22px;color:#4a4f5a;">${fecha}</p>
-</td></tr>
-
+  return `
 <tr><td style="padding:24px 24px 0;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid #17181c;">${productos}
 </table>
@@ -119,44 +96,127 @@ ${etiqueta("Nuevo pedido en la web")}
 <tr><td style="padding:22px 20px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${resumen}
 <tr>
-<td style="${raya}${SERIF}font-size:16px;line-height:28px;color:#e8c570;">${a.desglose ? "Total" : "Total con IVA y envío"}</td>
-<td align="right" style="${raya}${SERIF}font-size:24px;line-height:28px;color:#e8c570;white-space:nowrap;">${precio(a.total)}</td>
+<td style="${raya}${SERIF}font-size:16px;line-height:28px;color:#e8c570;">${a.desglose ? tarifas[lang].total : textos[lang].conTodo}</td>
+<td align="right" style="${raya}${SERIF}font-size:24px;line-height:28px;color:#e8c570;white-space:nowrap;">${euros(lang, a.total)}</td>
 </tr>
 </table>
 </td></tr>
 </table>
-</td></tr>
+</td></tr>`;
+}
 
+const filaEntrega = (c: Cliente, lang: Idioma) => `
 <tr><td style="padding:32px 24px 0;${SANS}font-size:15px;line-height:24px;color:#17181c;word-break:break-word;">
-${etiqueta("Entregar a")}
+${etiqueta(textos[lang].entrega)}
 <strong style="${SERIF}font-size:18px;line-height:28px;font-weight:normal;">${e(c.nombre)}</strong><br>
 ${e(c.direccion)}<br>${e(poblacion(c))}<br>${e(c.pais)}
+</td></tr>`;
+
+/** `logo` es la dirección de la imagen; sin ella va el nombre escrito. `filas` ya es HTML. */
+function marco(p: { lang: Idioma; logo: string | null; previa: string; antetitulo: string; titulo: string; fecha: string; filas: string; pie: string }) {
+  return `<!DOCTYPE html>
+<html lang="${p.lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>${p.titulo}</title>
+</head>
+<body style="margin:0;padding:0;background:#f4efe3;">
+<div style="display:none;max-height:0;overflow:hidden;">${p.previa}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f4efe3;">
+<tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;background:#ffffff;border:1px solid #e7e2d6;">
+
+<tr><td align="center" style="padding:24px;background:#fcf7ec;border-bottom:1px solid #e8c570;${SERIF}font-size:22px;line-height:28px;color:#7d600f;">
+${p.logo ? `<img src="${p.logo}" width="170" alt="${MARCA}" style="display:block;width:170px;height:auto;border:0;">` : MARCA}
 </td></tr>
 
-<tr><td style="padding:24px 24px 0;${SANS}font-size:15px;line-height:24px;color:#17181c;word-break:break-word;">
-${etiqueta("Contacto")}
-<a href="tel:${e(c.telefono.replace(/[^\d+]/g, ""))}" style="color:#17181c;">${e(c.telefono)}</a><br>
-<a href="${e(enlaceCorreo(c.email))}" style="color:#17181c;">${e(c.email)}</a><br>
-<span style="color:#4a4f5a;">Idioma: ${e(nombreIdioma(a.idioma))}</span>
+<tr><td style="padding:32px 24px 0;">
+${etiqueta(p.antetitulo)}
+<h1 style="margin:0;${SERIF}font-size:32px;line-height:38px;font-weight:normal;color:#17181c;">${p.titulo}</h1>
+<p style="margin:6px 0 0;${SANS}font-size:14px;line-height:22px;color:#4a4f5a;">${p.fecha}</p>
 </td></tr>
-${c.notas ? `
-<tr><td style="padding:24px 24px 0;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
-<td style="padding:16px 18px;background:#fcf7ec;border-left:2px solid #e8c570;${SANS}font-size:15px;line-height:24px;color:#17181c;word-break:break-word;">
-${etiqueta("Observaciones del cliente")}
-${e(c.notas).replace(/\n/g, "<br>")}
-</td></tr></table>
-</td></tr>` : ""}
+${p.filas}
 
-<tr><td style="padding:28px 24px 24px;">
-${boton("Escribir al cliente", `${enlaceCorreo(c.email)}?subject=${asunto}`, "#0e0e11", "#fcf7ec")}${boton("Llamar", `tel:${c.telefono.replace(/[^\d+]/g, "")}`, "#ffffff", "#17181c")}
-</td></tr>
-
-<tr><td style="padding:18px 24px;background:#fcf7ec;border-top:1px solid #e7e2d6;${SANS}font-size:12px;line-height:19px;color:#4a4f5a;">${AVISO}</td></tr>
+<tr><td style="padding:18px 24px;background:#fcf7ec;border-top:1px solid #e7e2d6;${SANS}font-size:12px;line-height:19px;color:#4a4f5a;">${p.pie}</td></tr>
 
 </table>
 </td></tr>
 </table>
 </body>
 </html>`;
+}
+
+const filaDestacada = (html: string) => `
+<tr><td style="padding:24px 24px 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+<td style="padding:16px 18px;background:#fcf7ec;border-left:2px solid #e8c570;${SANS}font-size:15px;line-height:24px;color:#17181c;word-break:break-word;">
+${html}
+</td></tr></table>
+</td></tr>`;
+
+/** El aviso para la tienda, siempre en español. */
+export function correoTienda(a: Aviso, logo: string | null): Correo {
+  const { cliente: c } = a;
+  const unidades = a.lineas.reduce((s, l) => s + l.cantidad, 0);
+  const telefono = `tel:${c.telefono.replace(/[^\d+]/g, "")}`;
+  const asunto = encodeURIComponent(`Pedido ${a.numero} · ${MARCA}`);
+  return {
+    asunto: `Pedido ${a.numero} · ${c.nombre} · ${euros("es", a.total)}`,
+    texto: [
+      `Pedido ${a.numero}`, "",
+      ...textoCompra(a, "es"), "",
+      c.nombre, c.direccion, poblacion(c), c.pais,
+      `Teléfono: ${c.telefono}`, `Correo: ${c.email}`, `Idioma: ${nombreIdioma(a.idioma)}`,
+      ...(c.notas ? ["", "Observaciones:", c.notas] : []), "",
+      AVISO,
+    ].join("\n"),
+    html: marco({
+      lang: "es", logo,
+      previa: `${unidades} ${unidades === 1 ? "unidad" : "unidades"} para ${e(c.localidad)}. Total: ${euros("es", a.total)}`,
+      antetitulo: "Nuevo pedido en la web", titulo: `Pedido ${a.numero}`, fecha: fechaDe(a, "es"), pie: AVISO,
+      filas: `${filasCompra(a, "es")}
+${filaEntrega(c, "es")}
+
+<tr><td style="padding:24px 24px 0;${SANS}font-size:15px;line-height:24px;color:#17181c;word-break:break-word;">
+${etiqueta("Contacto")}
+<a href="${e(telefono)}" style="color:#17181c;">${e(c.telefono)}</a><br>
+<a href="${e(enlaceCorreo(c.email))}" style="color:#17181c;">${e(c.email)}</a><br>
+<span style="color:#4a4f5a;">Idioma: ${e(nombreIdioma(a.idioma))}</span>
+</td></tr>
+${c.notas ? filaDestacada(`${etiqueta("Observaciones del cliente")}\n${e(c.notas).replace(/\n/g, "<br>")}`) : ""}
+
+<tr><td style="padding:28px 24px 24px;">
+${boton("Escribir al cliente", `${enlaceCorreo(c.email)}?subject=${asunto}`, "#0e0e11", "#fcf7ec")}${boton("Llamar", telefono, "#ffffff", "#17181c")}
+</td></tr>`,
+    }),
+  };
+}
+
+/** El resumen para quien compra, en su idioma. Sin las observaciones: el correo puede ser de otra
+ *  persona, y serían un texto libre que cualquiera podría mandarle desde este buzón. */
+export function correoCliente(a: Aviso, logo: string | null): Correo {
+  const { cliente: c, idioma: lang } = a;
+  const t = textos[lang];
+  const pedido = `${t.pedido} ${a.numero}`;
+  return {
+    asunto: `${t.recibido} · ${a.numero}`,
+    texto: [
+      t.gracias, pedido, "",
+      t.pago, "",
+      ...textoCompra(a, lang), "",
+      `${t.entrega}:`, c.nombre, c.direccion, poblacion(c), c.pais, "",
+      t.dudas, "",
+      MARCA,
+    ].join("\n"),
+    html: marco({
+      lang, logo,
+      previa: `${pedido}. ${t.conTodo}: ${euros(lang, a.total)}`,
+      antetitulo: pedido, titulo: t.gracias, fecha: fechaDe(a, lang), pie: t.dudas,
+      filas: `${filaDestacada(t.pago)}${filasCompra(a, lang)}
+${filaEntrega(c, lang)}
+<tr><td style="padding:0 0 32px;font-size:0;line-height:0;">&nbsp;</td></tr>`,
+    }),
+  };
 }

@@ -3085,7 +3085,7 @@
   {
    "slug": "dop-jamon-pieza",
    "categoria": "jamones-ibericos-dop",
-   "foto": "/productos/dop-jamon-pieza.jpg",
+   "foto": "/productos/jamon-pieza-bellota-100.jpg",
    "antetitulo": {
     "es": "Pieza entera",
     "en": "Whole leg",
@@ -3117,7 +3117,7 @@
   {
    "slug": "dop-jamon-pieza-bellota-50",
    "categoria": "jamones-ibericos-dop",
-   "foto": "/productos/dop-jamon-pieza.jpg",
+   "foto": "/productos/jamon-pieza-bellota-50.jpg",
    "antetitulo": {
     "es": "Pieza entera",
     "en": "Whole leg",
@@ -3149,7 +3149,7 @@
   {
    "slug": "dop-jamon-pieza-cebo",
    "categoria": "jamones-ibericos-dop",
-   "foto": "/productos/dop-jamon-pieza.jpg",
+   "foto": "/productos/jamon-pieza-cebo.jpg",
    "antetitulo": {
     "es": "Pieza entera",
     "en": "Whole leg",
@@ -3181,7 +3181,7 @@
   {
    "slug": "dop-jamon-cuchillo",
    "categoria": "jamones-ibericos-dop",
-   "foto": "/productos/dop-jamon-cuchillo.jpg",
+   "foto": "/productos/blister-bellota-100.jpg",
    "antetitulo": {
     "es": "Cortado a cuchillo",
     "en": "Knife-cut",
@@ -3270,7 +3270,7 @@
   {
    "slug": "dop-jamon-cuchillo-bellota-50",
    "categoria": "jamones-ibericos-dop",
-   "foto": "/productos/dop-jamon-cuchillo.jpg",
+   "foto": "/productos/blister-bellota-50.jpg",
    "antetitulo": {
     "es": "Cortado a cuchillo",
     "en": "Knife-cut",
@@ -3359,7 +3359,7 @@
   {
    "slug": "dop-jamon-cebo",
    "categoria": "jamones-ibericos-dop",
-   "foto": "/productos/dop-jamon-cebo.jpg",
+   "foto": "/productos/blister-cebo.jpg",
    "antetitulo": {
     "es": "Cortado a cuchillo",
     "en": "Knife-cut",
@@ -3893,7 +3893,16 @@
     "variedades": "70 % Rufete, 30 % Tempranillo",
     "grado": "13.5",
     "neto": "75 cl",
-    "productor": "Dominio de la Sierra, San Esteban de la Sierra (Salamanca)"
+    "alergenos": {
+     "es": "Contiene sulfitos.",
+     "en": "Contains sulphites.",
+     "nb": "Inneholder sulfitter.",
+     "fr": "Contient des sulfites.",
+     "pt": "Contém sulfitos.",
+     "it": "Contiene solfiti.",
+     "de": "Enthält Sulfite."
+    },
+    "productor": "Wine & Spirits Trade S.L., C/ Chorrito s/n, 37671 San Esteban de la Sierra (Salamanca)"
    }
   },
   {
@@ -4306,13 +4315,13 @@
      "de": "Txuletón-Abschnitte (Rindfleisch) 38 %, Entenstopfleber 38 %, Entenleber, Ei, Salz, Zucker und Gewürze."
     },
     "alergenos": {
-     "es": "Contiene huevo. Sin gluten.",
-     "en": "Contains egg. Gluten-free.",
-     "nb": "Inneholder egg. Glutenfri.",
-     "fr": "Contient des œufs. Sans gluten.",
-     "pt": "Contém ovo. Sem glúten.",
-     "it": "Contiene uova. Senza glutine.",
-     "de": "Enthält Ei. Glutenfrei."
+     "es": "Contiene huevo.",
+     "en": "Contains egg.",
+     "nb": "Inneholder egg.",
+     "fr": "Contient des œufs.",
+     "pt": "Contém ovo.",
+     "it": "Contiene uova.",
+     "de": "Enthält Ei."
     },
     "neto": "180 g",
     "conservacion": {
@@ -4327,14 +4336,14 @@
     "productor": "Etxenike, Pol. Urrobi 17, 31694 Espinal (Navarra)",
     "nutricion": {
      "por": "100 g",
-     "kj": "1071",
-     "kcal": "258",
-     "grasas": "21",
-     "saturadas": "7.6",
-     "hidratos": "2.3",
+     "kj": "1744",
+     "kcal": "422",
+     "grasas": "39",
+     "saturadas": "16",
+     "hidratos": "<0.5",
      "azucares": "0.4",
-     "proteinas": "15",
-     "sal": "1.3"
+     "proteinas": "18",
+     "sal": "1.29"
     }
    }
   },

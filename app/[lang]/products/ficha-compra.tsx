@@ -21,6 +21,7 @@ type Props = {
 
 export function FichaCompra({ articulo, lang, cerrar, formato, salir, incluir, lineas }: Props) {
   const dialogo = useRef<HTMLDialogElement>(null);
+  const foto = useRef<HTMLDivElement>(null);
   const [variante, elegirVariante] = useState(() => articulo.venta.find((v) => v.stock > 0)!.id);
   const [valor, cambiar] = useState("1");
   const t = tarifas[lang];
@@ -49,7 +50,7 @@ export function FichaCompra({ articulo, lang, cerrar, formato, salir, incluir, l
         <button type="button" aria-label={cerrar} onClick={() => dialogo.current?.close()}
           className={`${estilos.cerrar} absolute top-2 right-2 z-10 size-11 cursor-pointer rounded-full! bg-white/85 text-2xl -outline-offset-2! md:bg-transparent text-tinta-2 hover:text-oro-tinta`}>×</button>
         {articulo.foto && (
-          <div className={`${estilos.foto} relative h-52 w-full md:h-full md:bg-crema`}>
+          <div ref={foto} className={`${estilos.foto} relative h-52 w-full md:sticky md:top-0 md:h-[var(--alto,100%)] md:max-h-[94dvh] md:self-start md:bg-crema`}>
             <Image src={articulo.foto} alt="" fill sizes="(min-width: 768px) 460px, 94vw"
               className="object-contain md:object-cover" />
           </div>
@@ -111,7 +112,12 @@ export function FichaCompra({ articulo, lang, cerrar, formato, salir, incluir, l
           </button>
           {info && (
             <details className="mt-3 border-t border-linea">
-              <summary className="etiqueta min-h-11 cursor-pointer py-3">{info.titulo}</summary>
+              {/* Al abrirse, la ficha crece: la foto se queda con la altura que tenía para no ampliarse y perder nitidez. */}
+              <summary className="etiqueta min-h-11 cursor-pointer py-3" onClick={(e) => {
+                const abierta = (e.currentTarget.parentElement as HTMLDetailsElement).open;
+                if (abierta) foto.current?.style.removeProperty("--alto");
+                else foto.current?.style.setProperty("--alto", `${foto.current.offsetHeight}px`);
+              }}>{info.titulo}</summary>
               <DatosProducto info={info} />
             </details>
           )}

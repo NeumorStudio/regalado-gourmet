@@ -7,15 +7,13 @@ export type Articulo = {
   antetitulo: string;
   caracter: string;
   foto: string;
+  /** `precio` en céntimos y sin IVA. Con `stock` 0 se ve el precio pero no se puede comprar. */
   venta: { id: string; texto: string; precio: number; stock: number }[];
-  /** Tipo de IVA en %. Los precios de `venta` van sin él. */
+  /** Tipo de IVA en %. */
   iva: number;
   info?: InfoProducto;
 };
 export type Linea = { clave: string; variante: string; cantidad: number };
-
-/** Alimentos al 10 % y vinos al 21 %, según el cliente. */
-export const ivaDe = (categoria: string) => (categoria === "vinos" ? 21 : 10);
 
 /** En céntimos. Si los productos con IVA superan `envioGratisDesde` el envío no se
  *  cobra; si no, cuesta `gastosEnvio`, sin IVA añadido. Los dos importes salen también en `aviso`. */

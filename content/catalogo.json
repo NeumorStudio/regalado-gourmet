@@ -1317,13 +1317,11 @@
    ],
    "venta": [
     {
-     "id": "gran-reserva",
-     "texto": "Gran Reserva · 230 g",
-     "precio": 1295,
-     "stock": 16
+     "id": "Gran Reserva / 230 g",
+     "texto": "Gran Reserva · 230 g"
     },
     {
-     "id": "curado",
+     "id": "Curado / 240 g",
      "texto": {
       "es": "Curado · 240 g",
       "en": "Cured · 240 g",
@@ -1332,9 +1330,7 @@
       "pt": "Curado · 240 g",
       "it": "Stagionato · 240 g",
       "de": "Gereift · 240 g"
-     },
-     "precio": 800,
-     "stock": 11
+     }
     }
    ]
   },
@@ -3146,10 +3142,8 @@
    ],
    "venta": [
     {
-     "id": "unidad",
-     "texto": "100 g",
-     "precio": 1450,
-     "stock": 14
+     "id": "100 g",
+     "texto": "100 g"
     }
    ],
    "etiqueta": {
@@ -3237,10 +3231,8 @@
    ],
    "venta": [
     {
-     "id": "unidad",
-     "texto": "100 g",
-     "precio": 1250,
-     "stock": 22
+     "id": "100 g",
+     "texto": "100 g"
     }
    ],
    "etiqueta": {
@@ -3328,10 +3320,8 @@
    ],
    "venta": [
     {
-     "id": "unidad",
-     "texto": "100 g",
-     "precio": 1050,
-     "stock": 14
+     "id": "100 g",
+     "texto": "100 g"
     }
    ],
    "etiqueta": {
@@ -3817,10 +3807,8 @@
    "subcategoria": "sierra-de-salamanca",
    "venta": [
     {
-     "id": "unidad",
-     "texto": "",
-     "precio": 828,
-     "stock": 8
+     "id": "75 cl",
+     "texto": ""
     }
    ],
    "etiqueta": {
@@ -3898,10 +3886,8 @@
    "subcategoria": "sierra-de-salamanca",
    "venta": [
     {
-     "id": "unidad",
-     "texto": "",
-     "precio": 828,
-     "stock": 0
+     "id": "75 cl",
+     "texto": ""
     }
    ],
    "etiqueta": {
@@ -3946,10 +3932,8 @@
    "subcategoria": "sierra-de-salamanca",
    "venta": [
     {
-     "id": "unidad",
-     "texto": "",
-     "precio": 2300,
-     "stock": 0
+     "id": "75 cl",
+     "texto": ""
     }
    ],
    "etiqueta": {
@@ -4039,10 +4023,8 @@
    },
    "venta": [
     {
-     "id": "unidad",
-     "texto": "500 ml",
-     "precio": 1450,
-     "stock": 6
+     "id": "500 ml",
+     "texto": "500 ml"
     }
    ]
   },
@@ -4063,10 +4045,8 @@
    "caracter": "",
    "venta": [
     {
-     "id": "unidad",
-     "texto": "180 g",
-     "precio": 290,
-     "stock": 4
+     "id": "180 g",
+     "texto": "180 g"
     }
    ],
    "etiqueta": {
@@ -4118,10 +4098,8 @@
    "caracter": "",
    "venta": [
     {
-     "id": "unidad",
-     "texto": "180 g",
-     "precio": 350,
-     "stock": 0
+     "id": "180 g",
+     "texto": "180 g"
     }
    ],
    "etiqueta": {
@@ -4173,10 +4151,8 @@
    "caracter": "",
    "venta": [
     {
-     "id": "unidad",
-     "texto": "180 g",
-     "precio": 410,
-     "stock": 5
+     "id": "180 g",
+     "texto": "180 g"
     }
    ],
    "etiqueta": {
@@ -4228,10 +4204,8 @@
    "caracter": "",
    "venta": [
     {
-     "id": "unidad",
-     "texto": "180 g",
-     "precio": 310,
-     "stock": 2
+     "id": "180 g",
+     "texto": "180 g"
     }
    ],
    "etiqueta": {
@@ -4283,10 +4257,8 @@
    "caracter": "",
    "venta": [
     {
-     "id": "unidad",
-     "texto": "305 g",
-     "precio": 520,
-     "stock": 9
+     "id": "305 g",
+     "texto": "305 g"
     }
    ],
    "etiqueta": {
@@ -4367,10 +4339,8 @@
    "caracter": "",
    "venta": [
     {
-     "id": "unidad",
-     "texto": "305 g",
-     "precio": 510,
-     "stock": 6
+     "id": "305 g",
+     "texto": "305 g"
     }
    ],
    "etiqueta": {
@@ -4451,10 +4421,8 @@
    "caracter": "",
    "venta": [
     {
-     "id": "unidad",
-     "texto": "305 g",
-     "precio": 510,
-     "stock": 3
+     "id": "305 g",
+     "texto": "305 g"
     }
    ],
    "etiqueta": {
@@ -4535,10 +4503,8 @@
    "caracter": "",
    "venta": [
     {
-     "id": "unidad",
-     "texto": "305 g",
-     "precio": 520,
-     "stock": 1
+     "id": "305 g",
+     "texto": "305 g"
     }
    ],
    "etiqueta": {
@@ -4619,10 +4585,8 @@
    "caracter": "",
    "venta": [
     {
-     "id": "unidad",
-     "texto": "305 g",
-     "precio": 590,
-     "stock": 0
+     "id": "305 g",
+     "texto": "305 g"
     }
    ],
    "etiqueta": {
@@ -4703,10 +4667,8 @@
    "caracter": "",
    "venta": [
     {
-     "id": "unidad",
-     "texto": "305 g",
-     "precio": 590,
-     "stock": 0
+     "id": "305 g",
+     "texto": "305 g"
     }
    ],
    "etiqueta": {

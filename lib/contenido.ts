@@ -98,9 +98,10 @@ export function enIdioma(m: Multi, lang: Idioma): string {
  * producto (D.O. Baena, ecológico, 50 % raza ibérica). Ni pesos, ni cajas, ni
  * materiales de envase: eso es logística.
  */
-/** Lo que se vende online. `precio` en céntimos; `stock` 0 muestra el precio
- *  pero no deja comprar. Una ficha sin `venta` es solo catálogo. */
-export type Venta = { id: string; texto: string | Multi; precio: number; stock: number };
+/** Formatos que se venden online. `id` es la clave de la variante en la base,
+ *  que es la que da precio, IVA y stock (`lib/precios.ts`). Una ficha sin
+ *  `venta` es solo catálogo. */
+export type Venta = { id: string; texto: string | Multi };
 export type Grupo = {
   venta?: Venta[];
   etiqueta?: Etiqueta;
@@ -253,7 +254,7 @@ export type Ficha = {
   caracter: string;
   foto: string;
   formatos: { forma: Formato["forma"]; valores: { id: string; texto: string }[] }[];
-  venta?: { id: string; texto: string; precio: number; stock: number }[];
+  venta?: { id: string; texto: string }[];
   info?: InfoProducto;
 };
 

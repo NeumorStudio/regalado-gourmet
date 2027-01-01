@@ -34,7 +34,9 @@ la raíz.
 | Productos y categorías | `content/catalogo.json` |
 | Juntar variantes de un producto | `grupos` en `content/catalogo.json` |
 | Datos de etiqueta (ingredientes, nutrición…) | `etiqueta` de cada grupo |
-| Precio y stock de venta online | `venta` de cada grupo (céntimos sin IVA; sin `venta` no se vende). IVA y envío en `lib/ventas.ts` |
+| Precio, IVA y stock de venta online | Supabase, tabla `comercio.variantes` (céntimos sin IVA). Sale en la web en un minuto más o menos |
+| Qué formatos se pueden vender | `venta` de cada grupo; su `id` es la `clave` de la variante en la base |
+| Gastos de envío | `lib/ventas.ts` |
 | Ferias y eventos | `content/ferias.json` |
 | Entrevistas y prensa | `content/publicaciones.json` |
 | Etiquetas de interfaz, contacto, idiomas | `lib/contenido.ts` |

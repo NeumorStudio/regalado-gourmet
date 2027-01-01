@@ -1,5 +1,6 @@
 import "server-only";
 import type { Cliente } from "./cliente";
+import type { Idioma } from "./contenido";
 import { envioGratisDesde, gastosEnvio, type Linea } from "./ventas";
 
 type Nuevo = {
@@ -8,6 +9,7 @@ type Nuevo = {
   cliente: Cliente;
   lineas: (Linea & { descripcion: string })[];
   total: number;
+  prueba: boolean;
 };
 
 /** Con la clave secreta: solo en el servidor. */
@@ -24,11 +26,11 @@ function funcion(nombre: string, cuerpo: unknown) {
 
 const errores = { SIN_STOCK: "stock", PRECIO: "precio", DEMASIADOS: "demasiados", CANTIDAD: "datos" } as const;
 
-/** La base comprueba precio y stock, guarda el pedido y descuenta las unidades, todo o nada. */
-export async function crearPedido({ id, lang, cliente, lineas, total }: Nuevo) {
+/** La base comprueba precio y stock, guarda el pedido pendiente de pago y reserva las unidades, todo o nada. */
+export async function crearPedido({ id, lang, cliente, lineas, total, prueba }: Nuevo) {
   const r = await funcion("crear_pedido", {
     p: {
-      id, idioma: lang, ...cliente, total,
+      id, idioma: lang, ...cliente, total, prueba,
       envio_gratis_desde: envioGratisDesde,
       gastos_envio: gastosEnvio,
       lineas: lineas.map((l) => ({ producto: l.clave, clave: l.variante, descripcion: l.descripcion, cantidad: l.cantidad })),
@@ -41,7 +43,31 @@ export async function crearPedido({ id, lang, cliente, lineas, total }: Nuevo) {
   throw new Error(`Supabase respondió ${r.status}: ${datos.message}`);
 }
 
-export async function marcarAvisado(id: string) {
-  const r = await funcion("pedido_avisado", { p_id: id });
-  if (!r.ok) throw new Error(`Supabase respondió ${r.status} al marcar el aviso`);
+async function llamar<T>(nombre: string, cuerpo: unknown): Promise<T> {
+  const r = await funcion(nombre, cuerpo);
+  const texto = await r.text();
+  if (!r.ok) throw new Error(`Supabase respondió ${r.status} en ${nombre}: ${texto}`);
+  return (texto ? JSON.parse(texto) : null) as T;
 }
+
+export const marcarAvisado = (id: string) => llamar<null>("pedido_avisado", { p_id: id });
+export const guardarSesion = (id: string, sesion: string) => llamar<null>("pedido_en_pago", { p_id: id, p_sesion: sesion });
+/** La de Stripe, solo si el pedido sigue sin pagar. */
+export const sesionDe = (id: string) => llamar<string | null>("sesion_de_pedido", { p_id: id });
+/** Cancela el pedido si no se ha pagado: las unidades vuelven a la venta. */
+export const soltarPedido = (id: string) => llamar<boolean>("soltar_pedido", { p_id: id });
+
+export type Pagado = {
+  /** Si la tienda ya ha recibido el correo. */
+  avisado: boolean;
+  numero: number;
+  idioma: Idioma;
+  prueba: boolean;
+  total: number;
+  /** `pais` es el código ISO. */
+  cliente: Cliente;
+  lineas: (Linea & { descripcion: string; precio: number; iva: number })[];
+};
+/** Se puede repetir. Falla si lo cobrado no es el total del pedido. */
+export const pagarPedido = (id: string, pago: string, total: number) =>
+  llamar<Pagado>("pagar_pedido", { p_id: id, p_pago: pago, p_total: total });

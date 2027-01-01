@@ -148,15 +148,15 @@
    },
    {
     "tipo": "li",
-    "texto": "Send the request. You will see the order number on screen and receive a summary by email."
+    "texto": "Click “Proceed to payment” and pay on Stripe’s secure page."
    },
    {
     "tipo": "li",
-    "texto": "We will write to you to confirm availability, the total, the payment method and the delivery time."
+    "texto": "You will see the order number on screen and receive the confirmation by email."
    },
    {
     "tipo": "p",
-    "texto": "Sending the request does not oblige you to pay. The contract is concluded when you accept our confirmation or make the payment. Until then you can cancel the request at no cost, and we may decline it if we are unable to fulfil it."
+    "texto": "The contract is concluded when the payment is completed. Until then you can leave the order at no cost. When you go to pay, we reserve the products for you for about 30 minutes. If we are unable to supply a product after payment, we will tell you and refund its price without delay."
    },
    {
     "tipo": "p",
@@ -168,7 +168,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Nothing is charged on the website when you place the order. We will tell you the available payment methods when we confirm it, before you are bound to pay."
+    "texto": "The order is paid for when it is placed, by card or by another of the methods shown on the payment page. Payment is handled by Stripe: we do not see or store your card details."
    },
    {
     "tipo": "h2",
@@ -422,6 +422,10 @@
    },
    {
     "tipo": "p",
+    "texto": "Payments are handled by Stripe Payments Europe, Ltd. (Ireland), which processes the data needed to take payment and prevent fraud and may transfer it outside the European Union with the safeguards provided for in the GDPR. We do not receive your card details."
+   },
+   {
+    "tipo": "p",
     "texto": "Data may also be disclosed to public authorities where there is a legal obligation. It is not passed on to any other third parties."
    },
    {
@@ -515,7 +519,7 @@
    },
    {
     "tipo": "p",
-    "texto": "The site presents the product selection of González-Regalado Gourmet and allows both private individuals and professionals to request orders from the cart. Orders are subject to confirmation and are governed by the Terms and Conditions."
+    "texto": "The site presents the product selection of González-Regalado Gourmet and allows both private individuals and professionals to buy from the cart. Purchases are governed by the Terms and Conditions."
    },
    {
     "tipo": "a",

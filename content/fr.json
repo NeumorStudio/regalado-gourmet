@@ -148,15 +148,15 @@
    },
    {
     "tipo": "li",
-    "texto": "Envoyez la demande. Le numéro de commande s’affichera à l’écran et vous recevrez un récapitulatif par e-mail."
+    "texto": "Cliquez sur « Passer au paiement » et payez sur la page sécurisée de Stripe."
    },
    {
     "tipo": "li",
-    "texto": "Nous vous écrirons pour confirmer la disponibilité, le total, le mode de paiement et le délai de livraison."
+    "texto": "Le numéro de commande s’affichera à l’écran et vous recevrez la confirmation par e-mail."
    },
    {
     "tipo": "p",
-    "texto": "L’envoi de la demande ne vous oblige pas à payer. Le contrat est conclu lorsque vous acceptez notre confirmation ou effectuez le paiement. Jusque-là, vous pouvez annuler la demande sans frais, et nous pouvons la refuser s’il ne nous est pas possible de l’honorer."
+    "texto": "Le contrat est conclu lorsque le paiement est effectué. Jusque-là, vous pouvez abandonner la commande sans frais. Lorsque vous passez au paiement, nous vous réservons les produits pendant environ 30 minutes. Si, après le paiement, il ne nous était pas possible de fournir un produit, nous vous en informerions et vous rembourserions son prix sans délai."
    },
    {
     "tipo": "p",
@@ -168,7 +168,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Rien n’est débité sur le site lors de la commande. Nous vous indiquerons les modes de paiement disponibles en la confirmant, avant que vous ne soyez tenu de payer."
+    "texto": "La commande est payée au moment où elle est passée, par carte ou par un autre des moyens proposés sur la page de paiement. Le paiement est géré par Stripe : nous ne voyons ni ne conservons les données de votre carte."
    },
    {
     "tipo": "h2",
@@ -422,6 +422,10 @@
    },
    {
     "tipo": "p",
+    "texto": "Les paiements sont gérés par Stripe Payments Europe, Ltd. (Irlande), qui traite les données nécessaires à l'encaissement et à la prévention de la fraude et peut les transférer hors de l'Union européenne avec les garanties prévues par le RGPD. Nous ne recevons pas les données de la carte."
+   },
+   {
+    "tipo": "p",
     "texto": "Les données peuvent également être communiquées aux administrations et autorités en cas d'obligation légale. Elles ne sont cédées à aucun autre tiers."
    },
    {
@@ -515,7 +519,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Le site présente la sélection de produits de González-Regalado Gourmet et permet aux particuliers comme aux professionnels de demander des commandes depuis le panier. Les commandes sont soumises à confirmation et régies par les Conditions générales."
+    "texto": "Le site présente la sélection de produits de González-Regalado Gourmet et permet aux particuliers comme aux professionnels d'acheter depuis le panier. Les achats sont régis par les Conditions générales."
    },
    {
     "tipo": "a",

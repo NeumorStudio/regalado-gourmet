@@ -149,15 +149,15 @@
    },
    {
     "tipo": "li",
-    "texto": "Envíe la solicitud. Verá en pantalla el número de pedido y recibirá un resumen por correo electrónico."
+    "texto": "Pulse «Ir a pagar» y pague en la página segura de Stripe."
    },
    {
     "tipo": "li",
-    "texto": "Le escribiremos para confirmar la disponibilidad, el total, la forma de pago y el plazo de entrega."
+    "texto": "Verá en pantalla el número de pedido y recibirá la confirmación por correo electrónico."
    },
    {
     "tipo": "p",
-    "texto": "Enviar la solicitud no le obliga a pagar. El contrato se celebra cuando usted acepta nuestra confirmación o realiza el pago. Hasta entonces puede anular la solicitud sin ningún coste, y nosotros podemos rechazarla si no nos es posible atenderla."
+    "texto": "El contrato se celebra cuando se completa el pago. Hasta entonces puede dejar el pedido sin ningún coste. Al ir a pagar le reservamos los productos durante unos 30 minutos. Si después del pago no nos fuera posible servir algún producto, se lo diremos y le devolveremos su importe sin demora."
    },
    {
     "tipo": "p",
@@ -169,7 +169,7 @@
    },
    {
     "tipo": "p",
-    "texto": "En la web no se cobra nada al hacer el pedido. Le indicaremos las formas de pago disponibles al confirmarlo, antes de que quede obligado a pagar."
+    "texto": "El pedido se paga al hacerlo, con tarjeta o con otro de los medios que muestra la página de pago. El pago lo gestiona Stripe: nosotros no vemos ni guardamos los datos de su tarjeta."
    },
    {
     "tipo": "h2",
@@ -423,6 +423,10 @@
    },
    {
     "tipo": "p",
+    "texto": "Los pagos los gestiona Stripe Payments Europe, Ltd. (Irlanda), que trata los datos necesarios para cobrar y prevenir el fraude y puede transferirlos fuera de la Unión Europea con las garantías previstas en el RGPD. Nosotros no recibimos los datos de la tarjeta."
+   },
+   {
+    "tipo": "p",
     "texto": "Los datos también pueden comunicarse a administraciones y autoridades cuando exista obligación legal. No se ceden a otros terceros."
    },
    {
@@ -516,7 +520,7 @@
    },
    {
     "tipo": "p",
-    "texto": "El sitio presenta la selección de productos de González-Regalado Gourmet y permite solicitar pedidos desde el carrito, tanto a particulares como a profesionales. Los pedidos quedan pendientes de confirmación y se rigen por los Términos y Condiciones."
+    "texto": "El sitio presenta la selección de productos de González-Regalado Gourmet y permite comprar desde el carrito, tanto a particulares como a profesionales. Las compras se rigen por los Términos y Condiciones."
    },
    {
     "tipo": "a",

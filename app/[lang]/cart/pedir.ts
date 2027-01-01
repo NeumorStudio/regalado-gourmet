@@ -1,15 +1,17 @@
 "use server";
 
-import { updateTag } from "next/cache";
+import { revalidateTag, updateTag } from "next/cache";
+import { headers } from "next/headers";
 import { after } from "next/server";
-import { articulosEnVenta } from "@/lib/articulos";
+import { detallar } from "@/lib/articulos";
 import { limpiarCliente, revisarCliente, type Cliente, type Errores } from "@/lib/cliente";
 import { esIdioma, type Idioma } from "@/lib/contenido";
-import { avisarPedido, confirmarPedido } from "@/lib/correo";
-import { nombrePais, seEnviaA, telefonoInternacional } from "@/lib/paises";
-import { crearPedido, marcarAvisado } from "@/lib/pedidos";
+import { abrirPago, esPrueba, stripe } from "@/lib/pago";
+import { seEnviaA, telefonoInternacional } from "@/lib/paises";
+import { crearPedido, guardarSesion, sesionDe, soltarPedido } from "@/lib/pedidos";
 import { ETIQUETA_PRECIOS } from "@/lib/precios";
-import { cuentas, nombreDe, type Linea } from "@/lib/ventas";
+import { cuentas, type Linea } from "@/lib/ventas";
+import { textosPedido } from "./textos-pedido";
 
 export type Solicitud = {
   id: string;
@@ -24,7 +26,8 @@ export type Solicitud = {
   web: string;
 };
 export type Respuesta =
-  | { numero: number }
+  /** La página de pago. */
+  | { url: string }
   | { error: "datos"; campos?: Errores }
   | { error: "stock" | "precio" | "demasiados" | "fallo" };
 
@@ -41,23 +44,6 @@ function limpiar(s: Solicitud): (Solicitud & { lang: Idioma }) | null {
   return { ...s, lang, prefijo: String(s.prefijo), lineas, cliente: limpiarCliente(s.cliente) };
 }
 
-/** Añade a cada línea el nombre, el precio y el IVA del artículo. */
-async function detallar(lineas: Linea[], lang: Idioma) {
-  const articulos = new Map((await articulosEnVenta(lang)).map((a) => [a.clave, a]));
-  return lineas.map((l) => {
-    const a = articulos.get(l.clave);
-    const v = a?.venta.find((v) => v.id === l.variante);
-    return {
-      ...l,
-      descripcion: a ? nombreDe(a, l.variante) : l.clave,
-      titulo: a?.titulo ?? l.clave,
-      detalle: [a?.antetitulo, a?.caracter, v?.texto].filter(Boolean).join(" · "),
-      precio: v?.precio ?? 0,
-      iva: a?.iva ?? 0,
-    };
-  });
-}
-
 export async function pedir(solicitud: Solicitud): Promise<Respuesta> {
   const s = limpiar(solicitud);
   if (!s || s.web) return { error: "datos" };
@@ -66,39 +52,79 @@ export async function pedir(solicitud: Solicitud): Promise<Respuesta> {
   const telefono = telefonoInternacional(s.cliente.telefono, s.prefijo);
   if (!telefono && !campos.telefono) campos.telefono = "telefono";
   if (!telefono || Object.keys(campos).length) return { error: "datos", campos };
-  // Edu lee el país en español y el teléfono listo para marcar.
-  const cliente: Cliente = { ...s.cliente, telefono, pais: nombrePais(s.cliente.pais, "es") };
+  const cliente: Cliente = { ...s.cliente, telefono };
   try {
-    // Edu lee el pedido en español, lo haga quien lo haga; el cliente, en su idioma.
-    const [lineas, suyas] = await Promise.all([detallar(s.lineas, "es"), detallar(s.lineas, s.lang)]);
-    const r = await crearPedido({ ...s, cliente, lineas });
-    updateTag(ETIQUETA_PRECIOS);
-    if ("error" in r) return r;
-    if (!r.repetido) {
-      // El total ya lo ha comprobado la base. Si los precios de aquí no dan lo mismo, van sin desglose.
-      const c = cuentas(lineas);
-      const aviso = { numero: r.numero, idioma: s.lang, cliente, lineas, total: s.total, desglose: c.total === s.total ? c : null };
-      // Cada correo por su lado: si uno falla, el otro sale.
-      after(async () => {
-        try {
-          await avisarPedido(aviso);
-          await marcarAvisado(s.id);
-        } catch (e) {
-          // El pedido ya está guardado; queda con `avisado` a false.
-          console.error(`Pedido ${r.numero} guardado, pero el aviso por correo no ha salido:`, e);
-        }
-      });
-      after(async () => {
-        try {
-          await confirmarPedido({ ...aviso, lineas: suyas, cliente: { ...cliente, pais: nombrePais(s.cliente.pais, s.lang) } });
-        } catch (e) {
-          console.error(`Pedido ${r.numero} guardado, pero el correo al cliente no ha salido:`, e);
-        }
-      });
+    const lineas = await detallar(s.lineas, "es");
+    const r = await crearPedido({ ...s, cliente, lineas, prueba: esPrueba() });
+    if ("error" in r) {
+      // Lo que ve el cliente se ha quedado viejo.
+      updateTag(ETIQUETA_PRECIOS);
+      return r;
     }
-    return { numero: r.numero };
+    try {
+      const url = r.repetido ? await paginaAbierta(s.id) : await cobrar(s, r.numero);
+      // Después de responder: si no, el carrito se vaciaría a la vista antes de salir hacia Stripe.
+      after(() => revalidateTag(ETIQUETA_PRECIOS, { expire: 0 }));
+      return { url };
+    } catch (e) {
+      await soltarPedido(s.id);
+      updateTag(ETIQUETA_PRECIOS);
+      throw e;
+    }
   } catch (e) {
-    console.error("No se ha podido guardar el pedido:", e);
+    console.error("No se ha podido abrir el pago:", e);
     return { error: "fallo" };
+  }
+}
+
+async function cobrar(s: Solicitud & { lang: Idioma }, numero: number) {
+  const [lineas, h] = await Promise.all([detallar(s.lineas, s.lang), headers()]);
+  const { portes, total } = cuentas(lineas);
+  // La base ya ha dado por bueno `s.total`. Si los precios de aquí se han quedado viejos, no se cobra otra cosa.
+  if (total !== s.total) throw new Error(`Pedido ${numero}: el total de la web es ${total} y el del pedido, ${s.total}`);
+  const host = h.get("host");
+  const { sesion, url } = await abrirPago({
+    id: s.id, numero, lang: s.lang, email: s.cliente.email, lineas,
+    portes,
+    envio: textosPedido[s.lang].envio,
+    origen: `${host?.startsWith("localhost") ? "http" : "https"}://${host}`,
+  });
+  await guardarSesion(s.id, sesion);
+  return url;
+}
+
+/** El mismo pedido otra vez, porque la respuesta no llegó: la página de pago que ya tenía. */
+async function paginaAbierta(id: string) {
+  const sesion = await sesionDe(id);
+  const url = sesion && (await stripe().checkout.sessions.retrieve(sesion)).url;
+  if (!url) throw new Error(`El pedido ${id} ya no se puede pagar`);
+  return url;
+}
+
+/** Al volver de Stripe sin pagar: cierra la página de pago y devuelve las unidades. */
+export async function dejarPago(id: string): Promise<void> {
+  if (!UUID.test(String(id))) return;
+  try {
+    const sesion = await sesionDe(id);
+    if (!sesion) return;
+    const { status } = await stripe().checkout.sessions.retrieve(sesion);
+    // Si se paga justo ahora, `expire` falla y el pedido se queda como está.
+    if (status === "open") await stripe().checkout.sessions.expire(sesion);
+    if (status !== "complete") await soltarPedido(id);
+    updateTag(ETIQUETA_PRECIOS);
+  } catch (e) {
+    console.error(`No se ha podido soltar el pedido ${id}; lo hará Stripe al caducar:`, e);
+  }
+}
+
+/** Al volver de Stripe después de pagar: el número del pedido, o null si la sesión no está completa. */
+export async function pedidoPagado(sesion: string): Promise<number | null> {
+  if (!/^cs_\w+$/.test(String(sesion))) return null;
+  try {
+    const { status, metadata } = await stripe().checkout.sessions.retrieve(sesion);
+    return status === "complete" ? Number(metadata?.numero) || null : null;
+  } catch (e) {
+    console.error("No se ha podido leer el pago:", e);
+    return null;
   }
 }

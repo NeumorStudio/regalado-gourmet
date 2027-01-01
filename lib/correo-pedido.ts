@@ -4,6 +4,8 @@ import { euros, ivaIncluido, tarifas, type cuentas } from "./ventas";
 
 export type Aviso = {
   numero: number;
+  /** Pagado con las claves de prueba de Stripe. */
+  prueba: boolean;
   /** El de la web en la que se ha hecho el pedido. */
   idioma: Idioma;
   cliente: Cliente;
@@ -16,18 +18,19 @@ export type Aviso = {
 export type Correo = { asunto: string; texto: string; html: string };
 
 const MARCA = "González-Regalado Gourmet";
-const AVISO = "El stock ya está descontado. Si el pedido no sigue adelante, hay que cancelarlo para que las unidades vuelvan a la web.";
+const AVISO = "Está pagado y el stock ya está descontado. Si el pedido no sigue adelante, hay que devolver el dinero en Stripe y cancelarlo para que las unidades vuelvan a la web.";
+const PRUEBA = "Pedido de prueba: no se ha cobrado dinero de verdad.";
 
 const textos: Record<Idioma, {
   recibido: string; gracias: string; pedido: string; productos: string; envio: string; conTodo: string; entrega: string; pago: string; dudas: string;
 }> = {
-  es: { recibido: "Hemos recibido tu pedido", gracias: "Gracias por tu pedido", pedido: "Pedido", productos: "Productos", envio: "Envío", conTodo: "Total con IVA y envío", entrega: "Entregar a", pago: "Todavía no se ha cobrado nada. Te escribiremos para confirmar el pedido.", dudas: "Si tienes alguna duda, o si no has hecho tú este pedido, responde a este correo." },
-  en: { recibido: "We have received your order", gracias: "Thank you for your order", pedido: "Order", productos: "Products", envio: "Shipping", conTodo: "Total including VAT and shipping", entrega: "Deliver to", pago: "You have not been charged yet. We will write to you to confirm the order.", dudas: "If you have any questions, or if you did not place this order, please reply to this email." },
-  nb: { recibido: "Vi har mottatt bestillingen din", gracias: "Takk for bestillingen", pedido: "Bestilling", productos: "Produkter", envio: "Frakt", conTodo: "Totalt inkl. mva. og frakt", entrega: "Leveres til", pago: "Du har ikke blitt belastet ennå. Vi skriver til deg for å bekrefte bestillingen.", dudas: "Har du spørsmål, eller har du ikke lagt inn denne bestillingen, kan du svare på denne e-posten." },
-  fr: { recibido: "Nous avons bien reçu votre commande", gracias: "Merci pour votre commande", pedido: "Commande", productos: "Produits", envio: "Livraison", conTodo: "Total TVA et livraison incluses", entrega: "Livrer à", pago: "Rien n’a encore été débité. Nous vous écrirons pour confirmer la commande.", dudas: "Pour toute question, ou si vous n’êtes pas à l’origine de cette commande, répondez à cet e-mail." },
-  pt: { recibido: "Recebemos a sua encomenda", gracias: "Obrigado pela sua encomenda", pedido: "Encomenda", productos: "Produtos", envio: "Envio", conTodo: "Total com IVA e envio", entrega: "Entregar a", pago: "Ainda não foi cobrado nada. Escreveremos para confirmar a encomenda.", dudas: "Se tiver alguma dúvida, ou se não fez esta encomenda, responda a este e-mail." },
-  it: { recibido: "Abbiamo ricevuto il tuo ordine", gracias: "Grazie per il tuo ordine", pedido: "Ordine", productos: "Prodotti", envio: "Spedizione", conTodo: "Totale con IVA e spedizione", entrega: "Consegnare a", pago: "Non è stato ancora addebitato nulla. Ti scriveremo per confermare l’ordine.", dudas: "Per qualsiasi domanda, o se non hai effettuato tu questo ordine, rispondi a questa e-mail." },
-  de: { recibido: "Wir haben Ihre Bestellung erhalten", gracias: "Vielen Dank für Ihre Bestellung", pedido: "Bestellung", productos: "Produkte", envio: "Versand", conTodo: "Gesamt inkl. MwSt. und Versand", entrega: "Lieferung an", pago: "Es wurde noch nichts abgebucht. Wir schreiben Ihnen, um die Bestellung zu bestätigen.", dudas: "Bei Fragen, oder falls Sie diese Bestellung nicht aufgegeben haben, antworten Sie bitte auf diese E-Mail." },
+  es: { recibido: "Hemos recibido tu pedido", gracias: "Gracias por tu pedido", pedido: "Pedido", productos: "Productos", envio: "Envío", conTodo: "Total con IVA y envío", entrega: "Entregar a", pago: "Hemos recibido el pago. Tu pedido está confirmado.", dudas: "Si tienes alguna duda, o si no has hecho tú este pedido, responde a este correo." },
+  en: { recibido: "We have received your order", gracias: "Thank you for your order", pedido: "Order", productos: "Products", envio: "Shipping", conTodo: "Total including VAT and shipping", entrega: "Deliver to", pago: "We have received your payment. Your order is confirmed.", dudas: "If you have any questions, or if you did not place this order, please reply to this email." },
+  nb: { recibido: "Vi har mottatt bestillingen din", gracias: "Takk for bestillingen", pedido: "Bestilling", productos: "Produkter", envio: "Frakt", conTodo: "Totalt inkl. mva. og frakt", entrega: "Leveres til", pago: "Vi har mottatt betalingen. Bestillingen din er bekreftet.", dudas: "Har du spørsmål, eller har du ikke lagt inn denne bestillingen, kan du svare på denne e-posten." },
+  fr: { recibido: "Nous avons bien reçu votre commande", gracias: "Merci pour votre commande", pedido: "Commande", productos: "Produits", envio: "Livraison", conTodo: "Total TVA et livraison incluses", entrega: "Livrer à", pago: "Nous avons bien reçu votre paiement. Votre commande est confirmée.", dudas: "Pour toute question, ou si vous n’êtes pas à l’origine de cette commande, répondez à cet e-mail." },
+  pt: { recibido: "Recebemos a sua encomenda", gracias: "Obrigado pela sua encomenda", pedido: "Encomenda", productos: "Produtos", envio: "Envio", conTodo: "Total com IVA e envio", entrega: "Entregar a", pago: "Recebemos o pagamento. A sua encomenda está confirmada.", dudas: "Se tiver alguma dúvida, ou se não fez esta encomenda, responda a este e-mail." },
+  it: { recibido: "Abbiamo ricevuto il tuo ordine", gracias: "Grazie per il tuo ordine", pedido: "Ordine", productos: "Prodotti", envio: "Spedizione", conTodo: "Totale con IVA e spedizione", entrega: "Consegnare a", pago: "Abbiamo ricevuto il pagamento. Il tuo ordine è confermato.", dudas: "Per qualsiasi domanda, o se non hai effettuato tu questo ordine, rispondi a questa e-mail." },
+  de: { recibido: "Wir haben Ihre Bestellung erhalten", gracias: "Vielen Dank für Ihre Bestellung", pedido: "Bestellung", productos: "Produkte", envio: "Versand", conTodo: "Gesamt inkl. MwSt. und Versand", entrega: "Lieferung an", pago: "Wir haben Ihre Zahlung erhalten. Ihre Bestellung ist bestätigt.", dudas: "Bei Fragen, oder falls Sie diese Bestellung nicht aufgegeben haben, antworten Sie bitte auf diese E-Mail." },
 };
 
 const enlaceCorreo = (email: string) => `mailto:${encodeURIComponent(email).replace("%40", "@")}`;
@@ -162,9 +165,10 @@ export function correoTienda(a: Aviso, logo: string | null): Correo {
   const telefono = `tel:${c.telefono.replace(/[^\d+]/g, "")}`;
   const asunto = encodeURIComponent(`Pedido ${a.numero} · ${MARCA}`);
   return {
-    asunto: `Pedido ${a.numero} · ${c.nombre} · ${euros("es", a.total)}`,
+    asunto: `${a.prueba ? "[PRUEBA] " : ""}Pedido ${a.numero} · ${c.nombre} · ${euros("es", a.total)}`,
     texto: [
       `Pedido ${a.numero}`, "",
+      ...(a.prueba ? [PRUEBA, ""] : []),
       ...textoCompra(a, "es"), "",
       c.nombre, c.direccion, poblacion(c), c.pais,
       `Teléfono: ${c.telefono}`, `Correo: ${c.email}`, `Idioma: ${nombreIdioma(a.idioma)}`,
@@ -174,8 +178,8 @@ export function correoTienda(a: Aviso, logo: string | null): Correo {
     html: marco({
       lang: "es", logo,
       previa: `${unidades} ${unidades === 1 ? "unidad" : "unidades"} para ${e(c.localidad)}. Total: ${euros("es", a.total)}`,
-      antetitulo: "Nuevo pedido en la web", titulo: `Pedido ${a.numero}`, fecha: fechaDe(a, "es"), pie: AVISO,
-      filas: `${filasCompra(a, "es")}
+      antetitulo: "Nuevo pedido pagado", titulo: `Pedido ${a.numero}`, fecha: fechaDe(a, "es"), pie: AVISO,
+      filas: `${a.prueba ? filaDestacada(PRUEBA) : ""}${filasCompra(a, "es")}
 ${filaEntrega(c, "es")}
 
 <tr><td style="padding:24px 24px 0;${SANS}font-size:15px;line-height:24px;color:#17181c;word-break:break-word;">

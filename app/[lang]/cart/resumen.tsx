@@ -8,16 +8,18 @@ import type { Pais } from "@/lib/paises";
 import { cuentas, euros, ivaIncluido, nombreDe, quedan, tarifas, textosCarrito, type Linea } from "@/lib/ventas";
 import { useCarrito } from "../products/carrito";
 import { type Fallo, Formulario, ID_FORMULARIO } from "./formulario";
+import { dejarPago, pedidoPagado } from "./pedir";
 import { textosPedido } from "./textos-pedido";
+import { guardarVisita, leerVisita, type Visita } from "./visita";
 
 const etiquetas = {
-  es: ["Seguir comprando", "Resumen del pedido", "Productos", "Envío", "Total estimado", "Explorar el catálogo"],
-  en: ["Continue shopping", "Order summary", "Products", "Shipping", "Estimated total", "Browse catalogue"],
-  nb: ["Fortsett å handle", "Ordresammendrag", "Varer", "Frakt", "Estimert total", "Se katalogen"],
-  fr: ["Continuer mes achats", "Récapitulatif", "Produits", "Livraison", "Total estimé", "Voir le catalogue"],
-  pt: ["Continuar a comprar", "Resumo da encomenda", "Produtos", "Envio", "Total estimado", "Ver catálogo"],
-  it: ["Continua gli acquisti", "Riepilogo ordine", "Prodotti", "Spedizione", "Totale stimato", "Sfoglia il catalogo"],
-  de: ["Weiter einkaufen", "Bestellübersicht", "Produkte", "Versand", "Geschätzter Gesamtbetrag", "Zum Katalog"],
+  es: ["Seguir comprando", "Resumen del pedido", "Productos", "Envío", "Explorar el catálogo"],
+  en: ["Continue shopping", "Order summary", "Products", "Shipping", "Browse catalogue"],
+  nb: ["Fortsett å handle", "Ordresammendrag", "Varer", "Frakt", "Se katalogen"],
+  fr: ["Continuer mes achats", "Récapitulatif", "Produits", "Livraison", "Voir le catalogue"],
+  pt: ["Continuar a comprar", "Resumo da encomenda", "Produtos", "Envio", "Ver catálogo"],
+  it: ["Continua gli acquisti", "Riepilogo ordine", "Prodotti", "Spedizione", "Sfoglia il catalogo"],
+  de: ["Weiter einkaufen", "Bestellübersicht", "Produkte", "Versand", "Zum Katalog"],
 } satisfies Record<Idioma, string[]>;
 
 function Cantidad({ linea, nombre }: { linea: Linea; nombre: string }) {
@@ -57,13 +59,40 @@ export default function Resumen({ email, paises, prefijos }: { email: string; pa
   const [enviando, marcarEnviando] = useState(false);
   // Aquí y no en el formulario: si se agota lo único que había, el formulario desaparece.
   const [error, avisar] = useState<Fallo>(null);
-  const [pedido, recibir] = useState<{ numero: number; email: string } | null>(null);
+  const [pedido, recibir] = useState<{ numero: number; email?: string } | null>(null);
+  const [previo, recordar] = useState<Visita | null>(null);
+  // Hasta saber si viene de pagar no se enseña el carrito.
+  const [mirando, mirar] = useState(true);
+  useEffect(() => {
+    async function volver() {
+      const visita = leerVisita();
+      const sesion = new URLSearchParams(window.location.search).get("pago");
+      const numero = sesion && await pedidoPagado(sesion).catch(() => null);
+      if (numero) {
+        recibir({ numero, email: visita?.cliente.email });
+        // Al recargar esta página ya no hay visita: no se vacía un carrito nuevo.
+        if (visita) vaciar();
+        guardarVisita(null);
+      } else if (visita) {
+        recordar(visita);
+        await dejarPago(visita.pedido).catch(() => {});
+        guardarVisita(null);
+      }
+      mirar(false);
+    }
+    volver();
+    // El botón «atrás» puede devolver la página congelada, tal como estaba al salir.
+    const congelada = (e: PageTransitionEvent) => { if (e.persisted) window.location.reload(); };
+    window.addEventListener("pageshow", congelada);
+    return () => window.removeEventListener("pageshow", congelada);
+    // Solo al entrar.
+  }, []);
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [pedido]);
 
   const [titulo, , quitar, vacio] = textosCarrito[lang];
-  const [seguir, resumen, productos, envio, estimado, explorar] = etiquetas[lang];
+  const [seguir, resumen, productos, envio, explorar] = etiquetas[lang];
   const t = tarifas[lang];
   const p = textosPedido[lang];
   const precio = (centimos: number) => euros(lang, centimos);
@@ -78,11 +107,11 @@ export default function Resumen({ email, paises, prefijos }: { email: string; pa
     `${linea.cantidad} × ${nombreDe(articulo, linea.variante)} — ${precio(variante.precio * linea.cantidad)}`),
     "", `${productos}: ${precio(importe)}`, ...impuestos.map((i) => `${ivaIncluido(lang, i.tipo)}: ${precio(i.cuota)}`),
     `${envio}: ${textoEnvio}`, `${t.total}: ${precio(aPagar)}`].join("\r\n");
-  const correo = `mailto:${email}?subject=${encodeURIComponent(t.pedir)}&body=${encodeURIComponent(cuerpo)}`;
+  const correo = `mailto:${email}?subject=${encodeURIComponent(resumen)}&body=${encodeURIComponent(cuerpo)}`;
   const ruta = `/${lang}/products/`;
 
   return (
-    <section className="mx-auto min-h-[65dvh] w-full max-w-6xl px-5 pt-8 pb-20 sm:px-6 sm:pt-12" aria-busy={!listo}>
+    <section className="mx-auto min-h-[65dvh] w-full max-w-6xl px-5 pt-8 pb-20 sm:px-6 sm:pt-12" aria-busy={!listo || mirando}>
       <div className="mb-8 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 sm:mb-10">
         <h1 className="text-5xl leading-tight sm:text-6xl">{titulo}</h1>
         {total > 0 && (
@@ -91,12 +120,14 @@ export default function Resumen({ email, paises, prefijos }: { email: string; pa
           </Link>
         )}
       </div>
-      {!listo ? null : pedido ? (
+      {!listo || mirando ? null : pedido ? (
         <div role="status" className="border-y border-linea bg-crema/50 px-5 py-16 text-center">
           <h2 className="text-4xl">{p.recibido}</h2>
           <p className="mt-5 font-sans text-sm text-tinta-2">{p.numero}</p>
           <p className="mt-1 text-3xl tabular-nums">{pedido.numero}</p>
-          <p className="mt-5 font-sans text-sm text-tinta-2">{p.siguiente} <strong className="mt-1 block text-base break-words text-tinta">{pedido.email}</strong></p>
+          {pedido.email && (
+            <p className="mt-5 font-sans text-sm text-tinta-2">{p.siguiente} <strong className="mt-1 block text-base break-words text-tinta">{pedido.email}</strong></p>
+          )}
           <Link href={ruta} className="placa placa-oro mt-8 inline-block bg-negro px-7 py-4 font-sans text-xs font-semibold tracking-widest text-crema uppercase hover:bg-tinta-2">
             {explorar} <span aria-hidden>→</span>
           </Link>
@@ -154,8 +185,7 @@ export default function Resumen({ email, paises, prefijos }: { email: string; pa
               })}
             </ul>
             <Formulario lang={lang} paises={paises} prefijos={prefijos} lineas={lineas} total={aPagar} correo={correo}
-              error={error} avisar={avisar} enviando={marcarEnviando}
-              hecho={(numero, email) => { recibir({ numero, email }); vaciar(); }} />
+              error={error} avisar={avisar} enviando={marcarEnviando} previo={previo} />
           </div>
           <aside className="rounded-sm bg-negro p-2 text-crema lg:sticky lg:top-28">
             <div className="border border-oro/35 px-5 py-7 sm:px-6">
@@ -167,7 +197,7 @@ export default function Resumen({ email, paises, prefijos }: { email: string; pa
                 ))}
                 <div className="flex justify-between gap-3"><dt>{envio}</dt><dd>{textoEnvio}</dd></div>
                 <div className="flex flex-wrap items-baseline justify-between gap-2 border-t border-oro/35 pt-5 font-display">
-                  <dt className="text-base">{estimado}</dt><dd className="text-2xl" aria-live="polite">{precio(aPagar)}</dd>
+                  <dt className="text-base">{t.total}</dt><dd className="text-2xl" aria-live="polite">{precio(aPagar)}</dd>
                 </div>
               </dl>
               <p className="mt-2 font-sans text-xs text-oro">{t.aviso}<br />{t.entrega}<br /><Link href={`/${lang}/contact/`} className="underline underline-offset-2">{t.exportar}</Link></p>

@@ -148,15 +148,15 @@
    },
    {
     "tipo": "li",
-    "texto": "Send forespørselen. Du ser bestillingsnummeret på skjermen og får en oppsummering på e-post."
+    "texto": "Klikk på «Gå til betaling» og betal på den sikre siden til Stripe."
    },
    {
     "tipo": "li",
-    "texto": "Vi skriver til deg for å bekrefte tilgjengelighet, totalsum, betalingsmåte og leveringstid."
+    "texto": "Du ser bestillingsnummeret på skjermen og får bekreftelsen på e-post."
    },
    {
     "tipo": "p",
-    "texto": "Du er ikke forpliktet til å betale når du sender forespørselen. Avtalen inngås når du godtar bekreftelsen vår eller betaler. Frem til da kan du avbestille uten kostnad, og vi kan avslå forespørselen dersom vi ikke har mulighet til å oppfylle den."
+    "texto": "Avtalen inngås når betalingen er fullført. Frem til da kan du avbryte bestillingen uten kostnad. Når du går til betaling, reserverer vi varene til deg i omtrent 30 minutter. Hvis vi ikke kan levere en vare etter betaling, gir vi deg beskjed og betaler tilbake beløpet for varen uten opphold."
    },
    {
     "tipo": "p",
@@ -168,7 +168,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Ingenting belastes på nettstedet når du bestiller. Vi opplyser om tilgjengelige betalingsmåter når vi bekrefter bestillingen, før du blir forpliktet til å betale."
+    "texto": "Bestillingen betales når den legges inn, med kort eller en av de andre betalingsmåtene som vises på betalingssiden. Betalingen håndteres av Stripe: Vi verken ser eller lagrer kortopplysningene dine."
    },
    {
     "tipo": "h2",
@@ -422,6 +422,10 @@
    },
    {
     "tipo": "p",
+    "texto": "Betalingene håndteres av Stripe Payments Europe, Ltd. (Irland), som behandler opplysningene som trengs for å ta betalt og forebygge svindel, og som kan overføre dem til land utenfor Den europeiske union med garantiene som er fastsatt i GDPR. Vi mottar ikke kortopplysningene."
+   },
+   {
+    "tipo": "p",
     "texto": "Opplysningene kan også utleveres til myndigheter når det foreligger en rettslig plikt. De utleveres ikke til andre tredjeparter."
    },
    {
@@ -515,7 +519,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Nettstedet presenterer produktutvalget til González-Regalado Gourmet og gjør det mulig for både privatpersoner og profesjonelle å sende bestillinger fra handlekurven. Bestillingene må bekreftes og reguleres av Vilkår og betingelser."
+    "texto": "Nettstedet presenterer produktutvalget til González-Regalado Gourmet og gjør det mulig for både privatpersoner og profesjonelle å kjøpe fra handlekurven. Kjøpene reguleres av Vilkår og betingelser."
    },
    {
     "tipo": "a",

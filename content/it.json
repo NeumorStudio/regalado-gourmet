@@ -148,15 +148,15 @@
    },
    {
     "tipo": "li",
-    "texto": "Invii la richiesta. Vedrà sullo schermo il numero d’ordine e riceverà un riepilogo per e-mail."
+    "texto": "Faccia clic su «Vai al pagamento» e paghi sulla pagina sicura di Stripe."
    },
    {
     "tipo": "li",
-    "texto": "Le scriveremo per confermare la disponibilità, il totale, la modalità di pagamento e i tempi di consegna."
+    "texto": "Vedrà sullo schermo il numero d’ordine e riceverà la conferma per e-mail."
    },
    {
     "tipo": "p",
-    "texto": "L’invio della richiesta non La obbliga a pagare. Il contratto si conclude quando accetta la nostra conferma o effettua il pagamento. Fino ad allora può annullare la richiesta senza alcun costo, e noi possiamo rifiutarla se non ci è possibile evaderla."
+    "texto": "Il contratto si conclude quando il pagamento è completato. Fino ad allora può abbandonare l’ordine senza alcun costo. Quando passa al pagamento, Le riserviamo i prodotti per circa 30 minuti. Se dopo il pagamento non ci fosse possibile fornire un prodotto, La avviseremo e Le rimborseremo il relativo importo senza ritardo."
    },
    {
     "tipo": "p",
@@ -168,7 +168,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Sul sito non viene addebitato nulla al momento dell’ordine. Le indicheremo le modalità di pagamento disponibili al momento della conferma, prima che sia tenuto a pagare."
+    "texto": "L’ordine si paga al momento dell’acquisto, con carta o con un altro dei metodi indicati nella pagina di pagamento. Il pagamento è gestito da Stripe: noi non vediamo né conserviamo i dati della Sua carta."
    },
    {
     "tipo": "h2",
@@ -422,6 +422,10 @@
    },
    {
     "tipo": "p",
+    "texto": "I pagamenti sono gestiti da Stripe Payments Europe, Ltd. (Irlanda), che tratta i dati necessari per l'incasso e la prevenzione delle frodi e può trasferirli fuori dall'Unione europea con le garanzie previste dal GDPR. Noi non riceviamo i dati della carta."
+   },
+   {
+    "tipo": "p",
     "texto": "I dati possono inoltre essere comunicati ad amministrazioni e autorità quando esista un obbligo di legge. Non vengono ceduti ad altri terzi."
    },
    {
@@ -515,7 +519,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Il sito presenta la selezione di prodotti di González-Regalado Gourmet e consente sia ai privati sia ai professionisti di richiedere ordini dal carrello. Gli ordini restano in attesa di conferma e sono disciplinati dai Termini e Condizioni."
+    "texto": "Il sito presenta la selezione di prodotti di González-Regalado Gourmet e consente sia ai privati sia ai professionisti di acquistare dal carrello. Gli acquisti sono disciplinati dai Termini e Condizioni."
    },
    {
     "tipo": "a",

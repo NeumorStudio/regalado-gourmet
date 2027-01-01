@@ -148,15 +148,15 @@
    },
    {
     "tipo": "li",
-    "texto": "Senden Sie die Anfrage ab. Die Bestellnummer wird angezeigt, und Sie erhalten eine Zusammenfassung per E-Mail."
+    "texto": "Klicken Sie auf „Weiter zur Zahlung“ und bezahlen Sie auf der sicheren Seite von Stripe."
    },
    {
     "tipo": "li",
-    "texto": "Wir schreiben Ihnen, um Verfügbarkeit, Gesamtbetrag, Zahlungsart und Lieferzeit zu bestätigen."
+    "texto": "Die Bestellnummer wird angezeigt, und Sie erhalten die Bestätigung per E-Mail."
    },
    {
     "tipo": "p",
-    "texto": "Das Absenden der Anfrage verpflichtet Sie nicht zur Zahlung. Der Vertrag kommt zustande, wenn Sie unsere Bestätigung annehmen oder die Zahlung leisten. Bis dahin können Sie die Anfrage kostenlos stornieren, und wir können sie ablehnen, wenn wir sie nicht erfüllen können."
+    "texto": "Der Vertrag kommt zustande, wenn die Zahlung abgeschlossen ist. Bis dahin können Sie die Bestellung kostenlos abbrechen. Wenn Sie zur Zahlung gehen, reservieren wir die Produkte etwa 30 Minuten lang für Sie. Können wir ein Produkt nach der Zahlung nicht liefern, informieren wir Sie und erstatten den Preis unverzüglich."
    },
    {
     "tipo": "p",
@@ -168,7 +168,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Auf der Website wird bei der Bestellung nichts abgebucht. Die verfügbaren Zahlungsarten teilen wir Ihnen mit der Bestätigung mit, bevor Sie zur Zahlung verpflichtet sind."
+    "texto": "Die Bestellung wird beim Aufgeben bezahlt, mit Karte oder einer anderen auf der Zahlungsseite angebotenen Zahlungsart. Die Zahlung wird von Stripe abgewickelt: Wir sehen und speichern Ihre Kartendaten nicht."
    },
    {
     "tipo": "h2",
@@ -422,6 +422,10 @@
    },
    {
     "tipo": "p",
+    "texto": "Die Zahlungen werden von Stripe Payments Europe, Ltd. (Irland) abgewickelt. Stripe verarbeitet die Daten, die für die Zahlung und zur Betrugsprävention nötig sind, und kann sie mit den in der DSGVO vorgesehenen Garantien in Länder außerhalb der Europäischen Union übermitteln. Wir erhalten die Kartendaten nicht."
+   },
+   {
+    "tipo": "p",
     "texto": "Die Daten können ferner an Behörden übermittelt werden, wenn eine rechtliche Verpflichtung besteht. An sonstige Dritte werden sie nicht weitergegeben."
    },
    {
@@ -515,7 +519,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Die Website stellt das Produktsortiment von González-Regalado Gourmet vor und ermöglicht Privatpersonen wie gewerblichen Kunden, Bestellungen über den Warenkorb anzufragen. Die Bestellungen bedürfen der Bestätigung und unterliegen den Allgemeinen Geschäftsbedingungen."
+    "texto": "Die Website stellt das Produktsortiment von González-Regalado Gourmet vor und ermöglicht Privatpersonen wie gewerblichen Kunden den Einkauf über den Warenkorb. Die Käufe unterliegen den Allgemeinen Geschäftsbedingungen."
    },
    {
     "tipo": "a",

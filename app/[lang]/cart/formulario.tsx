@@ -6,6 +6,7 @@ import { CAMPOS, esOpcional, limpiarCliente, revisarCliente, separarPrefijo, typ
 import type { Idioma } from "@/lib/contenido";
 import type { Pais } from "@/lib/paises";
 import type { Linea } from "@/lib/ventas";
+import { guardarVisita, type Visita } from "./visita";
 import { pedir, type Respuesta } from "./pedir";
 import { textosPedido } from "./textos-pedido";
 
@@ -26,15 +27,16 @@ type Props = {
   error: Fallo;
   avisar: (error: Fallo) => void;
   enviando: (si: boolean) => void;
-  hecho: (numero: number, email: string) => void;
+  /** Lo que ya había escrito antes de ir a pagar. */
+  previo: Visita | null;
 };
 
-export function Formulario({ lang, paises, prefijos, lineas, total, correo, error, avisar, enviando, hecho }: Props) {
+export function Formulario({ lang, paises, prefijos, lineas, total, correo, error, avisar, enviando, previo }: Props) {
   const t = textosPedido[lang];
   const [pendiente, empezar] = useTransition();
   const [pais, elegirPais] = useState(() =>
     paises.length === 1 ? paises[0].codigo : paises.find((p) => p.codigo === PAIS[lang])?.codigo ?? "");
-  const [prefijo, elegirPrefijo] = useState(PAIS[lang]);
+  const [prefijo, elegirPrefijo] = useState(previo?.prefijo ?? PAIS[lang]);
   const [errores, marcar] = useState<Errores>({});
   // Mismo carrito, mismo identificador: reintentar no crea otro pedido.
   const intento = useRef({ carrito: "", id: "" });
@@ -66,14 +68,23 @@ export function Formulario({ lang, paises, prefijos, lineas, total, correo, erro
     enviando(true);
     empezar(async () => {
       let r: Respuesta;
+      let respondido = true;
       try {
         r = await pedir({ id: intento.current.id, lang, cliente, prefijo, lineas, total, web: String(datos.get("web") ?? "") });
       } catch {
         r = { error: "fallo" };
+        respondido = false;
+      }
+      if ("url" in r) {
+        guardarVisita({ pedido: intento.current.id, cliente, prefijo });
+        // El botón sigue desactivado hasta que se abre Stripe.
+        window.location.assign(r.url);
+        return;
       }
       enviando(false);
-      if ("numero" in r) hecho(r.numero, cliente.email);
-      else if (r.error === "datos" && r.campos) senalar(form, r.campos);
+      // Ese pedido ya no vale: el siguiente intento es otro.
+      if (respondido) intento.current = { carrito: "", id: "" };
+      if (r.error === "datos" && r.campos) senalar(form, r.campos);
       else avisar(r.error);
     });
   }
@@ -87,6 +98,7 @@ export function Formulario({ lang, paises, prefijos, lineas, total, correo, erro
           const error = errores[nombre];
           const comun = {
             id, name: nombre, autoComplete: auto,
+            defaultValue: previo?.cliente[nombre],
             required: !esOpcional(nombre, pais),
             "aria-invalid": !!error,
             "aria-describedby": error && `${id}-error`,
@@ -100,7 +112,7 @@ export function Formulario({ lang, paises, prefijos, lineas, total, correo, erro
               </label>
               {nombre === "notas" ? <textarea rows={3} maxLength={max} {...comun} />
                 : nombre === "pais" ? (
-                  <select {...comun} value={pais} onChange={(e) => elegirPais(e.target.value)}>
+                  <select {...comun} defaultValue={undefined} value={pais} onChange={(e) => elegirPais(e.target.value)}>
                     <option value="" disabled>{t.elige}</option>
                     {paises.map((p) => <option key={p.codigo} value={p.codigo}>{p.nombre}</option>)}
                   </select>

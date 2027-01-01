@@ -1,17 +1,23 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useTransition } from "react";
-import { CAMPOS, type Cliente, type Linea } from "@/lib/ventas";
+import { useEffect, useRef, useState, useTransition } from "react";
+import { CAMPOS, esOpcional, limpiarCliente, revisarCliente, type Errores } from "@/lib/cliente";
 import type { Idioma } from "@/lib/contenido";
+import type { Pais } from "@/lib/paises";
+import type { Linea } from "@/lib/ventas";
 import { pedir, type Respuesta } from "./pedir";
 import { textosPedido } from "./textos-pedido";
 
 export const ID_FORMULARIO = "pedido";
+/** El país que sale marcado en cada idioma. En inglés puede ser cualquiera. */
+const PAIS: Record<Idioma, string> = { es: "ES", en: "", nb: "NO", fr: "FR", pt: "PT", it: "IT", de: "DE" };
+
 export type Fallo = Extract<Respuesta, { error: string }>["error"] | null;
 
 type Props = {
   lang: Idioma;
+  paises: Pais[];
   lineas: Linea[];
   total: number;
   /** Correo ya redactado, por si el envío falla. */
@@ -22,9 +28,11 @@ type Props = {
   hecho: (numero: number, email: string) => void;
 };
 
-export function Formulario({ lang, lineas, total, correo, error, avisar, enviando, hecho }: Props) {
+export function Formulario({ lang, paises, lineas, total, correo, error, avisar, enviando, hecho }: Props) {
   const t = textosPedido[lang];
   const [pendiente, empezar] = useTransition();
+  const [pais, elegirPais] = useState(PAIS[lang]);
+  const [errores, marcar] = useState<Errores>({});
   // Mismo carrito, mismo identificador: reintentar no crea otro pedido.
   const intento = useRef({ carrito: "", id: "" });
 
@@ -34,14 +42,24 @@ export function Formulario({ lang, lineas, total, correo, error, avisar, enviand
     if (error) aviso.current?.scrollIntoView({ block: "center" });
   }, [error]);
 
+  function senalar(form: HTMLFormElement, campos: Errores) {
+    marcar(campos);
+    const primero = CAMPOS.find((c) => campos[c.nombre]);
+    if (primero) (form.elements.namedItem(primero.nombre) as HTMLElement).focus();
+  }
+
   function enviar(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (pendiente) return;
-    const datos = new FormData(e.currentTarget);
-    const cliente = Object.fromEntries(CAMPOS.map((c) => [c.nombre, String(datos.get(c.nombre) ?? "")])) as Cliente;
+    const form = e.currentTarget;
+    const datos = new FormData(form);
+    const cliente = limpiarCliente(Object.fromEntries(datos));
+    const campos = revisarCliente(cliente);
+    avisar(null);
+    senalar(form, campos);
+    if (Object.keys(campos).length) return;
     const carrito = JSON.stringify(lineas);
     if (intento.current.carrito !== carrito) intento.current = { carrito, id: crypto.randomUUID() };
-    avisar(null);
     enviando(true);
     empezar(async () => {
       let r: Respuesta;
@@ -51,25 +69,45 @@ export function Formulario({ lang, lineas, total, correo, error, avisar, enviand
         r = { error: "fallo" };
       }
       enviando(false);
-      if ("numero" in r) hecho(r.numero, cliente.email.trim());
+      if ("numero" in r) hecho(r.numero, cliente.email);
+      else if (r.error === "datos" && r.campos) senalar(form, r.campos);
       else avisar(r.error);
     });
   }
 
   return (
-    <form id={ID_FORMULARIO} onSubmit={enviar} className="mt-10 sm:mt-12">
+    <form id={ID_FORMULARIO} noValidate onSubmit={enviar} className="mt-10 sm:mt-12">
       <h2 className="text-3xl leading-tight">{t.titulo}</h2>
       <div className="mt-6 grid grid-cols-1 gap-x-5 gap-y-4 font-sans text-sm sm:grid-cols-2">
-        {CAMPOS.map((c) => {
+        {CAMPOS.map(({ nombre, tipo, auto, max, ...c }) => {
+          const id = `pedido-${nombre}`;
+          const error = errores[nombre];
           const comun = {
-            id: `pedido-${c.nombre}`, name: c.nombre, maxLength: c.max, autoComplete: c.auto,
-            required: !("opcional" in c),
-            className: "mt-1.5 w-full rounded-sm border border-linea bg-white px-3 py-2.5 text-base text-tinta",
+            id, name: nombre, autoComplete: auto,
+            required: !esOpcional(nombre, pais),
+            "aria-invalid": !!error,
+            "aria-describedby": error && `${id}-error`,
+            onInput: () => { if (error) marcar({ ...errores, [nombre]: undefined }); },
+            className: `w-full min-w-0 rounded-sm border bg-white px-3 py-2.5 text-base text-tinta ${error ? "border-red-700" : "border-linea"}`,
           };
           return (
-            <div key={c.nombre} className={"ancho" in c ? "sm:col-span-2" : undefined}>
-              <label htmlFor={comun.id} className="text-tinta-2">{t[c.nombre]}</label>
-              {c.nombre === "notas" ? <textarea rows={3} {...comun} /> : <input type={c.tipo} {...comun} />}
+            <div key={nombre} className={"ancho" in c ? "sm:col-span-2" : undefined}>
+              <label htmlFor={id} className="mb-1.5 block text-tinta-2">
+                {t[nombre]}{esOpcional(nombre, pais) && ` (${t.opcional})`}
+              </label>
+              {nombre === "notas" ? <textarea rows={3} maxLength={max} {...comun} />
+                : nombre === "pais" ? (
+                  <select {...comun} value={pais} onChange={(e) => elegirPais(e.target.value)}>
+                    <option value="" disabled>{t.elige}</option>
+                    {paises.map((p) => <option key={p.codigo} value={p.codigo}>{p.nombre}</option>)}
+                  </select>
+                ) : nombre === "telefono" ? (
+                  <div className="flex items-center gap-2">
+                    <span className="min-w-10 shrink-0 text-base text-tinta-2 tabular-nums">{paises.find((p) => p.codigo === pais)?.prefijo}</span>
+                    <input type={tipo} maxLength={max} {...comun} />
+                  </div>
+                ) : <input type={tipo} maxLength={max} {...comun} />}
+              {error && <p id={`${id}-error`} className="mt-1.5 text-xs text-red-700">{t.campos[error]}</p>}
             </div>
           );
         })}

@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Idioma } from "@/lib/contenido";
+import type { Pais } from "@/lib/paises";
 import { envioGratisDesde, euros, gastosEnvio, nombreDe, quedan, tarifas, textosCarrito, type Linea } from "@/lib/ventas";
 import { useCarrito } from "../products/carrito";
 import { type Fallo, Formulario, ID_FORMULARIO } from "./formulario";
@@ -51,7 +52,7 @@ function Cantidad({ linea, nombre }: { linea: Linea; nombre: string }) {
   );
 }
 
-export default function Resumen({ email }: { email: string }) {
+export default function Resumen({ email, paises }: { email: string; paises: Pais[] }) {
   const { lang, catalogo, lineas, total, cambiar, vaciar, listo } = useCarrito();
   const [enviando, marcarEnviando] = useState(false);
   // Aquí y no en el formulario: si se agota lo único que había, el formulario desaparece.
@@ -159,7 +160,7 @@ export default function Resumen({ email }: { email: string }) {
                 );
               })}
             </ul>
-            <Formulario lang={lang} lineas={lineas} total={conIva + portes} correo={correo}
+            <Formulario lang={lang} paises={paises} lineas={lineas} total={conIva + portes} correo={correo}
               error={error} avisar={avisar} enviando={marcarEnviando}
               hecho={(numero, email) => { recibir({ numero, email }); vaciar(); }} />
           </div>

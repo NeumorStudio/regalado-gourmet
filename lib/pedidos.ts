@@ -1,5 +1,6 @@
 import "server-only";
-import { envioGratisDesde, gastosEnvio, type Cliente, type Linea } from "./ventas";
+import type { Cliente } from "./cliente";
+import { envioGratisDesde, gastosEnvio, type Linea } from "./ventas";
 
 type Nuevo = {
   id: string;

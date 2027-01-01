@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
+    "libphonenumber-js": "^1.13.19",
     "next": "^16.4.5",
     "nodemailer": "^11.4.1",
     "pdf-lib": "^1.17.1",

@@ -1,7 +1,8 @@
 import "server-only";
 import nodemailer from "nodemailer";
 import { CONTACTO } from "./contenido";
-import { euros, type Cliente, type Linea } from "./ventas";
+import type { Cliente } from "./cliente";
+import { euros, type Linea } from "./ventas";
 
 type Aviso = {
   numero: number;
@@ -35,7 +36,7 @@ export async function avisarPedido({ numero, idioma, cliente: c, lineas, total }
       "",
       `Total con IVA y envío: ${euros("es", total)}`,
       "",
-      c.nombre, c.direccion, `${c.codigo_postal} ${c.localidad} (${c.provincia})`, c.pais,
+      c.nombre, c.direccion, `${c.codigo_postal} ${c.localidad}${c.provincia ? ` (${c.provincia})` : ""}`, c.pais,
       `Teléfono: ${c.telefono}`, `Correo: ${c.email}`, `Idioma: ${idioma}`,
       ...(c.notas ? ["", "Notas:", c.notas] : []),
       "",

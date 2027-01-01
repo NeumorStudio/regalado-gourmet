@@ -3,11 +3,13 @@
 import { updateTag } from "next/cache";
 import { after } from "next/server";
 import { articulosEnVenta } from "@/lib/articulos";
+import { limpiarCliente, revisarCliente, type Cliente, type Errores } from "@/lib/cliente";
 import { esIdioma } from "@/lib/contenido";
 import { avisarPedido } from "@/lib/correo";
+import { existePais, nombrePais, telefonoInternacional } from "@/lib/paises";
 import { crearPedido, marcarAvisado } from "@/lib/pedidos";
 import { ETIQUETA_PRECIOS } from "@/lib/precios";
-import { CAMPOS, nombreDe, type Cliente, type Linea } from "@/lib/ventas";
+import { nombreDe, type Linea } from "@/lib/ventas";
 
 export type Solicitud = {
   id: string;
@@ -21,7 +23,8 @@ export type Solicitud = {
 };
 export type Respuesta =
   | { numero: number }
-  | { error: "datos" | "stock" | "precio" | "demasiados" | "fallo" };
+  | { error: "datos"; campos?: Errores }
+  | { error: "stock" | "precio" | "demasiados" | "fallo" };
 
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 
@@ -31,22 +34,19 @@ function limpiar(s: Solicitud): Solicitud | null {
   if (!Number.isSafeInteger(s.total) || !Array.isArray(s.lineas) || !s.lineas.length || s.lineas.length > 50) return null;
   const lineas = s.lineas.map((l) => ({ clave: String(l?.clave), variante: String(l?.variante), cantidad: l?.cantidad }));
   if (lineas.some((l) => !Number.isSafeInteger(l.cantidad) || l.cantidad < 1 || l.cantidad > 10000)) return null;
-  const cliente = {} as Cliente;
-  for (const c of CAMPOS) {
-    const { nombre, max } = c;
-    const crudo = s.cliente?.[nombre];
-    const texto = typeof crudo === "string" ? crudo.trim() : "";
-    // Solo las notas pueden llevar saltos de línea.
-    cliente[nombre] = nombre === "notas" ? texto : texto.replace(/\s+/g, " ");
-    if ((!texto && !("opcional" in c)) || texto.length > max) return null;
-  }
-  if (!/^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]+$/.test(cliente.email)) return null;
-  return { ...s, lineas, cliente };
+  return { ...s, lineas, cliente: limpiarCliente(s.cliente) };
 }
 
 export async function pedir(solicitud: Solicitud): Promise<Respuesta> {
   const s = limpiar(solicitud);
   if (!s || s.web) return { error: "datos" };
+  const campos = revisarCliente(s.cliente);
+  if (!campos.pais && !existePais(s.cliente.pais)) campos.pais = "raro";
+  const telefono = telefonoInternacional(s.cliente.telefono, s.cliente.pais);
+  if (!telefono && !campos.telefono && !campos.pais) campos.telefono = "telefono";
+  if (!telefono || Object.keys(campos).length) return { error: "datos", campos };
+  // Edu lee el país en español y el teléfono listo para marcar.
+  const cliente: Cliente = { ...s.cliente, telefono, pais: nombrePais(s.cliente.pais, "es") };
   try {
     // Edu lee el pedido en español, lo haga quien lo haga.
     const articulos = new Map((await articulosEnVenta("es")).map((a) => [a.clave, a]));
@@ -54,13 +54,13 @@ export async function pedir(solicitud: Solicitud): Promise<Respuesta> {
       const a = articulos.get(l.clave);
       return { ...l, descripcion: a ? nombreDe(a, l.variante) : l.clave };
     });
-    const r = await crearPedido({ ...s, lineas });
+    const r = await crearPedido({ ...s, cliente, lineas });
     updateTag(ETIQUETA_PRECIOS);
     if ("error" in r) return r;
     if (!r.repetido) {
       after(async () => {
         try {
-          await avisarPedido({ numero: r.numero, idioma: s.lang, cliente: s.cliente, lineas, total: s.total });
+          await avisarPedido({ numero: r.numero, idioma: s.lang, cliente, lineas, total: s.total });
           await marcarAvisado(s.id);
         } catch (e) {
           // El pedido ya está guardado; queda con `avisado` a false.

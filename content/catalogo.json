@@ -4283,7 +4283,18 @@
      "it": "Temperatura ambiente. Dopo l’apertura, conservare tra 0 e 4 °C e consumare entro 5 giorni.",
      "de": "Raumtemperatur. Nach dem Öffnen bei 0 bis 4 °C aufbewahren und innerhalb von 5 Tagen verbrauchen."
     },
-    "productor": "Etxenike, Pol. Urrobi 17, 31694 Espinal (Navarra)"
+    "productor": "Etxenike, Pol. Urrobi 17, 31694 Espinal (Navarra)",
+    "nutricion": {
+     "por": "100 g",
+     "kj": "1071",
+     "kcal": "258",
+     "grasas": "21",
+     "saturadas": "7.6",
+     "hidratos": "2.3",
+     "azucares": "0.4",
+     "proteinas": "15",
+     "sal": "1.3"
+    }
    }
   },
   {

@@ -20,6 +20,23 @@ export type Linea = { clave: string; variante: string; cantidad: number };
 export const envioGratisDesde = 5000;
 export const gastosEnvio = 550;
 
+/** Datos que pide el carrito. Los nombres son las columnas de `comercio.pedidos`. */
+export const CAMPOS = [
+  { nombre: "nombre", tipo: "text", auto: "name", max: 120, ancho: true },
+  { nombre: "email", tipo: "email", auto: "email", max: 200 },
+  { nombre: "telefono", tipo: "tel", auto: "tel", max: 30 },
+  { nombre: "direccion", tipo: "text", auto: "street-address", max: 250, ancho: true },
+  { nombre: "codigo_postal", tipo: "text", auto: "postal-code", max: 15 },
+  { nombre: "localidad", tipo: "text", auto: "address-level2", max: 100 },
+  { nombre: "provincia", tipo: "text", auto: "address-level1", max: 100 },
+  { nombre: "pais", tipo: "text", auto: "country-name", max: 60 },
+  { nombre: "notas", tipo: "text", auto: "off", max: 1000, ancho: true, opcional: true },
+] as const satisfies readonly { nombre: string; tipo: string; auto: string; max: number; ancho?: true; opcional?: true }[];
+export type Cliente = Record<(typeof CAMPOS)[number]["nombre"], string>;
+
+export const nombreDe = (a: Articulo, variante: string) =>
+  [a.antetitulo, a.titulo, a.caracter, a.venta.find((v) => v.id === variante)?.texto].filter(Boolean).join(" · ");
+
 export function euros(lang: Idioma, centimos: number) {
   return new Intl.NumberFormat(lang, { style: "currency", currency: "EUR" }).format(centimos / 100);
 }
@@ -35,11 +52,11 @@ export const tarifas = {
 } satisfies Record<Idioma, Record<string, string>>;
 
 export const textosCarrito = {
-  es: ["Carrito", "Añadir", "Quitar", "El carrito está vacío", "Se abrirá tu correo para solicitar el pedido. El envío del mensaje no lo confirma."],
-  en: ["Cart", "Add", "Remove", "Your cart is empty", "Your email app will open to request the order. Sending the email does not confirm it."],
-  nb: ["Handlekurv", "Legg til", "Fjern", "Handlekurven er tom", "E-postappen åpnes for å sende bestillingen. E-posten bekrefter den ikke."],
-  fr: ["Panier", "Ajouter", "Retirer", "Votre panier est vide", "Votre messagerie s’ouvrira pour demander la commande. L’envoi ne la confirme pas."],
-  pt: ["Carrinho", "Adicionar", "Remover", "O carrinho está vazio", "O seu e-mail abrirá para pedir a encomenda. O envio não a confirma."],
-  it: ["Carrello", "Aggiungi", "Rimuovi", "Il carrello è vuoto", "Si aprirà la posta per richiedere l’ordine. L’invio non lo conferma."],
-  de: ["Warenkorb", "Hinzufügen", "Entfernen", "Ihr Warenkorb ist leer", "Ihr E-Mail-Programm öffnet sich zur Bestellanfrage. Der Versand bestätigt sie nicht."],
+  es: ["Carrito", "Añadir", "Quitar", "El carrito está vacío"],
+  en: ["Cart", "Add", "Remove", "Your cart is empty"],
+  nb: ["Handlekurv", "Legg til", "Fjern", "Handlekurven er tom"],
+  fr: ["Panier", "Ajouter", "Retirer", "Votre panier est vide"],
+  pt: ["Carrinho", "Adicionar", "Remover", "O carrinho está vazio"],
+  it: ["Carrello", "Aggiungi", "Rimuovi", "Il carrello è vuoto"],
+  de: ["Warenkorb", "Hinzufügen", "Entfernen", "Ihr Warenkorb ist leer"],
 } satisfies Record<Idioma, string[]>;

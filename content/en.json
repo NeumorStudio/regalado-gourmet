@@ -205,7 +205,11 @@
    },
    {
     "tipo": "p",
-    "texto": "This website has no forms, user registration or online shop, and does not collect personal data directly. Only the following is processed:"
+    "texto": "This website has no user registration. The following data is processed:"
+   },
+   {
+    "tipo": "li",
+    "texto": "Order details you fill in at the cart: name, email, telephone, delivery address, products and notes."
    },
    {
     "tipo": "li",
@@ -222,6 +226,10 @@
    {
     "tipo": "h2",
     "texto": "3. Purpose and Legal Basis"
+   },
+   {
+    "tipo": "li",
+    "texto": "Handling orders requested on the website. Legal basis: pre-contractual measures or performance of a contract (Art. 6(1)(b) GDPR)."
    },
    {
     "tipo": "li",
@@ -246,6 +254,10 @@
    {
     "tipo": "p",
     "texto": "Vercel Inc., the provider of the site's hosting and statistics, may process the technical connection data. This may involve transfers to the United States, covered by the safeguards provided for in the GDPR (standard contractual clauses or the EU-US Data Privacy Framework)."
+   },
+   {
+    "tipo": "p",
+    "texto": "Orders are stored with Supabase, the database provider, on servers located in the European Union (Paris). The delivery address and contact details are passed to the carrier in order to deliver the order."
    },
    {
     "tipo": "p",
@@ -342,7 +354,7 @@
    },
    {
     "tipo": "p",
-    "texto": "The site presents the product selection of González-Regalado Gourmet and is aimed at professional customers (distribution, travel retail, hospitality and other food-sector operators). It does not allow online purchases."
+    "texto": "The site presents the product selection of González-Regalado Gourmet and is aimed at professional customers (distribution, travel retail, hospitality and other food-sector operators). It allows orders to be requested from the cart, subject to confirmation."
    },
    {
     "tipo": "h2",

@@ -37,6 +37,9 @@ la raíz.
 | Precio, IVA y stock de venta online | Supabase, tabla `comercio.variantes` (céntimos sin IVA). Sale en la web en un minuto más o menos |
 | Qué formatos se pueden vender | `venta` de cada grupo; su `id` es la `clave` de la variante en la base |
 | Gastos de envío | `lib/ventas.ts` |
+| Pedidos | Supabase, tabla `comercio.pedidos`. Pasar `estado` a `cancelado` devuelve las unidades al stock |
+| A quién avisa un pedido | Variable `PEDIDOS_PARA`; sin ella, el correo de contacto |
+| Desde qué buzón avisa | Variables `CORREO_SERVIDOR`, `CORREO_USUARIO` y `CORREO_CLAVE`. El de la tienda es `smtp.dondominio.com` |
 | Ferias y eventos | `content/ferias.json` |
 | Entrevistas y prensa | `content/publicaciones.json` |
 | Etiquetas de interfaz, contacto, idiomas | `lib/contenido.ts` |

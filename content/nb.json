@@ -205,7 +205,11 @@
    },
    {
     "tipo": "p",
-    "texto": "Dette nettstedet har ingen skjemaer, brukerregistrering eller nettbutikk, og samler ikke inn personopplysninger direkte. Det er kun følgende som behandles:"
+    "texto": "Dette nettstedet har ingen brukerregistrering. Følgende opplysninger behandles:"
+   },
+   {
+    "tipo": "li",
+    "texto": "Bestillingsopplysninger du fyller inn i handlekurven: navn, e-post, telefon, leveringsadresse, produkter og merknader."
    },
    {
     "tipo": "li",
@@ -222,6 +226,10 @@
    {
     "tipo": "h2",
     "texto": "3. Formål og rettslig grunnlag"
+   },
+   {
+    "tipo": "li",
+    "texto": "Behandle bestillinger sendt via nettstedet. Rettslig grunnlag: tiltak før avtaleinngåelse eller oppfyllelse av en avtale (GDPR art. 6 nr. 1 bokstav b)."
    },
    {
     "tipo": "li",
@@ -246,6 +254,10 @@
    {
     "tipo": "p",
     "texto": "Vercel Inc., som leverer vertstjeneste og statistikk for nettstedet, kan behandle de tekniske tilkoblingsdataene. Dette kan innebære overføring til USA, dekket av garantiene i GDPR (standard personvernbestemmelser eller EU-USAs rammeverk for personvern)."
+   },
+   {
+    "tipo": "p",
+    "texto": "Bestillingene lagres hos Supabase, som leverer databasen, på servere i Den europeiske union (Paris). Leveringsadressen og kontaktopplysningene gis til transportøren for å levere bestillingen."
    },
    {
     "tipo": "p",
@@ -342,7 +354,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Nettstedet presenterer produktutvalget til González-Regalado Gourmet og retter seg mot profesjonelle kunder (distribusjon, reisehandel, hotell- og restaurantbransjen og andre aktører i matvaresektoren). Det er ikke mulig å kjøpe på nett."
+    "texto": "Nettstedet presenterer produktutvalget til González-Regalado Gourmet og retter seg mot profesjonelle kunder (distribusjon, reisehandel, hotell- og restaurantbransjen og andre aktører i matvaresektoren). Det er mulig å sende bestillinger fra handlekurven, med forbehold om bekreftelse."
    },
    {
     "tipo": "h2",

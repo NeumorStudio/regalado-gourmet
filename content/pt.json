@@ -205,7 +205,11 @@
    },
    {
     "tipo": "p",
-    "texto": "Este sítio web não tem formulários, registo de utilizadores nem loja em linha, e não recolhe dados pessoais diretamente. Apenas são tratados:"
+    "texto": "Este sítio web não tem registo de utilizadores. São tratados os seguintes dados:"
+   },
+   {
+    "tipo": "li",
+    "texto": "Os dados da encomenda que preenche no carrinho: nome, correio eletrónico, telefone, morada de entrega, produtos e observações."
    },
    {
     "tipo": "li",
@@ -222,6 +226,10 @@
    {
     "tipo": "h2",
     "texto": "3. Finalidade e Base Jurídica"
+   },
+   {
+    "tipo": "li",
+    "texto": "Gerir as encomendas pedidas no sítio. Base jurídica: diligências pré-contratuais ou execução de um contrato (art. 6.º, n.º 1, alínea b), do RGPD)."
    },
    {
     "tipo": "li",
@@ -246,6 +254,10 @@
    {
     "tipo": "p",
     "texto": "A Vercel Inc., fornecedora de alojamento e de estatísticas do sítio, pode tratar os dados técnicos de ligação. Tal pode implicar transferências para os Estados Unidos, abrangidas pelas garantias previstas no RGPD (cláusulas contratuais-tipo ou Quadro de Privacidade de Dados UE-EUA)."
+   },
+   {
+    "tipo": "p",
+    "texto": "As encomendas são guardadas na Supabase, fornecedora da base de dados, em servidores situados na União Europeia (Paris). A morada de entrega e os dados de contacto são comunicados à transportadora para entregar a encomenda."
    },
    {
     "tipo": "p",
@@ -342,7 +354,7 @@
    },
    {
     "tipo": "p",
-    "texto": "O sítio apresenta a seleção de produtos da González-Regalado Gourmet e destina-se a clientes profissionais (distribuição, retalho de viagem, restauração e hotelaria e outros operadores do setor alimentar). Não permite efetuar compras em linha."
+    "texto": "O sítio apresenta a seleção de produtos da González-Regalado Gourmet e destina-se a clientes profissionais (distribuição, retalho de viagem, restauração e hotelaria e outros operadores do setor alimentar). Permite pedir encomendas a partir do carrinho, que ficam pendentes de confirmação."
    },
    {
     "tipo": "h2",

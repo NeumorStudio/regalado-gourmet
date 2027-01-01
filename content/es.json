@@ -206,7 +206,11 @@
    },
    {
     "tipo": "p",
-    "texto": "Este sitio web no tiene formularios, registro de usuarios ni tienda en línea, y no recoge datos personales directamente. Únicamente se tratan:"
+    "texto": "Este sitio web no tiene registro de usuarios. Se tratan los siguientes datos:"
+   },
+   {
+    "tipo": "li",
+    "texto": "Datos del pedido que usted rellena en el carrito: nombre, correo electrónico, teléfono, dirección de entrega, productos y observaciones."
    },
    {
     "tipo": "li",
@@ -223,6 +227,10 @@
    {
     "tipo": "h2",
     "texto": "3. Finalidad y Base Jurídica"
+   },
+   {
+    "tipo": "li",
+    "texto": "Gestionar los pedidos solicitados en la web. Base jurídica: medidas precontractuales o ejecución de un contrato (art. 6.1.b del RGPD)."
    },
    {
     "tipo": "li",
@@ -247,6 +255,10 @@
    {
     "tipo": "p",
     "texto": "Vercel Inc., proveedor de alojamiento y de estadísticas del sitio, puede tratar los datos técnicos de conexión. Esto puede implicar transferencias a Estados Unidos, amparadas en las garantías previstas en el RGPD (cláusulas contractuales tipo o Marco de Privacidad de Datos UE-EE. UU.)."
+   },
+   {
+    "tipo": "p",
+    "texto": "Los pedidos se guardan en Supabase, proveedor de la base de datos, en servidores situados en la Unión Europea (París). La dirección de entrega y los datos de contacto se comunican a la empresa de transporte para entregar el pedido."
    },
    {
     "tipo": "p",
@@ -343,7 +355,7 @@
    },
    {
     "tipo": "p",
-    "texto": "El sitio presenta la selección de productos de González-Regalado Gourmet y está dirigido a clientes profesionales (distribución, retail de viaje, hostelería y otros operadores del sector alimentario). No permite realizar compras en línea."
+    "texto": "El sitio presenta la selección de productos de González-Regalado Gourmet y está dirigido a clientes profesionales (distribución, retail de viaje, hostelería y otros operadores del sector alimentario). Permite solicitar pedidos desde el carrito, que quedan pendientes de confirmación."
    },
    {
     "tipo": "h2",

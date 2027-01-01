@@ -6,6 +6,9 @@ type Fila = {
   stock_unidades: number;
 };
 
+/** Para pedir los datos otra vez en cuanto un pedido cambia el stock. */
+export const ETIQUETA_PRECIOS = "precios";
+
 /**
  * Precio (sin IVA), tipo de IVA y stock de lo que está a la venta, desde Supabase.
  * Pasado un minuto, la siguiente visita pide los datos nuevos y la que viene detrás ya los ve.
@@ -21,7 +24,7 @@ export async function preciosDeVenta(): Promise<Map<string, Fila>> {
   }
   const r = await fetch(`${SUPABASE_URL}/rest/v1/venta_web?select=*`, {
     headers: { apikey: SUPABASE_PUBLISHABLE_KEY },
-    next: { revalidate: 60 },
+    next: { revalidate: 60, tags: [ETIQUETA_PRECIOS] },
   });
   if (!r.ok) throw new Error(`Supabase respondió ${r.status} al pedir los precios`);
   const filas: Fila[] = await r.json();

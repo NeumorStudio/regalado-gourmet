@@ -205,7 +205,11 @@
    },
    {
     "tipo": "p",
-    "texto": "Questo sito web non ha moduli, registrazione degli utenti né negozio online, e non raccoglie direttamente dati personali. Vengono trattati soltanto:"
+    "texto": "Questo sito web non prevede la registrazione degli utenti. Vengono trattati i seguenti dati:"
+   },
+   {
+    "tipo": "li",
+    "texto": "I dati dell'ordine che inserisce nel carrello: nome, posta elettronica, telefono, indirizzo di consegna, prodotti e note."
    },
    {
     "tipo": "li",
@@ -222,6 +226,10 @@
    {
     "tipo": "h2",
     "texto": "3. Finalità e Base Giuridica"
+   },
+   {
+    "tipo": "li",
+    "texto": "Gestire gli ordini richiesti sul sito. Base giuridica: misure precontrattuali o esecuzione di un contratto (art. 6.1.b del GDPR)."
    },
    {
     "tipo": "li",
@@ -246,6 +254,10 @@
    {
     "tipo": "p",
     "texto": "Vercel Inc., fornitore di hosting e statistiche del sito, può trattare i dati tecnici di connessione. Ciò può comportare trasferimenti verso gli Stati Uniti, coperti dalle garanzie previste dal GDPR (clausole contrattuali tipo o quadro UE-USA per la protezione dei dati)."
+   },
+   {
+    "tipo": "p",
+    "texto": "Gli ordini sono conservati presso Supabase, fornitore del database, su server situati nell'Unione europea (Parigi). L'indirizzo di consegna e i dati di contatto vengono comunicati al corriere per consegnare l'ordine."
    },
    {
     "tipo": "p",
@@ -342,7 +354,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Il sito presenta la selezione di prodotti di González-Regalado Gourmet ed è rivolto a clienti professionali (distribuzione, travel retail, ristorazione e altri operatori del settore alimentare). Non consente di effettuare acquisti online."
+    "texto": "Il sito presenta la selezione di prodotti di González-Regalado Gourmet ed è rivolto a clienti professionali (distribuzione, travel retail, ristorazione e altri operatori del settore alimentare). Consente di richiedere ordini dal carrello, che restano in attesa di conferma."
    },
    {
     "tipo": "h2",

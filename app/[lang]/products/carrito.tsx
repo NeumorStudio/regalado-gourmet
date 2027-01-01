@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FichaCompra } from "./ficha-compra";
@@ -18,18 +18,20 @@ const Contexto = createContext<{
   catalogo: Map<string, Articulo>;
   lineas: Linea[];
   cambiar: (linea: Linea, cantidad: number) => void;
+  vaciar: () => void;
 } | null>(null);
 
 export function useCarrito() {
   return useContext(Contexto)!;
 }
 
-export function descripcion(catalogo: Map<string, Articulo>, linea: Linea) {
-  const articulo = catalogo.get(linea?.clave);
-  const variante = articulo?.venta.find((v) => v.id === linea.variante);
-  if (!articulo || !variante || !Number.isSafeInteger(linea.cantidad) ||
-      linea.cantidad < 1 || linea.cantidad > variante.stock) return null;
-  return [articulo.antetitulo, articulo.titulo, articulo.caracter, variante.texto].filter(Boolean).join(" · ");
+/** Quita lo que ya no se vende y baja las cantidades a lo que queda. */
+function ajustar(catalogo: Map<string, Articulo>, lineas: Linea[]) {
+  return lineas.flatMap((l) => {
+    const stock = catalogo.get(l?.clave)?.venta.find((v) => v.id === l.variante)?.stock ?? 0;
+    if (stock < 1 || !Number.isSafeInteger(l.cantidad) || l.cantidad < 1) return [];
+    return [l.cantidad > stock ? { ...l, cantidad: stock } : l];
+  });
 }
 
 export function BotonCarrito({ cerrarMenu }: { cerrarMenu: () => void }) {
@@ -95,17 +97,18 @@ export function Carrito({ lang, articulos, cerrar, formato, children }: Props) {
   const [titulo, agregar] = textosCarrito[lang];
   const router = useRouter();
   const [listo, marcarListo] = useState(false);
-  const [catalogo] = useState(() => new Map(articulos.map((a) => [a.clave, a])));
+  const catalogo = useMemo(() => new Map(articulos.map((a) => [a.clave, a])), [articulos]);
   const [producto, mostrar] = useState<Articulo | null>(null);
-  const [lineas, actualizar] = useState<Linea[]>([]);
+  const [guardadas, actualizar] = useState<Linea[]>([]);
+  const lineas = useMemo(() => ajustar(catalogo, guardadas), [catalogo, guardadas]);
 
   useEffect(() => {
     try {
       const datos = JSON.parse(localStorage.getItem(almacenamiento) ?? "[]");
-      if (Array.isArray(datos)) actualizar(datos.filter((l) => descripcion(catalogo, l)));
+      if (Array.isArray(datos)) actualizar(datos);
     } catch { /* El carrito funciona en memoria si el navegador bloquea el almacenamiento. */ }
     marcarListo(true);
-  }, [catalogo]);
+  }, []);
 
   function guardar(nuevas: Linea[]) {
     actualizar(nuevas);
@@ -115,7 +118,7 @@ export function Carrito({ lang, articulos, cerrar, formato, children }: Props) {
   }
 
   function cambiar(linea: Linea, cantidad: number) {
-    if (cantidad !== 0 && !descripcion(catalogo, { ...linea, cantidad })) return;
+    if (cantidad !== 0 && ajustar(catalogo, [{ ...linea, cantidad }])[0]?.cantidad !== cantidad) return;
     guardar(cantidad > 0
       ? lineas.map((l) => l === linea ? { ...l, cantidad } : l)
       : lineas.filter((l) => l !== linea));
@@ -136,7 +139,7 @@ export function Carrito({ lang, articulos, cerrar, formato, children }: Props) {
     <Contexto.Provider value={{
       agregar, titulo, total,
       abrir: (clave) => mostrar(catalogo.get(clave)!),
-      lang, listo, catalogo, lineas, cambiar,
+      lang, listo, catalogo, lineas, cambiar, vaciar: () => guardar([]),
     }}>
       {children}
       {producto && (

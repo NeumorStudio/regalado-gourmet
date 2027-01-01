@@ -205,7 +205,11 @@
    },
    {
     "tipo": "p",
-    "texto": "Diese Website hat keine Formulare, keine Benutzerregistrierung und keinen Online-Shop und erhebt nicht direkt personenbezogene Daten. Verarbeitet werden nur:"
+    "texto": "Diese Website hat keine Benutzerregistrierung. Folgende Daten werden verarbeitet:"
+   },
+   {
+    "tipo": "li",
+    "texto": "Bestelldaten, die Sie im Warenkorb eingeben: Name, E-Mail, Telefon, Lieferadresse, Produkte und Anmerkungen."
    },
    {
     "tipo": "li",
@@ -222,6 +226,10 @@
    {
     "tipo": "h2",
     "texto": "3. Zweck und Rechtsgrundlage"
+   },
+   {
+    "tipo": "li",
+    "texto": "Bearbeitung der über die Website angefragten Bestellungen. Rechtsgrundlage: vorvertragliche Maßnahmen oder Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO)."
    },
    {
     "tipo": "li",
@@ -246,6 +254,10 @@
    {
     "tipo": "p",
     "texto": "Vercel Inc., der Anbieter für Hosting und Statistiken der Website, kann die technischen Verbindungsdaten verarbeiten. Dies kann Übermittlungen in die USA umfassen, die durch die in der DSGVO vorgesehenen Garantien abgedeckt sind (Standardvertragsklauseln oder EU-US-Datenschutzrahmen)."
+   },
+   {
+    "tipo": "p",
+    "texto": "Die Bestellungen werden bei Supabase, dem Anbieter der Datenbank, auf Servern in der Europäischen Union (Paris) gespeichert. Lieferadresse und Kontaktdaten werden zur Zustellung an das Transportunternehmen weitergegeben."
    },
    {
     "tipo": "p",
@@ -342,7 +354,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Die Website stellt das Produktsortiment von González-Regalado Gourmet vor und richtet sich an gewerbliche Kunden (Vertrieb, Travel Retail, Gastronomie und andere Unternehmen der Lebensmittelbranche). Online-Käufe sind nicht möglich."
+    "texto": "Die Website stellt das Produktsortiment von González-Regalado Gourmet vor und richtet sich an gewerbliche Kunden (Vertrieb, Travel Retail, Gastronomie und andere Unternehmen der Lebensmittelbranche). Bestellungen können über den Warenkorb angefragt werden und bedürfen der Bestätigung."
    },
    {
     "tipo": "h2",

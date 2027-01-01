@@ -205,7 +205,11 @@
    },
    {
     "tipo": "p",
-    "texto": "Ce site web ne comporte ni formulaires, ni inscription d'utilisateurs, ni boutique en ligne, et ne collecte pas directement de données personnelles. Seules sont traitées :"
+    "texto": "Ce site web ne comporte pas d'inscription d'utilisateurs. Les données suivantes sont traitées :"
+   },
+   {
+    "tipo": "li",
+    "texto": "Les données de commande que vous saisissez dans le panier : nom, adresse électronique, téléphone, adresse de livraison, produits et remarques."
    },
    {
     "tipo": "li",
@@ -222,6 +226,10 @@
    {
     "tipo": "h2",
     "texto": "3. Finalités et base juridique"
+   },
+   {
+    "tipo": "li",
+    "texto": "Traiter les commandes demandées sur le site. Base juridique : mesures précontractuelles ou exécution d'un contrat (art. 6.1.b du RGPD)."
    },
    {
     "tipo": "li",
@@ -246,6 +254,10 @@
    {
     "tipo": "p",
     "texto": "Vercel Inc., fournisseur d'hébergement et de statistiques du site, peut traiter les données techniques de connexion. Cela peut impliquer des transferts vers les États-Unis, couverts par les garanties prévues par le RGPD (clauses contractuelles types ou cadre de protection des données UE-États-Unis)."
+   },
+   {
+    "tipo": "p",
+    "texto": "Les commandes sont enregistrées chez Supabase, fournisseur de la base de données, sur des serveurs situés dans l'Union européenne (Paris). L'adresse de livraison et les coordonnées sont communiquées au transporteur pour livrer la commande."
    },
    {
     "tipo": "p",
@@ -342,7 +354,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Le site présente la sélection de produits de González-Regalado Gourmet et s'adresse à une clientèle professionnelle (distribution, travel retail, restauration et autres opérateurs du secteur alimentaire). Il ne permet pas d'effectuer d'achats en ligne."
+    "texto": "Le site présente la sélection de produits de González-Regalado Gourmet et s'adresse à une clientèle professionnelle (distribution, travel retail, restauration et autres opérateurs du secteur alimentaire). Il permet de demander des commandes depuis le panier, sous réserve de confirmation."
    },
    {
     "tipo": "h2",

@@ -4,17 +4,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Idioma } from "@/lib/contenido";
-import { envioGratisDesde, euros, tarifas, textosCarrito, type Linea } from "@/lib/ventas";
+import { envioGratisDesde, euros, gastosEnvio, tarifas, textosCarrito, type Linea } from "@/lib/ventas";
 import { descripcion, useCarrito } from "../products/carrito";
 
 const etiquetas = {
-  es: ["Seguir comprando", "Resumen del pedido", "Productos", "Envío", "Por confirmar", "Total estimado", "Explorar el catálogo"],
-  en: ["Continue shopping", "Order summary", "Products", "Shipping", "To be confirmed", "Estimated total", "Browse catalogue"],
-  nb: ["Fortsett å handle", "Ordresammendrag", "Varer", "Frakt", "Avklares senere", "Estimert total", "Se katalogen"],
-  fr: ["Continuer mes achats", "Récapitulatif", "Produits", "Livraison", "À confirmer", "Total estimé", "Voir le catalogue"],
-  pt: ["Continuar a comprar", "Resumo da encomenda", "Produtos", "Envio", "A confirmar", "Total estimado", "Ver catálogo"],
-  it: ["Continua gli acquisti", "Riepilogo ordine", "Prodotti", "Spedizione", "Da confermare", "Totale stimato", "Sfoglia il catalogo"],
-  de: ["Weiter einkaufen", "Bestellübersicht", "Produkte", "Versand", "Noch offen", "Geschätzter Gesamtbetrag", "Zum Katalog"],
+  es: ["Seguir comprando", "Resumen del pedido", "Productos", "Envío", "Total estimado", "Explorar el catálogo"],
+  en: ["Continue shopping", "Order summary", "Products", "Shipping", "Estimated total", "Browse catalogue"],
+  nb: ["Fortsett å handle", "Ordresammendrag", "Varer", "Frakt", "Estimert total", "Se katalogen"],
+  fr: ["Continuer mes achats", "Récapitulatif", "Produits", "Livraison", "Total estimé", "Voir le catalogue"],
+  pt: ["Continuar a comprar", "Resumo da encomenda", "Produtos", "Envio", "Total estimado", "Ver catálogo"],
+  it: ["Continua gli acquisti", "Riepilogo ordine", "Prodotti", "Spedizione", "Totale stimato", "Sfoglia il catalogo"],
+  de: ["Weiter einkaufen", "Bestellübersicht", "Produkte", "Versand", "Geschätzter Gesamtbetrag", "Zum Katalog"],
 } satisfies Record<Idioma, string[]>;
 
 function Cantidad({ linea, nombre }: { linea: Linea; nombre: string }) {
@@ -51,7 +51,7 @@ export default function Resumen({ email }: { email: string }) {
   }, []);
 
   const [titulo, , quitar, vacio, nota] = textosCarrito[lang];
-  const [seguir, resumen, productos, envio, pendiente, estimado, explorar] = etiquetas[lang];
+  const [seguir, resumen, productos, envio, estimado, explorar] = etiquetas[lang];
   const t = tarifas[lang];
   const precio = (centimos: number) => euros(lang, centimos);
   const detalle = lineas.map((linea) => {
@@ -59,9 +59,11 @@ export default function Resumen({ email }: { email: string }) {
     return { linea, articulo, variante: articulo.venta.find((v) => v.id === linea.variante)! };
   });
   const importe = detalle.reduce((s, d) => s + d.variante.precio * d.linea.cantidad, 0);
-  const gratis = importe > envioGratisDesde;
-  const cuerpo = detalle.map(({ linea, variante }) =>
-    `${linea.cantidad} × ${descripcion(catalogo, linea)} — ${precio(variante.precio * linea.cantidad)}`).join("\r\n");
+  const portes = importe > envioGratisDesde ? 0 : gastosEnvio;
+  const textoEnvio = portes ? precio(portes) : t.gratis;
+  const cuerpo = [...detalle.map(({ linea, variante }) =>
+    `${linea.cantidad} × ${descripcion(catalogo, linea)} — ${precio(variante.precio * linea.cantidad)}`),
+    "", `${envio}: ${textoEnvio}`, `${t.total}: ${precio(importe + portes)}`].join("\r\n");
   const correo = `mailto:${email}?subject=${encodeURIComponent(t.pedir)}&body=${encodeURIComponent(cuerpo)}`;
   const ruta = `/${lang}/products/`;
 
@@ -132,9 +134,9 @@ export default function Resumen({ email }: { email: string }) {
               <h2 className="text-3xl leading-tight text-oro">{resumen}</h2>
               <dl className="mt-6 grid gap-4 font-sans text-sm tabular-nums">
                 <div className="flex justify-between gap-3"><dt>{productos} ({total})</dt><dd>{precio(importe)}</dd></div>
-                <div className="flex justify-between gap-3"><dt>{envio}</dt><dd>{gratis ? t.gratis : pendiente}</dd></div>
+                <div className="flex justify-between gap-3"><dt>{envio}</dt><dd>{textoEnvio}</dd></div>
                 <div className="flex flex-wrap items-baseline justify-between gap-2 border-t border-oro/35 pt-5 font-display">
-                  <dt className="text-base">{estimado}</dt><dd className="text-2xl" aria-live="polite">{precio(importe)}</dd>
+                  <dt className="text-base">{estimado}</dt><dd className="text-2xl" aria-live="polite">{precio(importe + portes)}</dd>
                 </div>
               </dl>
               <p className="mt-2 font-sans text-xs text-oro">{t.aviso}</p>

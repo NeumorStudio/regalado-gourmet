@@ -42,7 +42,7 @@ export function FichaCompra({ articulo, lang, cerrar, formato, salir, incluir }:
       className={`${estilos.modal} m-auto max-h-[94dvh] w-[940px] max-w-[94vw] overscroll-contain rounded-sm bg-white text-tinta shadow-2xl backdrop:bg-negro/65 backdrop:backdrop-blur-sm`}>
       <div className={`${estilos.panel} relative grid md:grid-cols-[44%_1fr]`}>
         <button type="button" aria-label={cerrar} onClick={() => dialogo.current?.close()}
-          className={`${estilos.cerrar} absolute top-2 right-2 z-10 size-11 cursor-pointer rounded-full bg-white/85 text-2xl md:bg-transparent text-tinta-2 hover:text-oro-tinta`}>×</button>
+          className={`${estilos.cerrar} absolute top-2 right-2 z-10 size-11 cursor-pointer rounded-full! bg-white/85 text-2xl -outline-offset-2! md:bg-transparent text-tinta-2 hover:text-oro-tinta`}>×</button>
         {articulo.foto && (
           <div className={`${estilos.foto} relative h-52 w-full md:h-full md:bg-crema`}>
             <Image src={articulo.foto} alt="" fill sizes="(min-width: 768px) 460px, 94vw"

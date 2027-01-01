@@ -4064,11 +4064,42 @@
    "venta": [
     {
      "id": "unidad",
-     "texto": "",
+     "texto": "180 g",
      "precio": 290,
      "stock": 4
     }
-   ]
+   ],
+   "etiqueta": {
+    "ingredientes": {
+     "es": "Carne de cerdo 60 %, hígado de cerdo 30 %, huevo, sal y especias.",
+     "en": "Pork 60%, pork liver 30%, egg, salt and spices.",
+     "nb": "Svinekjøtt 60 %, svinelever 30 %, egg, salt og krydder.",
+     "fr": "Viande de porc 60 %, foie de porc 30 %, œuf, sel et épices.",
+     "pt": "Carne de porco 60 %, fígado de porco 30 %, ovo, sal e especiarias.",
+     "it": "Carne di suino 60 %, fegato di suino 30 %, uova, sale e spezie.",
+     "de": "Schweinefleisch 60 %, Schweineleber 30 %, Ei, Salz und Gewürze."
+    },
+    "alergenos": {
+     "es": "Contiene huevo. Sin gluten.",
+     "en": "Contains egg. Gluten-free.",
+     "nb": "Inneholder egg. Glutenfri.",
+     "fr": "Contient des œufs. Sans gluten.",
+     "pt": "Contém ovo. Sem glúten.",
+     "it": "Contiene uova. Senza glutine.",
+     "de": "Enthält Ei. Glutenfrei."
+    },
+    "neto": "180 g",
+    "conservacion": {
+     "es": "Temperatura ambiente. Una vez abierto, conservar entre 0 y 4 °C y consumir en un máximo de 5 días.",
+     "en": "Room temperature. Once opened, keep between 0 and 4 °C and consume within 5 days.",
+     "nb": "Romtemperatur. Etter åpning oppbevares den mellom 0 og 4 °C og brukes innen 5 dager.",
+     "fr": "Température ambiante. Après ouverture, conserver entre 0 et 4 °C et consommer dans les 5 jours.",
+     "pt": "Temperatura ambiente. Depois de aberto, conservar entre 0 e 4 °C e consumir no prazo máximo de 5 dias.",
+     "it": "Temperatura ambiente. Dopo l’apertura, conservare tra 0 e 4 °C e consumare entro 5 giorni.",
+     "de": "Raumtemperatur. Nach dem Öffnen bei 0 bis 4 °C aufbewahren und innerhalb von 5 Tagen verbrauchen."
+    },
+    "productor": "Etxenike, Pol. Urrobi 17, 31694 Espinal (Navarra)"
+   }
   },
   {
    "slug": "pate-jabali",
@@ -4088,11 +4119,42 @@
    "venta": [
     {
      "id": "unidad",
-     "texto": "",
+     "texto": "180 g",
      "precio": 350,
      "stock": 0
     }
-   ]
+   ],
+   "etiqueta": {
+    "ingredientes": {
+     "es": "Carne de jabalí 30 %, papada e hígado de cerdo, huevo, coñac, sal, gelatina, especias y conservador: nitrito sódico.",
+     "en": "Wild boar meat 30%, pork jowl and liver, egg, cognac, salt, gelatine, spices and preservative: sodium nitrite.",
+     "nb": "Villsvinkjøtt 30 %, svinekjake og svinelever, egg, konjakk, salt, gelatin, krydder og konserveringsmiddel: natriumnitritt.",
+     "fr": "Viande de sanglier 30 %, gorge et foie de porc, œuf, cognac, sel, gélatine, épices et conservateur : nitrite de sodium.",
+     "pt": "Carne de javali 30 %, papada e fígado de porco, ovo, conhaque, sal, gelatina, especiarias e conservante: nitrito de sódio.",
+     "it": "Carne di cinghiale 30 %, guanciale e fegato di suino, uova, cognac, sale, gelatina, spezie e conservante: nitrito di sodio.",
+     "de": "Wildschweinfleisch 30 %, Schweinebacke und Schweineleber, Ei, Cognac, Salz, Gelatine, Gewürze und Konservierungsstoff: Natriumnitrit."
+    },
+    "alergenos": {
+     "es": "Contiene huevo. Sin gluten.",
+     "en": "Contains egg. Gluten-free.",
+     "nb": "Inneholder egg. Glutenfri.",
+     "fr": "Contient des œufs. Sans gluten.",
+     "pt": "Contém ovo. Sem glúten.",
+     "it": "Contiene uova. Senza glutine.",
+     "de": "Enthält Ei. Glutenfrei."
+    },
+    "neto": "180 g",
+    "conservacion": {
+     "es": "Temperatura ambiente. Una vez abierto, conservar entre 0 y 4 °C y consumir en un máximo de 5 días.",
+     "en": "Room temperature. Once opened, keep between 0 and 4 °C and consume within 5 days.",
+     "nb": "Romtemperatur. Etter åpning oppbevares den mellom 0 og 4 °C og brukes innen 5 dager.",
+     "fr": "Température ambiante. Après ouverture, conserver entre 0 et 4 °C et consommer dans les 5 jours.",
+     "pt": "Temperatura ambiente. Depois de aberto, conservar entre 0 e 4 °C e consumir no prazo máximo de 5 dias.",
+     "it": "Temperatura ambiente. Dopo l’apertura, conservare tra 0 e 4 °C e consumare entro 5 giorni.",
+     "de": "Raumtemperatur. Nach dem Öffnen bei 0 bis 4 °C aufbewahren und innerhalb von 5 Tagen verbrauchen."
+    },
+    "productor": "Etxenike, Pol. Urrobi 17, 31694 Espinal (Navarra)"
+   }
   },
   {
    "slug": "pate-txuleton",
@@ -4112,11 +4174,42 @@
    "venta": [
     {
      "id": "unidad",
-     "texto": "",
+     "texto": "180 g",
      "precio": 410,
      "stock": 5
     }
-   ]
+   ],
+   "etiqueta": {
+    "ingredientes": {
+     "es": "Recortes de txuletón 38 %, foie gras de pato 38 %, hígado de pato, huevo, sal, azúcar y especias.",
+     "en": "Txuletón beef trimmings 38%, duck foie gras 38%, duck liver, egg, salt, sugar and spices.",
+     "nb": "Avskjær av txuletón (oksekjøtt) 38 %, foie gras av and 38 %, andelever, egg, salt, sukker og krydder.",
+     "fr": "Parures de txuletón (côte de bœuf) 38 %, foie gras de canard 38 %, foie de canard, œuf, sel, sucre et épices.",
+     "pt": "Aparas de txuletón (costeleta de bovino) 38 %, foie gras de pato 38 %, fígado de pato, ovo, sal, açúcar e especiarias.",
+     "it": "Ritagli di txuletón (costata di bovino) 38 %, foie gras d’anatra 38 %, fegato d’anatra, uova, sale, zucchero e spezie.",
+     "de": "Txuletón-Abschnitte (Rindfleisch) 38 %, Entenstopfleber 38 %, Entenleber, Ei, Salz, Zucker und Gewürze."
+    },
+    "alergenos": {
+     "es": "Contiene huevo. Sin gluten.",
+     "en": "Contains egg. Gluten-free.",
+     "nb": "Inneholder egg. Glutenfri.",
+     "fr": "Contient des œufs. Sans gluten.",
+     "pt": "Contém ovo. Sem glúten.",
+     "it": "Contiene uova. Senza glutine.",
+     "de": "Enthält Ei. Glutenfrei."
+    },
+    "neto": "180 g",
+    "conservacion": {
+     "es": "Temperatura ambiente. Una vez abierto, conservar entre 0 y 4 °C y consumir en un máximo de 5 días.",
+     "en": "Room temperature. Once opened, keep between 0 and 4 °C and consume within 5 days.",
+     "nb": "Romtemperatur. Etter åpning oppbevares den mellom 0 og 4 °C og brukes innen 5 dager.",
+     "fr": "Température ambiante. Après ouverture, conserver entre 0 et 4 °C et consommer dans les 5 jours.",
+     "pt": "Temperatura ambiente. Depois de aberto, conservar entre 0 e 4 °C e consumir no prazo máximo de 5 dias.",
+     "it": "Temperatura ambiente. Dopo l’apertura, conservare tra 0 e 4 °C e consumare entro 5 giorni.",
+     "de": "Raumtemperatur. Nach dem Öffnen bei 0 bis 4 °C aufbewahren und innerhalb von 5 Tagen verbrauchen."
+    },
+    "productor": "Etxenike, Pol. Urrobi 17, 31694 Espinal (Navarra)"
+   }
   },
   {
    "slug": "bloc-jamon",
@@ -4136,11 +4229,42 @@
    "venta": [
     {
      "id": "unidad",
-     "texto": "",
+     "texto": "180 g",
      "precio": 310,
      "stock": 2
     }
-   ]
+   ],
+   "etiqueta": {
+    "ingredientes": {
+     "es": "Cerdo ibérico 60 % (tocino, hígado y jamón), nata, huevo, sal, azúcar, especias y conservador: nitrito sódico.",
+     "en": "Iberian pork 60% (fat, liver and ham), cream, egg, salt, sugar, spices and preservative: sodium nitrite.",
+     "nb": "Iberisk svin 60 % (spekk, lever og skinke), fløte, egg, salt, sukker, krydder og konserveringsmiddel: natriumnitritt.",
+     "fr": "Porc ibérique 60 % (lard, foie et jambon), crème, œuf, sel, sucre, épices et conservateur : nitrite de sodium.",
+     "pt": "Porco ibérico 60 % (toucinho, fígado e presunto), natas, ovo, sal, açúcar, especiarias e conservante: nitrito de sódio.",
+     "it": "Suino iberico 60 % (lardo, fegato e prosciutto), panna, uova, sale, zucchero, spezie e conservante: nitrito di sodio.",
+     "de": "Iberisches Schwein 60 % (Speck, Leber und Schinken), Sahne, Ei, Salz, Zucker, Gewürze und Konservierungsstoff: Natriumnitrit."
+    },
+    "alergenos": {
+     "es": "Contiene huevo y leche (nata). Sin gluten.",
+     "en": "Contains egg and milk (cream). Gluten-free.",
+     "nb": "Inneholder egg og melk (fløte). Glutenfri.",
+     "fr": "Contient des œufs et du lait (crème). Sans gluten.",
+     "pt": "Contém ovo e leite (natas). Sem glúten.",
+     "it": "Contiene uova e latte (panna). Senza glutine.",
+     "de": "Enthält Ei und Milch (Sahne). Glutenfrei."
+    },
+    "neto": "180 g",
+    "conservacion": {
+     "es": "Temperatura ambiente. Una vez abierto, conservar entre 0 y 4 °C y consumir en un máximo de 5 días.",
+     "en": "Room temperature. Once opened, keep between 0 and 4 °C and consume within 5 days.",
+     "nb": "Romtemperatur. Etter åpning oppbevares den mellom 0 og 4 °C og brukes innen 5 dager.",
+     "fr": "Température ambiante. Après ouverture, conserver entre 0 et 4 °C et consommer dans les 5 jours.",
+     "pt": "Temperatura ambiente. Depois de aberto, conservar entre 0 e 4 °C e consumir no prazo máximo de 5 dias.",
+     "it": "Temperatura ambiente. Dopo l’apertura, conservare tra 0 e 4 °C e consumare entro 5 giorni.",
+     "de": "Raumtemperatur. Nach dem Öffnen bei 0 bis 4 °C aufbewahren und innerhalb von 5 Tagen verbrauchen."
+    },
+    "productor": "Etxenike, Pol. Urrobi 17, 31694 Espinal (Navarra)"
+   }
   },
   {
    "slug": "mermelada-higo",
@@ -4164,7 +4288,67 @@
      "precio": 520,
      "stock": 9
     }
-   ]
+   ],
+   "etiqueta": {
+    "nombre": {
+     "es": "Mermelada extra ecológica de higo",
+     "en": "Organic extra fig jam",
+     "nb": "Økologisk ekstra fikensyltetøy",
+     "fr": "Confiture extra biologique de figues",
+     "pt": "Doce extra biológico de figo",
+     "it": "Confettura extra biologica di fichi",
+     "de": "Bio-Feigenkonfitüre extra"
+    },
+    "ingredientes": {
+     "es": "Higos*, azúcar de caña*, zumo de limón*, agar-agar*. *Producto ecológico certificado.",
+     "en": "Figs*, cane sugar*, lemon juice*, agar-agar*. *Certified organic product.",
+     "nb": "Fiken*, rørsukker*, sitronsaft*, agar-agar*. *Sertifisert økologisk produkt.",
+     "fr": "Figues*, sucre de canne*, jus de citron*, agar-agar*. *Produit biologique certifié.",
+     "pt": "Figos*, açúcar de cana*, sumo de limão*, ágar-ágar*. *Produto biológico certificado.",
+     "it": "Fichi*, zucchero di canna*, succo di limone*, agar-agar*. *Prodotto biologico certificato.",
+     "de": "Feigen*, Rohrzucker*, Zitronensaft*, Agar-Agar*. *Zertifiziertes Bio-Produkt."
+    },
+    "alergenos": {
+     "es": "No contiene alérgenos.",
+     "en": "Contains no allergens.",
+     "nb": "Inneholder ingen allergener.",
+     "fr": "Ne contient pas d’allergènes.",
+     "pt": "Não contém alergénios.",
+     "it": "Non contiene allergeni.",
+     "de": "Enthält keine Allergene."
+    },
+    "neto": "305 g",
+    "conservacion": {
+     "es": "Preferentemente en lugar fresco, seco y alejado de la luz. Una vez abierto, consérvese refrigerado y consumir preferentemente antes de 15 días.",
+     "en": "Preferably in a cool, dry place away from light. Once opened, keep refrigerated and preferably consume within 15 days.",
+     "nb": "Helst kjølig, tørt og beskyttet mot lys. Oppbevares i kjøleskap etter åpning og brukes helst innen 15 dager.",
+     "fr": "De préférence dans un endroit frais, sec et à l’abri de la lumière. Après ouverture, conserver au réfrigérateur et consommer de préférence dans les 15 jours.",
+     "pt": "De preferência em local fresco, seco e ao abrigo da luz. Depois de aberto, conservar no frigorífico e consumir de preferência no prazo de 15 dias.",
+     "it": "Preferibilmente in luogo fresco, asciutto e al riparo dalla luce. Dopo l’apertura, conservare in frigorifero e consumare preferibilmente entro 15 giorni.",
+     "de": "Vorzugsweise kühl, trocken und lichtgeschützt. Nach dem Öffnen gekühlt aufbewahren und vorzugsweise innerhalb von 15 Tagen verbrauchen."
+    },
+    "origen": {
+     "es": "Andalucía, España",
+     "en": "Andalusia, Spain",
+     "nb": "Andalucía, Spania",
+     "fr": "Andalousie, Espagne",
+     "pt": "Andaluzia, Espanha",
+     "it": "Andalusia, Spagna",
+     "de": "Andalusien, Spanien"
+    },
+    "productor": "Lorusso y Sáez S.L., Avenida América 14, 04859 Chercos (Almería)",
+    "nutricion": {
+     "por": "100 g",
+     "kj": "591",
+     "kcal": "138",
+     "grasas": "0.3",
+     "saturadas": "0",
+     "hidratos": "33",
+     "azucares": "29",
+     "proteinas": "0.8",
+     "sal": "0"
+    }
+   }
   },
   {
    "slug": "mermelada-pimiento",
@@ -4188,7 +4372,67 @@
      "precio": 510,
      "stock": 6
     }
-   ]
+   ],
+   "etiqueta": {
+    "nombre": {
+     "es": "Mermelada extra ecológica de pimiento dulce",
+     "en": "Organic extra sweet pepper jam",
+     "nb": "Økologisk ekstra syltetøy av søt paprika",
+     "fr": "Confiture extra biologique de poivron doux",
+     "pt": "Doce extra biológico de pimento doce",
+     "it": "Confettura extra biologica di peperone dolce",
+     "de": "Bio-Konfitüre extra aus süßer Paprika"
+    },
+    "ingredientes": {
+     "es": "Pimientos dulces variedad Sweet Palermo®*, azúcar de caña*, zumo de limón*, agar-agar*, sal*. *Producto ecológico certificado.",
+     "en": "Sweet peppers, variety Sweet Palermo®*, cane sugar*, lemon juice*, agar-agar*, salt*. *Certified organic product.",
+     "nb": "Søt paprika av sorten Sweet Palermo®*, rørsukker*, sitronsaft*, agar-agar*, salt*. *Sertifisert økologisk produkt.",
+     "fr": "Poivrons doux, variété Sweet Palermo®*, sucre de canne*, jus de citron*, agar-agar*, sel*. *Produit biologique certifié.",
+     "pt": "Pimentos doces, variedade Sweet Palermo®*, açúcar de cana*, sumo de limão*, ágar-ágar*, sal*. *Produto biológico certificado.",
+     "it": "Peperoni dolci, varietà Sweet Palermo®*, zucchero di canna*, succo di limone*, agar-agar*, sale*. *Prodotto biologico certificato.",
+     "de": "Süße Paprika der Sorte Sweet Palermo®*, Rohrzucker*, Zitronensaft*, Agar-Agar*, Salz*. *Zertifiziertes Bio-Produkt."
+    },
+    "alergenos": {
+     "es": "No contiene alérgenos.",
+     "en": "Contains no allergens.",
+     "nb": "Inneholder ingen allergener.",
+     "fr": "Ne contient pas d’allergènes.",
+     "pt": "Não contém alergénios.",
+     "it": "Non contiene allergeni.",
+     "de": "Enthält keine Allergene."
+    },
+    "neto": "305 g",
+    "conservacion": {
+     "es": "Preferentemente en lugar fresco, seco y alejado de la luz. Una vez abierto, consérvese refrigerado y consumir preferentemente antes de 15 días.",
+     "en": "Preferably in a cool, dry place away from light. Once opened, keep refrigerated and preferably consume within 15 days.",
+     "nb": "Helst kjølig, tørt og beskyttet mot lys. Oppbevares i kjøleskap etter åpning og brukes helst innen 15 dager.",
+     "fr": "De préférence dans un endroit frais, sec et à l’abri de la lumière. Après ouverture, conserver au réfrigérateur et consommer de préférence dans les 15 jours.",
+     "pt": "De preferência em local fresco, seco e ao abrigo da luz. Depois de aberto, conservar no frigorífico e consumir de preferência no prazo de 15 dias.",
+     "it": "Preferibilmente in luogo fresco, asciutto e al riparo dalla luce. Dopo l’apertura, conservare in frigorifero e consumare preferibilmente entro 15 giorni.",
+     "de": "Vorzugsweise kühl, trocken und lichtgeschützt. Nach dem Öffnen gekühlt aufbewahren und vorzugsweise innerhalb von 15 Tagen verbrauchen."
+    },
+    "origen": {
+     "es": "Andalucía, España",
+     "en": "Andalusia, Spain",
+     "nb": "Andalucía, Spania",
+     "fr": "Andalousie, Espagne",
+     "pt": "Andaluzia, Espanha",
+     "it": "Andalusia, Spagna",
+     "de": "Andalusien, Spanien"
+    },
+    "productor": "Lorusso y Sáez S.L., Avenida América 14, 04859 Chercos (Almería)",
+    "nutricion": {
+     "por": "100 g",
+     "kj": "542",
+     "kcal": "128",
+     "grasas": "0.4",
+     "saturadas": "0.1",
+     "hidratos": "30",
+     "azucares": "28",
+     "proteinas": "0.7",
+     "sal": "0.196"
+    }
+   }
   },
   {
    "slug": "mermelada-melocoton",
@@ -4212,7 +4456,67 @@
      "precio": 510,
      "stock": 3
     }
-   ]
+   ],
+   "etiqueta": {
+    "nombre": {
+     "es": "Mermelada extra ecológica de melocotón",
+     "en": "Organic extra peach jam",
+     "nb": "Økologisk ekstra ferskensyltetøy",
+     "fr": "Confiture extra biologique de pêches",
+     "pt": "Doce extra biológico de pêssego",
+     "it": "Confettura extra biologica di pesche",
+     "de": "Bio-Pfirsichkonfitüre extra"
+    },
+    "ingredientes": {
+     "es": "Melocotones*, azúcar de caña*, zumo de limón*, agar-agar*. *Producto ecológico certificado.",
+     "en": "Peaches*, cane sugar*, lemon juice*, agar-agar*. *Certified organic product.",
+     "nb": "Fersken*, rørsukker*, sitronsaft*, agar-agar*. *Sertifisert økologisk produkt.",
+     "fr": "Pêches*, sucre de canne*, jus de citron*, agar-agar*. *Produit biologique certifié.",
+     "pt": "Pêssegos*, açúcar de cana*, sumo de limão*, ágar-ágar*. *Produto biológico certificado.",
+     "it": "Pesche*, zucchero di canna*, succo di limone*, agar-agar*. *Prodotto biologico certificato.",
+     "de": "Pfirsiche*, Rohrzucker*, Zitronensaft*, Agar-Agar*. *Zertifiziertes Bio-Produkt."
+    },
+    "alergenos": {
+     "es": "No contiene alérgenos.",
+     "en": "Contains no allergens.",
+     "nb": "Inneholder ingen allergener.",
+     "fr": "Ne contient pas d’allergènes.",
+     "pt": "Não contém alergénios.",
+     "it": "Non contiene allergeni.",
+     "de": "Enthält keine Allergene."
+    },
+    "neto": "305 g",
+    "conservacion": {
+     "es": "Preferentemente en lugar fresco, seco y alejado de la luz. Una vez abierto, consérvese refrigerado y consumir preferentemente antes de 15 días.",
+     "en": "Preferably in a cool, dry place away from light. Once opened, keep refrigerated and preferably consume within 15 days.",
+     "nb": "Helst kjølig, tørt og beskyttet mot lys. Oppbevares i kjøleskap etter åpning og brukes helst innen 15 dager.",
+     "fr": "De préférence dans un endroit frais, sec et à l’abri de la lumière. Après ouverture, conserver au réfrigérateur et consommer de préférence dans les 15 jours.",
+     "pt": "De preferência em local fresco, seco e ao abrigo da luz. Depois de aberto, conservar no frigorífico e consumir de preferência no prazo de 15 dias.",
+     "it": "Preferibilmente in luogo fresco, asciutto e al riparo dalla luce. Dopo l’apertura, conservare in frigorifero e consumare preferibilmente entro 15 giorni.",
+     "de": "Vorzugsweise kühl, trocken und lichtgeschützt. Nach dem Öffnen gekühlt aufbewahren und vorzugsweise innerhalb von 15 Tagen verbrauchen."
+    },
+    "origen": {
+     "es": "Andalucía, España",
+     "en": "Andalusia, Spain",
+     "nb": "Andalucía, Spania",
+     "fr": "Andalousie, Espagne",
+     "pt": "Andaluzia, Espanha",
+     "it": "Andalusia, Spagna",
+     "de": "Andalusien, Spanien"
+    },
+    "productor": "Lorusso y Sáez S.L., Avenida América 14, 04859 Chercos (Almería)",
+    "nutricion": {
+     "por": "100 g",
+     "kj": "563",
+     "kcal": "133",
+     "grasas": "0.2",
+     "saturadas": "0",
+     "hidratos": "31",
+     "azucares": "30",
+     "proteinas": "0.7",
+     "sal": "0"
+    }
+   }
   },
   {
    "slug": "mermelada-fresa",
@@ -4236,7 +4540,67 @@
      "precio": 520,
      "stock": 1
     }
-   ]
+   ],
+   "etiqueta": {
+    "nombre": {
+     "es": "Mermelada extra ecológica de fresa",
+     "en": "Organic extra strawberry jam",
+     "nb": "Økologisk ekstra jordbærsyltetøy",
+     "fr": "Confiture extra biologique de fraises",
+     "pt": "Doce extra biológico de morango",
+     "it": "Confettura extra biologica di fragole",
+     "de": "Bio-Erdbeerkonfitüre extra"
+    },
+    "ingredientes": {
+     "es": "Fresas*, azúcar de caña*, zumo de limón*, pectina de cítricos. *Producto ecológico certificado.",
+     "en": "Strawberries*, cane sugar*, lemon juice*, citrus pectin. *Certified organic product.",
+     "nb": "Jordbær*, rørsukker*, sitronsaft*, sitruspektin. *Sertifisert økologisk produkt.",
+     "fr": "Fraises*, sucre de canne*, jus de citron*, pectine d’agrumes. *Produit biologique certifié.",
+     "pt": "Morangos*, açúcar de cana*, sumo de limão*, pectina de citrinos. *Produto biológico certificado.",
+     "it": "Fragole*, zucchero di canna*, succo di limone*, pectina di agrumi. *Prodotto biologico certificato.",
+     "de": "Erdbeeren*, Rohrzucker*, Zitronensaft*, Zitruspektin. *Zertifiziertes Bio-Produkt."
+    },
+    "alergenos": {
+     "es": "No contiene alérgenos.",
+     "en": "Contains no allergens.",
+     "nb": "Inneholder ingen allergener.",
+     "fr": "Ne contient pas d’allergènes.",
+     "pt": "Não contém alergénios.",
+     "it": "Non contiene allergeni.",
+     "de": "Enthält keine Allergene."
+    },
+    "neto": "305 g",
+    "conservacion": {
+     "es": "Preferentemente en lugar fresco, seco y alejado de la luz. Una vez abierto, consérvese refrigerado y consumir preferentemente antes de 15 días.",
+     "en": "Preferably in a cool, dry place away from light. Once opened, keep refrigerated and preferably consume within 15 days.",
+     "nb": "Helst kjølig, tørt og beskyttet mot lys. Oppbevares i kjøleskap etter åpning og brukes helst innen 15 dager.",
+     "fr": "De préférence dans un endroit frais, sec et à l’abri de la lumière. Après ouverture, conserver au réfrigérateur et consommer de préférence dans les 15 jours.",
+     "pt": "De preferência em local fresco, seco e ao abrigo da luz. Depois de aberto, conservar no frigorífico e consumir de preferência no prazo de 15 dias.",
+     "it": "Preferibilmente in luogo fresco, asciutto e al riparo dalla luce. Dopo l’apertura, conservare in frigorifero e consumare preferibilmente entro 15 giorni.",
+     "de": "Vorzugsweise kühl, trocken und lichtgeschützt. Nach dem Öffnen gekühlt aufbewahren und vorzugsweise innerhalb von 15 Tagen verbrauchen."
+    },
+    "origen": {
+     "es": "Andalucía, España",
+     "en": "Andalusia, Spain",
+     "nb": "Andalucía, Spania",
+     "fr": "Andalousie, Espagne",
+     "pt": "Andaluzia, Espanha",
+     "it": "Andalusia, Spagna",
+     "de": "Andalusien, Spanien"
+    },
+    "productor": "Lorusso y Sáez S.L., Avenida América 14, 04859 Chercos (Almería)",
+    "nutricion": {
+     "por": "100 g",
+     "kj": "563",
+     "kcal": "133",
+     "grasas": "0.2",
+     "saturadas": "0",
+     "hidratos": "31",
+     "azucares": "30",
+     "proteinas": "0.5",
+     "sal": "0"
+    }
+   }
   },
   {
    "slug": "mermelada-frutos-rojos",
@@ -4260,7 +4624,67 @@
      "precio": 590,
      "stock": 0
     }
-   ]
+   ],
+   "etiqueta": {
+    "nombre": {
+     "es": "Mermelada extra ecológica de frutos rojos",
+     "en": "Organic extra red berry jam",
+     "nb": "Økologisk ekstra syltetøy av røde bær",
+     "fr": "Confiture extra biologique de fruits rouges",
+     "pt": "Doce extra biológico de frutos vermelhos",
+     "it": "Confettura extra biologica di frutti rossi",
+     "de": "Bio-Konfitüre extra aus roten Beeren"
+    },
+    "ingredientes": {
+     "es": "Fresas*, arándanos*, moras* y frambuesas*, azúcar de caña*, zumo de limón*, pectina de cítricos. *Producto ecológico certificado.",
+     "en": "Strawberries*, blueberries*, blackberries* and raspberries*, cane sugar*, lemon juice*, citrus pectin. *Certified organic product.",
+     "nb": "Jordbær*, blåbær*, bjørnebær* og bringebær*, rørsukker*, sitronsaft*, sitruspektin. *Sertifisert økologisk produkt.",
+     "fr": "Fraises*, myrtilles*, mûres* et framboises*, sucre de canne*, jus de citron*, pectine d’agrumes. *Produit biologique certifié.",
+     "pt": "Morangos*, mirtilos*, amoras* e framboesas*, açúcar de cana*, sumo de limão*, pectina de citrinos. *Produto biológico certificado.",
+     "it": "Fragole*, mirtilli*, more* e lamponi*, zucchero di canna*, succo di limone*, pectina di agrumi. *Prodotto biologico certificato.",
+     "de": "Erdbeeren*, Heidelbeeren*, Brombeeren* und Himbeeren*, Rohrzucker*, Zitronensaft*, Zitruspektin. *Zertifiziertes Bio-Produkt."
+    },
+    "alergenos": {
+     "es": "No contiene alérgenos.",
+     "en": "Contains no allergens.",
+     "nb": "Inneholder ingen allergener.",
+     "fr": "Ne contient pas d’allergènes.",
+     "pt": "Não contém alergénios.",
+     "it": "Non contiene allergeni.",
+     "de": "Enthält keine Allergene."
+    },
+    "neto": "305 g",
+    "conservacion": {
+     "es": "Preferentemente en lugar fresco, seco y alejado de la luz. Una vez abierto, consérvese refrigerado y consumir preferentemente antes de 15 días.",
+     "en": "Preferably in a cool, dry place away from light. Once opened, keep refrigerated and preferably consume within 15 days.",
+     "nb": "Helst kjølig, tørt og beskyttet mot lys. Oppbevares i kjøleskap etter åpning og brukes helst innen 15 dager.",
+     "fr": "De préférence dans un endroit frais, sec et à l’abri de la lumière. Après ouverture, conserver au réfrigérateur et consommer de préférence dans les 15 jours.",
+     "pt": "De preferência em local fresco, seco e ao abrigo da luz. Depois de aberto, conservar no frigorífico e consumir de preferência no prazo de 15 dias.",
+     "it": "Preferibilmente in luogo fresco, asciutto e al riparo dalla luce. Dopo l’apertura, conservare in frigorifero e consumare preferibilmente entro 15 giorni.",
+     "de": "Vorzugsweise kühl, trocken und lichtgeschützt. Nach dem Öffnen gekühlt aufbewahren und vorzugsweise innerhalb von 15 Tagen verbrauchen."
+    },
+    "origen": {
+     "es": "Andalucía, España",
+     "en": "Andalusia, Spain",
+     "nb": "Andalucía, Spania",
+     "fr": "Andalousie, Espagne",
+     "pt": "Andaluzia, Espanha",
+     "it": "Andalusia, Spagna",
+     "de": "Andalusien, Spanien"
+    },
+    "productor": "Lorusso y Sáez S.L., Avenida América 14, 04859 Chercos (Almería)",
+    "nutricion": {
+     "por": "100 g",
+     "kj": "587",
+     "kcal": "139",
+     "grasas": "0.3",
+     "saturadas": "0.1",
+     "hidratos": "32",
+     "azucares": "29",
+     "proteinas": "0.8",
+     "sal": "0"
+    }
+   }
   },
   {
    "slug": "mermelada-mango",
@@ -4284,7 +4708,67 @@
      "precio": 590,
      "stock": 0
     }
-   ]
+   ],
+   "etiqueta": {
+    "nombre": {
+     "es": "Mermelada extra ecológica de mango",
+     "en": "Organic extra mango jam",
+     "nb": "Økologisk ekstra mangosyltetøy",
+     "fr": "Confiture extra biologique de mangue",
+     "pt": "Doce extra biológico de manga",
+     "it": "Confettura extra biologica di mango",
+     "de": "Bio-Mangokonfitüre extra"
+    },
+    "ingredientes": {
+     "es": "Mangos*, azúcar de caña*, zumo de limón*, agar-agar*. *Producto ecológico certificado.",
+     "en": "Mangoes*, cane sugar*, lemon juice*, agar-agar*. *Certified organic product.",
+     "nb": "Mango*, rørsukker*, sitronsaft*, agar-agar*. *Sertifisert økologisk produkt.",
+     "fr": "Mangues*, sucre de canne*, jus de citron*, agar-agar*. *Produit biologique certifié.",
+     "pt": "Mangas*, açúcar de cana*, sumo de limão*, ágar-ágar*. *Produto biológico certificado.",
+     "it": "Mango*, zucchero di canna*, succo di limone*, agar-agar*. *Prodotto biologico certificato.",
+     "de": "Mangos*, Rohrzucker*, Zitronensaft*, Agar-Agar*. *Zertifiziertes Bio-Produkt."
+    },
+    "alergenos": {
+     "es": "No contiene alérgenos.",
+     "en": "Contains no allergens.",
+     "nb": "Inneholder ingen allergener.",
+     "fr": "Ne contient pas d’allergènes.",
+     "pt": "Não contém alergénios.",
+     "it": "Non contiene allergeni.",
+     "de": "Enthält keine Allergene."
+    },
+    "neto": "305 g",
+    "conservacion": {
+     "es": "Preferentemente en lugar fresco, seco y alejado de la luz. Una vez abierto, consérvese refrigerado y consumir preferentemente antes de 15 días.",
+     "en": "Preferably in a cool, dry place away from light. Once opened, keep refrigerated and preferably consume within 15 days.",
+     "nb": "Helst kjølig, tørt og beskyttet mot lys. Oppbevares i kjøleskap etter åpning og brukes helst innen 15 dager.",
+     "fr": "De préférence dans un endroit frais, sec et à l’abri de la lumière. Après ouverture, conserver au réfrigérateur et consommer de préférence dans les 15 jours.",
+     "pt": "De preferência em local fresco, seco e ao abrigo da luz. Depois de aberto, conservar no frigorífico e consumir de preferência no prazo de 15 dias.",
+     "it": "Preferibilmente in luogo fresco, asciutto e al riparo dalla luce. Dopo l’apertura, conservare in frigorifero e consumare preferibilmente entro 15 giorni.",
+     "de": "Vorzugsweise kühl, trocken und lichtgeschützt. Nach dem Öffnen gekühlt aufbewahren und vorzugsweise innerhalb von 15 Tagen verbrauchen."
+    },
+    "origen": {
+     "es": "Andalucía, España",
+     "en": "Andalusia, Spain",
+     "nb": "Andalucía, Spania",
+     "fr": "Andalousie, Espagne",
+     "pt": "Andaluzia, Espanha",
+     "it": "Andalusia, Spagna",
+     "de": "Andalusien, Spanien"
+    },
+    "productor": "Lorusso y Sáez S.L., Avenida América 14, 04859 Chercos (Almería)",
+    "nutricion": {
+     "por": "100 g",
+     "kj": "571",
+     "kcal": "136",
+     "grasas": "0.3",
+     "saturadas": "0.11",
+     "hidratos": "33",
+     "azucares": "27",
+     "proteinas": "0.7",
+     "sal": "0"
+    }
+   }
   }
  ]
 }

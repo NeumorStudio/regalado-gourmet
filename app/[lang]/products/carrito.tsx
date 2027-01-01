@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { FichaCompra } from "./ficha-compra";
 import { textosCarrito, tarifas, euros, type Articulo, type Linea } from "@/lib/ventas";
 import type { Idioma } from "@/lib/contenido";
@@ -100,6 +100,7 @@ type Props = {
 export function Carrito({ lang, articulos, cerrar, formato, children }: Props) {
   const [titulo, agregar] = textosCarrito[lang];
   const router = useRouter();
+  const pagina = usePathname();
   const [listo, marcarListo] = useState(false);
   const catalogo = useMemo(() => new Map(articulos.map((a) => [a.clave, a])), [articulos]);
   const [producto, mostrar] = useState<Articulo | null>(null);
@@ -113,6 +114,9 @@ export function Carrito({ lang, articulos, cerrar, formato, children }: Props) {
     } catch { /* El carrito funciona en memoria si el navegador bloquea el almacenamiento. */ }
     marcarListo(true);
   }, []);
+
+  // La ficha vive en la plantilla común: sin esto seguiría abierta al ir a otra página.
+  useEffect(() => mostrar(null), [pagina]);
 
   function guardar(nuevas: Linea[]) {
     actualizar(nuevas);

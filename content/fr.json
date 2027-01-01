@@ -100,75 +100,232 @@
    },
    {
     "tipo": "h2",
-    "texto": "1. Informations générales"
+    "texto": "1. Qui vend et à qui s’appliquent ces conditions"
    },
    {
     "tipo": "p",
-    "texto": "Bienvenue chez González-Regalado Gourmet. Les présentes conditions générales décrivent les règles applicables à l’utilisation de notre site web et de nos services."
+    "texto": "Les présentes conditions régissent l’achat de produits sur www.regaladogourmet.com. Le vendeur est Eduardo González-Regalado Batllés (nom commercial : González-Regalado Gourmet), numéro fiscal espagnol (NIF) 77823340-B, domicilié C/ Don Juan 63. Vous pouvez nous contacter à l’adresse contacto@regaladogourmet.com et au +34 671 474 116."
+   },
+   {
+    "tipo": "p",
+    "texto": "Les particuliers comme les professionnels peuvent acheter. Les articles 7 et 8 présentent des droits que la loi reconnaît aux consommateurs, c’est-à-dire aux personnes qui achètent à des fins étrangères à leur activité professionnelle."
    },
    {
     "tipo": "h2",
-    "texto": "2. Utilisation du site web"
+    "texto": "2. Produits"
    },
    {
     "tipo": "p",
-    "texto": "En accédant à ce site web, nous considérons que vous acceptez les présentes conditions générales dans leur intégralité. Ne poursuivez pas votre navigation sur le site de González-Regalado Gourmet si vous n’acceptez pas l’ensemble des conditions énoncées sur cette page."
+    "texto": "Seuls les produits affichant un prix et disponibles en stock peuvent être commandés. Les photographies sont données à titre indicatif et le produit peut présenter de légères différences. En cas d’allergie ou d’intolérance, interrogez-nous avant d’acheter et vérifiez toujours l’étiquette du produit."
+   },
+   {
+    "tipo": "p",
+    "texto": "Nous ne vendons pas de boissons alcoolisées aux mineurs de moins de 18 ans. En les commandant, vous déclarez être majeur."
    },
    {
     "tipo": "h2",
-    "texto": "3. Propriété intellectuelle"
+    "texto": "3. Prix et frais de livraison"
    },
    {
     "tipo": "p",
-    "texto": "L’ensemble des contenus de ce site web, tels que textes, graphiques, logos et images, ainsi que leur compilation, sont la propriété de González-Regalado Gourmet ou de ses fournisseurs de contenus et sont protégés par les lois espagnoles et internationales sur la propriété intellectuelle."
+    "texto": "Les prix sont affichés en euros, TVA incluse. La livraison coûte 5,50 € ; elle est offerte lorsque les produits de la commande dépassent 50 €, TVA incluse. Le panier affiche le total, livraison comprise, avant l’envoi de la commande."
+   },
+   {
+    "tipo": "p",
+    "texto": "Les prix peuvent changer, mais chaque commande est soumise aux prix affichés au moment de son envoi. Si nous constatons une erreur manifeste de prix, nous vous en informerons avant de confirmer la commande et vous déciderez de poursuivre ou non."
    },
    {
     "tipo": "h2",
-    "texto": "4. Produits et services"
+    "texto": "4. Comment passer commande"
+   },
+   {
+    "tipo": "li",
+    "texto": "Ajoutez les produits au panier et vérifiez les quantités et le total."
+   },
+   {
+    "tipo": "li",
+    "texto": "Renseignez vos coordonnées et l’adresse de livraison. Vous pouvez les corriger jusqu’à l’envoi de la commande."
+   },
+   {
+    "tipo": "li",
+    "texto": "Envoyez la demande. Le numéro de commande s’affichera à l’écran et vous recevrez un récapitulatif par e-mail."
+   },
+   {
+    "tipo": "li",
+    "texto": "Nous vous écrirons pour confirmer la disponibilité, le total, le mode de paiement et le délai de livraison."
    },
    {
     "tipo": "p",
-    "texto": "Nos produits sont proposés sous réserve de disponibilité et peuvent être modifiés ou retirés sans préavis. Les images des produits sont indicatives et peuvent légèrement différer du produit réel."
+    "texto": "L’envoi de la demande ne vous oblige pas à payer. Le contrat est conclu lorsque vous acceptez notre confirmation ou effectuez le paiement. Jusque-là, vous pouvez annuler la demande sans frais, et nous pouvons la refuser s’il ne nous est pas possible de l’honorer."
+   },
+   {
+    "tipo": "p",
+    "texto": "Nous conservons les données de chaque commande et vous pouvez nous en demander une copie. La commande peut être passée dans toutes les langues du site."
    },
    {
     "tipo": "h2",
-    "texto": "5. Prix et paiements"
+    "texto": "5. Paiement"
    },
    {
     "tipo": "p",
-    "texto": "Tous les prix sont susceptibles d’être modifiés sans préavis. Nous nous réservons le droit de modifier ou de retirer tout produit sans préavis."
+    "texto": "Rien n’est débité sur le site lors de la commande. Nous vous indiquerons les modes de paiement disponibles en la confirmant, avant que vous ne soyez tenu de payer."
    },
    {
     "tipo": "h2",
-    "texto": "6. Responsabilité"
+    "texto": "6. Livraison"
    },
    {
     "tipo": "p",
-    "texto": "González-Regalado Gourmet ne saurait être tenu responsable de tout dommage direct, indirect, accessoire, spécial ou consécutif résultant de l’utilisation ou de l’impossibilité d’utiliser nos produits ou services."
+    "texto": "Pour le moment, nous livrons uniquement en Espagne péninsulaire. Nous ne livrons pas aux Baléares, aux Canaries, à Ceuta ni à Melilla."
+   },
+   {
+    "tipo": "p",
+    "texto": "Nous livrerons la commande dans le délai indiqué dans la confirmation et au plus tard 30 jours calendaires après la conclusion du contrat. À défaut, vous pouvez nous accorder un délai supplémentaire approprié et, si nous ne le respectons pas non plus, résoudre le contrat et récupérer les sommes versées."
+   },
+   {
+    "tipo": "p",
+    "texto": "Le risque de perte ou de détérioration vous est transféré lorsque vous recevez les produits, ou lorsque la personne que vous avez désignée les reçoit. Si la commande arrive endommagée ou incomplète, prévenez-nous au plus vite et, si possible, envoyez-nous des photographies. Nous prévenir plus tard ne vous fait pas perdre vos droits."
    },
    {
     "tipo": "h2",
-    "texto": "7. Modifications"
+    "texto": "7. Droit de rétractation"
    },
    {
     "tipo": "p",
-    "texto": "Nous nous réservons le droit de réviser ces conditions à tout moment. En utilisant ce site web, vous acceptez d’être lié par la version en vigueur des présentes conditions générales."
+    "texto": "Si vous achetez en tant que consommateur, vous pouvez vous rétracter du contrat dans un délai de 14 jours calendaires sans donner de motif. Le délai court à compter du jour où vous, ou une personne désignée par vous autre que le transporteur, avez reçu les produits ; s’ils arrivent séparément, à compter de la réception du dernier."
+   },
+   {
+    "tipo": "p",
+    "texto": "Pour exercer ce droit, informez-nous de votre décision par une déclaration dénuée d’ambiguïté, par e-mail ou par courrier, aux coordonnées de l’article 1. Vous pouvez utiliser le modèle ci-dessous, mais ce n’est pas obligatoire. Il suffit de l’envoyer avant la fin du délai."
+   },
+   {
+    "tipo": "p",
+    "texto": "Nous vous rembourserons tout ce que vous avez payé, y compris les frais de livraison standard, sans retard injustifié et au plus tard 14 jours calendaires après que vous nous aurez informés de votre décision. Nous utiliserons le même moyen de paiement, sauf instruction contraire de votre part, et le remboursement ne vous coûtera rien. Nous pouvons différer le remboursement jusqu’à la réception des produits ou d’une preuve de leur renvoi, selon le premier de ces événements."
+   },
+   {
+    "tipo": "p",
+    "texto": "Vous devez renvoyer les produits au plus tard 14 jours calendaires après nous avoir informés de votre décision. Les frais directs de renvoi sont à votre charge. Vous ne répondez que de la perte de valeur due à des manipulations autres que celles nécessaires pour établir la nature et les caractéristiques des produits."
+   },
+   {
+    "tipo": "p",
+    "texto": "Conformément à l’article 103 de la loi générale espagnole sur la protection des consommateurs et des usagers, le droit de rétractation ne s’applique pas aux :"
+   },
+   {
+    "tipo": "li",
+    "texto": "Produits susceptibles de se détériorer ou de se périmer rapidement."
+   },
+   {
+    "tipo": "li",
+    "texto": "Produits scellés ne pouvant être renvoyés pour des raisons de protection de la santé ou d’hygiène et qui ont été descellés après la livraison."
+   },
+   {
+    "tipo": "p",
+    "texto": "Ces exceptions n’affectent pas vos droits si un produit arrive en mauvais état ou n’est pas celui que vous avez commandé."
+   },
+   {
+    "tipo": "h3",
+    "texto": "Modèle de formulaire de rétractation"
+   },
+   {
+    "tipo": "p",
+    "texto": "Remplissez et envoyez ce formulaire uniquement si vous souhaitez vous rétracter du contrat."
+   },
+   {
+    "tipo": "li",
+    "texto": "À l’attention d’Eduardo González-Regalado Batllés, C/ Don Juan 63, contacto@regaladogourmet.com :"
+   },
+   {
+    "tipo": "li",
+    "texto": "Je vous notifie par la présente ma rétractation du contrat portant sur la vente des produits suivants :"
+   },
+   {
+    "tipo": "li",
+    "texto": "Numéro de commande, et date à laquelle je l’ai passée ou reçue :"
+   },
+   {
+    "tipo": "li",
+    "texto": "Nom du consommateur :"
+   },
+   {
+    "tipo": "li",
+    "texto": "Adresse du consommateur :"
+   },
+   {
+    "tipo": "li",
+    "texto": "Signature du consommateur (uniquement si ce formulaire est envoyé sur papier) :"
+   },
+   {
+    "tipo": "li",
+    "texto": "Date :"
    },
    {
     "tipo": "h2",
-    "texto": "8. Droit applicable"
+    "texto": "8. Garantie légale"
    },
    {
     "tipo": "p",
-    "texto": "Les présentes conditions sont régies et interprétées conformément au droit espagnol, et vous vous soumettez irrévocablement à la compétence exclusive des tribunaux de ce pays."
+    "texto": "Les produits bénéficient de la garantie légale de conformité. Nous répondons envers le consommateur des défauts de conformité existant au moment de la livraison et qui se manifestent dans les trois années suivantes."
+   },
+   {
+    "tipo": "p",
+    "texto": "Si un produit arrive en mauvais état ou ne correspond pas à la commande, vous avez droit à ce que nous y remédiions sans frais, normalement en le remplaçant, et, dans les cas prévus par la loi, à une réduction du prix ou à la résolution du contrat avec remboursement."
    },
    {
     "tipo": "h2",
-    "texto": "9. Contact"
+    "texto": "9. Réclamations"
    },
    {
     "tipo": "p",
-    "texto": "Pour toute question relative aux présentes conditions générales, vous pouvez nous écrire à : contacto@regaladogourmet.com"
+    "texto": "Vous pouvez présenter une réclamation par e-mail, par téléphone ou par courrier, aux coordonnées de l’article 1. Nous vous répondrons dès que possible et, en tout état de cause, dans un délai maximal de 15 jours. Vous pouvez aussi vous adresser aux services de la consommation de votre commune ou de votre région."
+   },
+   {
+    "tipo": "h2",
+    "texto": "10. Responsabilité"
+   },
+   {
+    "tipo": "p",
+    "texto": "Aucune disposition des présentes conditions ne limite les droits que la loi reconnaît aux consommateurs ni la responsabilité qui nous incombe légalement. Nous ne répondons pas des manquements dus à un cas de force majeure."
+   },
+   {
+    "tipo": "h2",
+    "texto": "11. Propriété intellectuelle"
+   },
+   {
+    "tipo": "p",
+    "texto": "Les textes, graphismes, logos, images et autres contenus du site appartiennent à son titulaire ou sont utilisés avec autorisation, et sont protégés par les lois sur la propriété intellectuelle. Les Mentions légales en régissent l’utilisation."
+   },
+   {
+    "tipo": "h2",
+    "texto": "12. Données personnelles"
+   },
+   {
+    "tipo": "p",
+    "texto": "La Politique de confidentialité explique comment nous traitons les données de votre commande."
+   },
+   {
+    "tipo": "a",
+    "texto": "Politique de confidentialité",
+    "href": "/fr/privacy/"
+   },
+   {
+    "tipo": "h2",
+    "texto": "13. Modification des présentes conditions"
+   },
+   {
+    "tipo": "p",
+    "texto": "Nous pouvons mettre à jour les présentes conditions. Chaque commande est soumise à la version publiée au moment de son envoi."
+   },
+   {
+    "tipo": "h2",
+    "texto": "14. Droit applicable et tribunaux"
+   },
+   {
+    "tipo": "p",
+    "texto": "Les présentes conditions sont régies par le droit espagnol. Si vous êtes consommateur, vous conservez la protection que vous accordent les règles impératives de votre pays de résidence, et les litiges seront tranchés par les tribunaux compétents selon la loi, y compris ceux de votre domicile."
+   },
+   {
+    "tipo": "p",
+    "texto": "Dernière mise à jour : 1er janvier 2027."
    }
   ]
  },
@@ -224,6 +381,10 @@
     "texto": "Les statistiques de visites de Vercel Web Analytics, qui sont agrégées, n'identifient pas les visiteurs et n'utilisent pas de cookies."
    },
    {
+    "tipo": "p",
+    "texto": "Les données de la commande qui ne sont pas indiquées comme facultatives sont nécessaires à son traitement. Sans elles, nous ne pouvons pas l'honorer."
+   },
+   {
     "tipo": "h2",
     "texto": "3. Finalités et base juridique"
    },
@@ -233,7 +394,7 @@
    },
    {
     "tipo": "li",
-    "texto": "Répondre à vos demandes et gérer la relation commerciale avec les clients professionnels. Base juridique : mesures précontractuelles ou exécution d'un contrat et, à défaut, intérêt légitime (art. 6.1.b et 6.1.f du RGPD)."
+    "texto": "Répondre à vos demandes et gérer la relation commerciale avec les clients, particuliers comme professionnels. Base juridique : mesures précontractuelles ou exécution d'un contrat et, à défaut, intérêt légitime (art. 6.1.b et 6.1.f du RGPD)."
    },
    {
     "tipo": "li",
@@ -257,7 +418,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Les commandes sont enregistrées chez Supabase, fournisseur de la base de données, sur des serveurs situés dans l'Union européenne (Paris). L'adresse de livraison et les coordonnées sont communiquées au transporteur pour livrer la commande."
+    "texto": "Les commandes sont enregistrées chez Supabase, fournisseur de la base de données, sur des serveurs situés dans l'Union européenne (Paris). L'adresse de livraison et les coordonnées sont communiquées au transporteur pour livrer la commande. Les avis et récapitulatifs de commande sont envoyés par l'intermédiaire de notre fournisseur de messagerie électronique."
    },
    {
     "tipo": "p",
@@ -269,7 +430,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Les données relatives aux demandes et à la relation commerciale sont conservées pendant la durée de la relation puis, ensuite, pendant les délais de prescription des responsabilités légales. Les journaux techniques sont conservés selon la politique de l'hébergeur."
+    "texto": "Les données relatives aux demandes et à la relation commerciale sont conservées pendant la durée de la relation puis, ensuite, pendant les délais de prescription des responsabilités légales. Les journaux techniques sont conservés selon la politique de l'hébergeur. Les données des commandes sont conservées pendant les durées exigées par les obligations fiscales et comptables et tant que des réclamations peuvent être présentées."
    },
    {
     "tipo": "h2",
@@ -301,7 +462,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Dernière mise à jour : 2 décembre 2026."
+    "texto": "Dernière mise à jour : 1er janvier 2027."
    }
   ]
  },
@@ -354,7 +515,12 @@
    },
    {
     "tipo": "p",
-    "texto": "Le site présente la sélection de produits de González-Regalado Gourmet et s'adresse à une clientèle professionnelle (distribution, travel retail, restauration et autres opérateurs du secteur alimentaire). Il permet de demander des commandes depuis le panier, sous réserve de confirmation."
+    "texto": "Le site présente la sélection de produits de González-Regalado Gourmet et permet aux particuliers comme aux professionnels de demander des commandes depuis le panier. Les commandes sont soumises à confirmation et régies par les Conditions générales."
+   },
+   {
+    "tipo": "a",
+    "texto": "Conditions générales",
+    "href": "/fr/terms/"
    },
    {
     "tipo": "h2",
@@ -362,7 +528,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Les informations sur les produits (descriptions, formats et photographies) sont données à titre indicatif et ne constituent pas une offre ferme. Les prix, les conditions commerciales et la disponibilité sont confirmés par écrit à chaque commande. Les photographies sont illustratives et le produit final peut présenter des différences."
+    "texto": "Les descriptions et photographies des produits sont données à titre d'information. Les photographies sont illustratives et le produit peut présenter de légères différences. Les prix sont affichés TVA incluse. L'achat, la livraison, les retours et la garantie sont régis par les Conditions générales."
    },
    {
     "tipo": "h2",
@@ -406,7 +572,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Le titulaire s'efforce de maintenir les informations du site exactes et à jour, mais ne garantit ni l'absence d'erreurs ni la disponibilité permanente du service, et n'est pas responsable des dommages résultant d'interruptions, de défaillances techniques ou d'un usage abusif des contenus."
+    "texto": "Le titulaire s'efforce de maintenir les informations du site exactes et à jour, mais ne garantit ni l'absence d'erreurs ni la disponibilité permanente du service, et n'est pas responsable des dommages résultant d'interruptions, de défaillances techniques ou d'un usage abusif des contenus. Rien de ce qui précède ne limite les droits que la loi reconnaît aux consommateurs."
    },
    {
     "tipo": "p",
@@ -439,7 +605,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Les présentes mentions légales sont régies par le droit espagnol."
+    "texto": "Les présentes mentions légales sont régies par le droit espagnol, sans préjudice de la protection que la loi reconnaît aux consommateurs."
    },
    {
     "tipo": "h2",

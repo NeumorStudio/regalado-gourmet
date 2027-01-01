@@ -100,75 +100,232 @@
    },
    {
     "tipo": "h2",
-    "texto": "1. Generell informasjon"
+    "texto": "1. Hvem som selger, og hvem vilkårene gjelder for"
    },
    {
     "tipo": "p",
-    "texto": "Velkommen til González-Regalado Gourmet. Disse vilkårene og betingelsene beskriver reglene og forskriftene for bruk av nettstedet og tjenestene våre."
+    "texto": "Disse vilkårene gjelder for kjøp av produkter på www.regaladogourmet.com. Selgeren er Eduardo González-Regalado Batllés (handelsnavn: González-Regalado Gourmet), spansk skattenummer (NIF) 77823340-B, adresse C/ Don Juan 63. Du kan kontakte oss på contacto@regaladogourmet.com og på telefon +34 671 474 116."
+   },
+   {
+    "tipo": "p",
+    "texto": "Både privatpersoner og profesjonelle kan handle. Punkt 7 og 8 beskriver rettigheter som loven gir forbrukere, det vil si personer som handler for formål utenfor sin yrkesvirksomhet."
    },
    {
     "tipo": "h2",
-    "texto": "2. Bruk av nettstedet"
+    "texto": "2. Produkter"
    },
    {
     "tipo": "p",
-    "texto": "Ved å få tilgang til dette nettstedet, antar vi at du aksepterer disse vilkårene og betingelsene i sin helhet. Ikke fortsett å bruke González-Regalado Gourmets nettsted hvis du ikke aksepterer alle vilkårene og betingelsene angitt på denne siden."
+    "texto": "Det er bare mulig å bestille produkter som vises med pris og er på lager. Fotografiene er veiledende, og produktet kan avvike noe. Har du en allergi eller intoleranse, spør oss før du kjøper, og sjekk alltid etiketten på produktet."
+   },
+   {
+    "tipo": "p",
+    "texto": "Vi selger ikke alkoholholdige drikker til personer under 18 år. Når du bestiller slike varer, erklærer du at du er myndig."
    },
    {
     "tipo": "h2",
-    "texto": "3. Intellektuell eiendom"
+    "texto": "3. Priser og fraktkostnader"
    },
    {
     "tipo": "p",
-    "texto": "Alt innhold inkludert på dette nettstedet, som tekster, grafikk, logoer, bilder, samt samlingen av disse, er eiendom av González-Regalado Gourmet eller dets innholdsleverandører og er beskyttet av spanske og internasjonale lover om intellektuell eiendom."
+    "texto": "Prisene vises i euro og inkluderer merverdiavgift. Frakten koster 5,50 € og er gratis når produktene i bestillingen overstiger 50 €, inkl. mva. Handlekurven viser totalsummen med frakt før du sender bestillingen."
+   },
+   {
+    "tipo": "p",
+    "texto": "Prisene kan endres, men for hver bestilling gjelder prisene som ble vist da den ble sendt. Oppdager vi en åpenbar prisfeil, sier vi fra før vi bekrefter bestillingen, og du avgjør om du vil gå videre."
    },
    {
     "tipo": "h2",
-    "texto": "4. Produkter og tjenester"
+    "texto": "4. Slik bestiller du"
+   },
+   {
+    "tipo": "li",
+    "texto": "Legg produktene i handlekurven og kontroller antall og totalsum."
+   },
+   {
+    "tipo": "li",
+    "texto": "Fyll inn kontakt- og leveringsopplysninger. Du kan rette dem helt til du sender bestillingen."
+   },
+   {
+    "tipo": "li",
+    "texto": "Send forespørselen. Du ser bestillingsnummeret på skjermen og får en oppsummering på e-post."
+   },
+   {
+    "tipo": "li",
+    "texto": "Vi skriver til deg for å bekrefte tilgjengelighet, totalsum, betalingsmåte og leveringstid."
    },
    {
     "tipo": "p",
-    "texto": "Våre produkter er underlagt tilgjengelighet og kan endres eller avvikles uten varsel. Produktbildene er representative og kan avvike noe fra det faktiske produktet."
+    "texto": "Du er ikke forpliktet til å betale når du sender forespørselen. Avtalen inngås når du godtar bekreftelsen vår eller betaler. Frem til da kan du avbestille uten kostnad, og vi kan avslå forespørselen dersom vi ikke har mulighet til å oppfylle den."
+   },
+   {
+    "tipo": "p",
+    "texto": "Vi lagrer opplysningene om hver bestilling, og du kan be oss om en kopi. Du kan bestille på alle språkene på nettstedet."
    },
    {
     "tipo": "h2",
-    "texto": "5. Priser og betalinger"
+    "texto": "5. Betaling"
    },
    {
     "tipo": "p",
-    "texto": "Alle priser kan endres uten varsel. Vi forbeholder oss retten til å endre eller avvikle ethvert produkt uten varsel."
+    "texto": "Ingenting belastes på nettstedet når du bestiller. Vi opplyser om tilgjengelige betalingsmåter når vi bekrefter bestillingen, før du blir forpliktet til å betale."
    },
    {
     "tipo": "h2",
-    "texto": "6. Ansvar"
+    "texto": "6. Levering"
    },
    {
     "tipo": "p",
-    "texto": "González-Regalado Gourmet vil ikke være ansvarlig for direkte, indirekte, tilfeldig, spesiell eller følgeskade som følge av bruk eller manglende evne til å bruke våre produkter eller tjenester."
+    "texto": "Foreløpig leverer vi bare til det spanske fastlandet. Vi sender ikke til Balearene, Kanariøyene, Ceuta eller Melilla."
+   },
+   {
+    "tipo": "p",
+    "texto": "Vi leverer bestillingen innen fristen som står i bekreftelsen, og senest 30 kalenderdager etter at avtalen er inngått. Hvis vi ikke gjør det, kan du gi oss en rimelig tilleggsfrist, og dersom vi heller ikke overholder den, kan du heve avtalen og få tilbake det du har betalt."
+   },
+   {
+    "tipo": "p",
+    "texto": "Risikoen for tap eller skade går over på deg når du, eller personen du har oppgitt, mottar produktene. Hvis bestillingen kommer skadet eller ufullstendig frem, ber vi deg si fra så snart som mulig og gjerne sende bilder. Du mister ikke rettighetene dine om du sier fra senere."
    },
    {
     "tipo": "h2",
-    "texto": "7. Endringer"
+    "texto": "7. Angrerett"
    },
    {
     "tipo": "p",
-    "texto": "Vi forbeholder oss retten til å revidere disse vilkårene når som helst. Ved å bruke dette nettstedet godtar du å være underlagt den gjeldende versjonen av disse vilkårene og betingelsene."
+    "texto": "Hvis du handler som forbruker, kan du gå fra avtalen innen 14 kalenderdager uten å oppgi noen grunn. Fristen løper fra den dagen du, eller en person du har oppgitt og som ikke er transportøren, mottok produktene. Kommer de hver for seg, løper den fra du mottok det siste."
+   },
+   {
+    "tipo": "p",
+    "texto": "For å bruke angreretten må du gi oss beskjed med en utvetydig erklæring, på e-post eller i brev, til kontaktopplysningene i punkt 1. Du kan bruke skjemaet nedenfor, men det er ikke obligatorisk. Det er nok at du sender erklæringen før fristen går ut."
+   },
+   {
+    "tipo": "p",
+    "texto": "Vi betaler tilbake alt du har betalt, inkludert vanlige fraktkostnader, uten unødig opphold og senest 14 kalenderdager etter at du har gitt oss beskjed. Vi bruker samme betalingsmiddel, med mindre du bestemmer noe annet, og tilbakebetalingen koster deg ingenting. Vi kan holde tilbake beløpet til vi har mottatt produktene eller dokumentasjon på at du har returnert dem, avhengig av hva som skjer først."
+   },
+   {
+    "tipo": "p",
+    "texto": "Du må returnere produktene senest 14 kalenderdager etter at du har gitt oss beskjed. Du dekker de direkte kostnadene ved returen. Du er bare ansvarlig for verdireduksjon som skyldes annen håndtering enn det som er nødvendig for å fastslå produktenes art og egenskaper."
+   },
+   {
+    "tipo": "p",
+    "texto": "I henhold til artikkel 103 i den spanske forbrukervernloven gjelder angreretten ikke for:"
+   },
+   {
+    "tipo": "li",
+    "texto": "Produkter som raskt kan forringes eller gå ut på dato."
+   },
+   {
+    "tipo": "li",
+    "texto": "Forseglede produkter som av hensyn til helsevern eller hygiene ikke egner seg for retur, og der forseglingen er brutt etter levering."
+   },
+   {
+    "tipo": "p",
+    "texto": "Disse unntakene påvirker ikke rettighetene dine dersom et produkt kommer frem i dårlig stand eller ikke er det du bestilte."
+   },
+   {
+    "tipo": "h3",
+    "texto": "Angreskjema"
+   },
+   {
+    "tipo": "p",
+    "texto": "Fyll ut og send inn dette skjemaet bare hvis du ønsker å gå fra avtalen."
+   },
+   {
+    "tipo": "li",
+    "texto": "Til Eduardo González-Regalado Batllés, C/ Don Juan 63, contacto@regaladogourmet.com:"
+   },
+   {
+    "tipo": "li",
+    "texto": "Jeg meddeler herved at jeg går fra avtalen om kjøp av følgende produkter:"
+   },
+   {
+    "tipo": "li",
+    "texto": "Bestillingsnummer, og dato da jeg bestilte eller mottok produktene:"
+   },
+   {
+    "tipo": "li",
+    "texto": "Forbrukerens navn:"
+   },
+   {
+    "tipo": "li",
+    "texto": "Forbrukerens adresse:"
+   },
+   {
+    "tipo": "li",
+    "texto": "Forbrukerens underskrift (bare hvis skjemaet sendes på papir):"
+   },
+   {
+    "tipo": "li",
+    "texto": "Dato:"
    },
    {
     "tipo": "h2",
-    "texto": "8. Gjeldende lov"
+    "texto": "8. Lovfestet garanti"
    },
    {
     "tipo": "p",
-    "texto": "Disse vilkårene vil bli styrt og tolket i samsvar med lovene i Spania, og du underkaster deg ugjenkallelig den eksklusive jurisdiksjonen til domstolene i det landet."
+    "texto": "Produktene er omfattet av den lovfestede samsvarsgarantien. Vi er ansvarlige overfor forbrukeren for mangler som foreligger ved levering, og som viser seg i løpet av de tre påfølgende årene."
+   },
+   {
+    "tipo": "p",
+    "texto": "Hvis et produkt kommer frem i dårlig stand eller ikke er i samsvar med bestillingen, har du rett til at vi retter det opp uten kostnad, normalt ved å bytte produktet, og i tilfellene loven fastsetter, til prisavslag eller til å heve avtalen og få pengene tilbake."
    },
    {
     "tipo": "h2",
-    "texto": "9. Kontakt"
+    "texto": "9. Klager"
    },
    {
     "tipo": "p",
-    "texto": "Hvis du har spørsmål om disse vilkårene og betingelsene, kan du kontakte oss på: contacto@regaladogourmet.com"
+    "texto": "Du kan klage på e-post, telefon eller i brev, med kontaktopplysningene i punkt 1. Vi svarer så snart som mulig og senest innen 15 dager. Du kan også henvende deg til forbrukermyndighetene i kommunen eller regionen din."
+   },
+   {
+    "tipo": "h2",
+    "texto": "10. Ansvar"
+   },
+   {
+    "tipo": "p",
+    "texto": "Ingenting i disse vilkårene begrenser rettighetene loven gir forbrukere, eller ansvaret vi har etter loven. Vi er ikke ansvarlige for mislighold som skyldes force majeure."
+   },
+   {
+    "tipo": "h2",
+    "texto": "11. Immaterielle rettigheter"
+   },
+   {
+    "tipo": "p",
+    "texto": "Tekster, grafikk, logoer, bilder og annet innhold på nettstedet tilhører eieren eller brukes med tillatelse, og er beskyttet av lovgivningen om immaterielle rettigheter. Den juridiske informasjonen regulerer bruken."
+   },
+   {
+    "tipo": "h2",
+    "texto": "12. Personopplysninger"
+   },
+   {
+    "tipo": "p",
+    "texto": "Personvernerklæringen forklarer hvordan vi behandler opplysningene i bestillingen din."
+   },
+   {
+    "tipo": "a",
+    "texto": "Personvernerklæring",
+    "href": "/nb/privacy/"
+   },
+   {
+    "tipo": "h2",
+    "texto": "13. Endringer i vilkårene"
+   },
+   {
+    "tipo": "p",
+    "texto": "Vi kan oppdatere disse vilkårene. For hver bestilling gjelder versjonen som var publisert da den ble sendt."
+   },
+   {
+    "tipo": "h2",
+    "texto": "14. Gjeldende lov og domstoler"
+   },
+   {
+    "tipo": "p",
+    "texto": "Disse vilkårene reguleres av spansk lov. Hvis du er forbruker, beholder du beskyttelsen som følger av ufravikelige regler i landet der du bor, og tvister avgjøres av domstolene som er kompetente etter loven, inkludert dem på bostedet ditt."
+   },
+   {
+    "tipo": "p",
+    "texto": "Sist oppdatert: 1. januar 2027."
    }
   ]
  },
@@ -224,6 +381,10 @@
     "texto": "Besøksstatistikk fra Vercel Web Analytics, som er aggregert, ikke identifiserer besøkende og ikke bruker informasjonskapsler."
    },
    {
+    "tipo": "p",
+    "texto": "Bestillingsopplysningene som ikke er merket som valgfrie, er nødvendige for å behandle bestillingen. Uten dem kan vi ikke oppfylle den."
+   },
+   {
     "tipo": "h2",
     "texto": "3. Formål og rettslig grunnlag"
    },
@@ -233,7 +394,7 @@
    },
    {
     "tipo": "li",
-    "texto": "Å besvare henvendelser og håndtere forretningsforholdet til profesjonelle kunder. Rettslig grunnlag: tiltak før avtaleinngåelse eller oppfyllelse av en avtale, og ellers berettiget interesse (artikkel 6 nr. 1 bokstav b og f i personvernforordningen, GDPR)."
+    "texto": "Å besvare henvendelser og håndtere kundeforholdet til både privatpersoner og profesjonelle. Rettslig grunnlag: tiltak før avtaleinngåelse eller oppfyllelse av en avtale, og ellers berettiget interesse (artikkel 6 nr. 1 bokstav b og f i personvernforordningen, GDPR)."
    },
    {
     "tipo": "li",
@@ -257,7 +418,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Bestillingene lagres hos Supabase, som leverer databasen, på servere i Den europeiske union (Paris). Leveringsadressen og kontaktopplysningene gis til transportøren for å levere bestillingen."
+    "texto": "Bestillingene lagres hos Supabase, som leverer databasen, på servere i Den europeiske union (Paris). Leveringsadressen og kontaktopplysningene gis til transportøren for å levere bestillingen. Varsler og oppsummeringer av bestillinger sendes via e-postleverandøren vår."
    },
    {
     "tipo": "p",
@@ -269,7 +430,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Opplysninger fra henvendelser og forretningsforholdet lagres så lenge forholdet varer og deretter i foreldelsesfristene for eventuelt rettslig ansvar. Tekniske logger lagres i henhold til vertsleverandørens retningslinjer."
+    "texto": "Opplysninger fra henvendelser og forretningsforholdet lagres så lenge forholdet varer og deretter i foreldelsesfristene for eventuelt rettslig ansvar. Tekniske logger lagres i henhold til vertsleverandørens retningslinjer. Opplysninger om bestillinger lagres så lenge skatte- og regnskapsreglene krever, og så lenge det kan fremmes krav."
    },
    {
     "tipo": "h2",
@@ -301,7 +462,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Sist oppdatert: 2. desember 2026."
+    "texto": "Sist oppdatert: 1. januar 2027."
    }
   ]
  },
@@ -354,7 +515,12 @@
    },
    {
     "tipo": "p",
-    "texto": "Nettstedet presenterer produktutvalget til González-Regalado Gourmet og retter seg mot profesjonelle kunder (distribusjon, reisehandel, hotell- og restaurantbransjen og andre aktører i matvaresektoren). Det er mulig å sende bestillinger fra handlekurven, med forbehold om bekreftelse."
+    "texto": "Nettstedet presenterer produktutvalget til González-Regalado Gourmet og gjør det mulig for både privatpersoner og profesjonelle å sende bestillinger fra handlekurven. Bestillingene må bekreftes og reguleres av Vilkår og betingelser."
+   },
+   {
+    "tipo": "a",
+    "texto": "Vilkår og betingelser",
+    "href": "/nb/terms/"
    },
    {
     "tipo": "h2",
@@ -362,7 +528,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Produktinformasjonen (beskrivelser, formater og fotografier) er kun veiledende og utgjør ikke et bindende tilbud. Priser, forretningsvilkår og tilgjengelighet bekreftes skriftlig ved hver bestilling. Fotografiene er illustrasjoner, og det endelige produktet kan avvike."
+    "texto": "Produktbeskrivelser og fotografier er til informasjon. Fotografiene er illustrasjoner, og produktet kan avvike noe. Prisene vises inkludert merverdiavgift. Kjøp, levering, retur og garanti reguleres av Vilkår og betingelser."
    },
    {
     "tipo": "h2",
@@ -406,7 +572,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Eieren etterstreber at informasjonen på nettstedet er korrekt og oppdatert, men garanterer ikke at den er feilfri eller at tjenesten alltid er tilgjengelig, og er ikke ansvarlig for skade som skyldes avbrudd, tekniske feil eller misbruk av innholdet."
+    "texto": "Eieren etterstreber at informasjonen på nettstedet er korrekt og oppdatert, men garanterer ikke at den er feilfri eller at tjenesten alltid er tilgjengelig, og er ikke ansvarlig for skade som skyldes avbrudd, tekniske feil eller misbruk av innholdet. Ingenting av dette begrenser rettighetene loven gir forbrukere."
    },
    {
     "tipo": "p",
@@ -439,7 +605,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Denne juridiske informasjonen reguleres av spansk lov."
+    "texto": "Denne juridiske informasjonen reguleres av spansk lov, uten at det berører beskyttelsen loven gir forbrukere."
    },
    {
     "tipo": "h2",

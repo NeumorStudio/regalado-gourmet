@@ -100,75 +100,232 @@
    },
    {
     "tipo": "h2",
-    "texto": "1. General Information"
+    "texto": "1. Who Sells and Who These Terms Apply To"
    },
    {
     "tipo": "p",
-    "texto": "Welcome to González-Regalado Gourmet. These terms and conditions describe the rules and regulations for the use of our website and services."
+    "texto": "These terms govern the purchase of products at www.regaladogourmet.com. The seller is Eduardo González-Regalado Batllés (trading as González-Regalado Gourmet), Spanish tax ID (NIF) 77823340-B, address C/ Don Juan 63. You can contact us at contacto@regaladogourmet.com and on +34 671 474 116."
+   },
+   {
+    "tipo": "p",
+    "texto": "Both private individuals and professionals may buy. Sections 7 and 8 set out rights that the law grants to consumers, that is, to people buying for purposes outside their professional activity."
    },
    {
     "tipo": "h2",
-    "texto": "2. Use of the Website"
+    "texto": "2. Products"
    },
    {
     "tipo": "p",
-    "texto": "By accessing this website, we assume that you accept these terms and conditions in full. Do not continue using the González-Regalado Gourmet website if you do not accept all the terms and conditions set out on this page."
+    "texto": "Only products that show a price and have units available can be ordered. Photographs are for guidance and the product may differ slightly. If you have an allergy or intolerance, ask us before buying and always check the product label."
+   },
+   {
+    "tipo": "p",
+    "texto": "We do not sell alcoholic drinks to anyone under 18. By ordering them, you declare that you are of legal age."
    },
    {
     "tipo": "h2",
-    "texto": "3. Intellectual Property"
+    "texto": "3. Prices and Shipping Costs"
    },
    {
     "tipo": "p",
-    "texto": "All content included on this website, such as texts, graphics, logos, images, as well as the compilation thereof, is the property of González-Regalado Gourmet or its content providers and is protected by Spanish and international intellectual property laws."
+    "texto": "Prices are shown in euros and include VAT. Shipping costs €5.50 and is free when the products in the order exceed €50, VAT included. The cart shows the total, including shipping, before you send the order."
+   },
+   {
+    "tipo": "p",
+    "texto": "Prices may change, but each order is subject to the prices shown when it was sent. If we find an obvious pricing error, we will tell you before confirming the order and you will decide whether to go ahead."
    },
    {
     "tipo": "h2",
-    "texto": "4. Products and Services"
+    "texto": "4. How to Place an Order"
+   },
+   {
+    "tipo": "li",
+    "texto": "Add the products to the cart and check the quantities and the total."
+   },
+   {
+    "tipo": "li",
+    "texto": "Fill in your contact and delivery details. You can correct them until you send the order."
+   },
+   {
+    "tipo": "li",
+    "texto": "Send the request. You will see the order number on screen and receive a summary by email."
+   },
+   {
+    "tipo": "li",
+    "texto": "We will write to you to confirm availability, the total, the payment method and the delivery time."
    },
    {
     "tipo": "p",
-    "texto": "Our products are subject to availability and may be modified or discontinued without prior notice. Product images are representative and may differ slightly from the actual product."
+    "texto": "Sending the request does not oblige you to pay. The contract is concluded when you accept our confirmation or make the payment. Until then you can cancel the request at no cost, and we may decline it if we are unable to fulfil it."
+   },
+   {
+    "tipo": "p",
+    "texto": "We keep the details of each order and you can ask us for a copy. Orders can be placed in any of the languages of the website."
    },
    {
     "tipo": "h2",
-    "texto": "5. Prices and Payments"
+    "texto": "5. Payment"
    },
    {
     "tipo": "p",
-    "texto": "All prices are subject to change without prior notice. We reserve the right to modify or discontinue any product without prior notice."
+    "texto": "Nothing is charged on the website when you place the order. We will tell you the available payment methods when we confirm it, before you are bound to pay."
    },
    {
     "tipo": "h2",
-    "texto": "6. Liability"
+    "texto": "6. Delivery"
    },
    {
     "tipo": "p",
-    "texto": "González-Regalado Gourmet will not be responsible for any direct, indirect, incidental, special, or consequential damage resulting from the use or inability to use our products or services."
+    "texto": "For now we only deliver to mainland Spain. We do not ship to the Balearic Islands, the Canary Islands, Ceuta or Melilla."
+   },
+   {
+    "tipo": "p",
+    "texto": "We will deliver the order within the time stated in the confirmation and, at the latest, within 30 calendar days of the conclusion of the contract. If we do not, you can give us an appropriate additional period and, if we still fail to deliver, terminate the contract and recover what you have paid."
+   },
+   {
+    "tipo": "p",
+    "texto": "The risk of loss or damage passes to you when you, or the person you have indicated, receive the products. If the order arrives damaged or incomplete, please let us know as soon as possible and, if you can, send us photographs. Telling us later does not cause you to lose your rights."
    },
    {
     "tipo": "h2",
-    "texto": "7. Modifications"
+    "texto": "7. Right of Withdrawal"
    },
    {
     "tipo": "p",
-    "texto": "We reserve the right to revise these terms at any time. By using this website, you agree to be bound by the current version of these terms and conditions."
+    "texto": "If you buy as a consumer, you can withdraw from the contract within 14 calendar days without giving any reason. The period runs from the day on which you, or a person indicated by you other than the carrier, received the products; if they arrive separately, from the day you received the last one."
+   },
+   {
+    "tipo": "p",
+    "texto": "To exercise this right, inform us of your decision with an unequivocal statement, by email or by letter, using the details in section 1. You may use the model form below, but it is not obligatory. It is enough to send it before the period ends."
+   },
+   {
+    "tipo": "p",
+    "texto": "We will refund everything you have paid, including standard shipping costs, without undue delay and no later than 14 calendar days after you inform us of your decision. We will use the same means of payment, unless you arrange otherwise, and the refund will not cost you anything. We may withhold the refund until we have received the products or proof that you have returned them, whichever comes first."
+   },
+   {
+    "tipo": "p",
+    "texto": "You must return the products no later than 14 calendar days after informing us of your decision. You bear the direct cost of returning them. You are only liable for any loss in value caused by handling beyond what is necessary to establish the nature and characteristics of the products."
+   },
+   {
+    "tipo": "p",
+    "texto": "Under Article 103 of the Spanish General Consumer Protection Act, there is no right of withdrawal for:"
+   },
+   {
+    "tipo": "li",
+    "texto": "Products that may deteriorate or expire rapidly."
+   },
+   {
+    "tipo": "li",
+    "texto": "Sealed products that are not suitable for return for health protection or hygiene reasons and that have been unsealed after delivery."
+   },
+   {
+    "tipo": "p",
+    "texto": "These exceptions do not affect your rights if a product arrives in poor condition or is not the one you ordered."
+   },
+   {
+    "tipo": "h3",
+    "texto": "Model Withdrawal Form"
+   },
+   {
+    "tipo": "p",
+    "texto": "Complete and send this form only if you wish to withdraw from the contract."
+   },
+   {
+    "tipo": "li",
+    "texto": "To Eduardo González-Regalado Batllés, C/ Don Juan 63, contacto@regaladogourmet.com:"
+   },
+   {
+    "tipo": "li",
+    "texto": "I hereby give notice that I withdraw from my contract of sale of the following products:"
+   },
+   {
+    "tipo": "li",
+    "texto": "Order number, and date on which I placed or received it:"
+   },
+   {
+    "tipo": "li",
+    "texto": "Name of consumer:"
+   },
+   {
+    "tipo": "li",
+    "texto": "Address of consumer:"
+   },
+   {
+    "tipo": "li",
+    "texto": "Signature of consumer (only if this form is submitted on paper):"
+   },
+   {
+    "tipo": "li",
+    "texto": "Date:"
    },
    {
     "tipo": "h2",
-    "texto": "8. Applicable Law"
+    "texto": "8. Legal Guarantee"
    },
    {
     "tipo": "p",
-    "texto": "These terms will be governed and interpreted in accordance with the laws of Spain, and you irrevocably submit to the exclusive jurisdiction of the courts of that country."
+    "texto": "The products are covered by the legal guarantee of conformity. We are liable to the consumer for any lack of conformity that exists at the time of delivery and becomes apparent within the following three years."
+   },
+   {
+    "tipo": "p",
+    "texto": "If a product arrives in poor condition or does not match what you ordered, you are entitled to have us put it right at no cost, normally by replacing it, and, in the cases provided for by law, to a price reduction or to terminate the contract and get your money back."
    },
    {
     "tipo": "h2",
-    "texto": "9. Contact"
+    "texto": "9. Complaints"
    },
    {
     "tipo": "p",
-    "texto": "If you have any questions about these Terms and Conditions, you can contact us at: contacto@regaladogourmet.com"
+    "texto": "You can make a complaint by email, by telephone or by letter, using the details in section 1. We will reply as soon as possible and in any event within 15 days. You can also contact the consumer services of your municipality or region."
+   },
+   {
+    "tipo": "h2",
+    "texto": "10. Liability"
+   },
+   {
+    "tipo": "p",
+    "texto": "Nothing in these terms limits the rights that the law grants to consumers or the liability that we bear by law. We are not liable for failures due to force majeure."
+   },
+   {
+    "tipo": "h2",
+    "texto": "11. Intellectual Property"
+   },
+   {
+    "tipo": "p",
+    "texto": "The texts, graphics, logos, images and other content of the website belong to its owner or are used with authorisation, and are protected by intellectual property law. The Legal Notice governs their use."
+   },
+   {
+    "tipo": "h2",
+    "texto": "12. Personal Data"
+   },
+   {
+    "tipo": "p",
+    "texto": "The Privacy Policy explains how we process the data in your order."
+   },
+   {
+    "tipo": "a",
+    "texto": "Privacy Policy",
+    "href": "/en/privacy/"
+   },
+   {
+    "tipo": "h2",
+    "texto": "13. Changes to These Terms"
+   },
+   {
+    "tipo": "p",
+    "texto": "We may update these terms. Each order is subject to the version published when it was sent."
+   },
+   {
+    "tipo": "h2",
+    "texto": "14. Applicable Law and Courts"
+   },
+   {
+    "tipo": "p",
+    "texto": "These terms are governed by Spanish law. If you are a consumer, you keep the protection given by the mandatory rules of the country where you live, and disputes will be settled by the courts that have jurisdiction by law, including those of your place of residence."
+   },
+   {
+    "tipo": "p",
+    "texto": "Last updated: 1 January 2027."
    }
   ]
  },
@@ -224,6 +381,10 @@
     "texto": "Visit statistics from Vercel Web Analytics, which are aggregated, do not identify visitors and do not use cookies."
    },
    {
+    "tipo": "p",
+    "texto": "The order details that are not marked as optional are necessary to process the order. Without them we cannot fulfil it."
+   },
+   {
     "tipo": "h2",
     "texto": "3. Purpose and Legal Basis"
    },
@@ -233,7 +394,7 @@
    },
    {
     "tipo": "li",
-    "texto": "To answer your enquiries and manage the business relationship with professional customers. Legal basis: pre-contractual measures or performance of a contract and, failing that, legitimate interest (Art. 6.1.b and 6.1.f GDPR)."
+    "texto": "To answer your enquiries and manage the business relationship with customers, both private individuals and professionals. Legal basis: pre-contractual measures or performance of a contract and, failing that, legitimate interest (Art. 6.1.b and 6.1.f GDPR)."
    },
    {
     "tipo": "li",
@@ -257,7 +418,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Orders are stored with Supabase, the database provider, on servers located in the European Union (Paris). The delivery address and contact details are passed to the carrier in order to deliver the order."
+    "texto": "Orders are stored with Supabase, the database provider, on servers located in the European Union (Paris). The delivery address and contact details are passed to the carrier in order to deliver the order. Order notifications and summaries are sent through our email provider."
    },
    {
     "tipo": "p",
@@ -269,7 +430,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Data from enquiries and the business relationship is kept for as long as the relationship lasts and, afterwards, for the limitation periods of any legal liabilities. Technical logs are kept in accordance with the hosting provider's policy."
+    "texto": "Data from enquiries and the business relationship is kept for as long as the relationship lasts and, afterwards, for the limitation periods of any legal liabilities. Technical logs are kept in accordance with the hosting provider's policy. Order data is kept for the periods required by tax and accounting obligations and for as long as claims may be made."
    },
    {
     "tipo": "h2",
@@ -301,7 +462,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Last updated: 2 December 2026."
+    "texto": "Last updated: 1 January 2027."
    }
   ]
  },
@@ -354,7 +515,12 @@
    },
    {
     "tipo": "p",
-    "texto": "The site presents the product selection of González-Regalado Gourmet and is aimed at professional customers (distribution, travel retail, hospitality and other food-sector operators). It allows orders to be requested from the cart, subject to confirmation."
+    "texto": "The site presents the product selection of González-Regalado Gourmet and allows both private individuals and professionals to request orders from the cart. Orders are subject to confirmation and are governed by the Terms and Conditions."
+   },
+   {
+    "tipo": "a",
+    "texto": "Terms and Conditions",
+    "href": "/en/terms/"
    },
    {
     "tipo": "h2",
@@ -362,7 +528,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Product information (descriptions, formats and photographs) is for information only and does not constitute a binding offer. Prices, commercial terms and availability are confirmed in writing with each order. Photographs are illustrative and the final product may differ."
+    "texto": "Product descriptions and photographs are for information. Photographs are illustrative and the product may differ slightly. Prices are shown with VAT included. Purchases, delivery, returns and the guarantee are governed by the Terms and Conditions."
    },
    {
     "tipo": "h2",
@@ -406,7 +572,7 @@
    },
    {
     "tipo": "p",
-    "texto": "The owner endeavours to keep the information on the site accurate and up to date, but does not guarantee that it is error-free or that the service will always be available, and is not liable for damage resulting from interruptions, technical failures or misuse of the content."
+    "texto": "The owner endeavours to keep the information on the site accurate and up to date, but does not guarantee that it is error-free or that the service will always be available, and is not liable for damage resulting from interruptions, technical failures or misuse of the content. None of the above limits the rights that the law grants to consumers."
    },
    {
     "tipo": "p",
@@ -439,7 +605,7 @@
    },
    {
     "tipo": "p",
-    "texto": "This Legal Notice is governed by Spanish law."
+    "texto": "This Legal Notice is governed by Spanish law, without prejudice to the protection that the law grants to consumers."
    },
    {
     "tipo": "h2",

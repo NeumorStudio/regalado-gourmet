@@ -100,75 +100,232 @@
    },
    {
     "tipo": "h2",
-    "texto": "1. Informação Geral"
+    "texto": "1. Quem Vende e a Quem se Aplicam"
    },
    {
     "tipo": "p",
-    "texto": "Bem-vindo à González-Regalado Gourmet. Estes termos e condições descrevem as regras aplicáveis à utilização do nosso sítio web e dos nossos serviços."
+    "texto": "Estas condições regulam a compra de produtos em www.regaladogourmet.com. O vendedor é Eduardo González-Regalado Batllés (nome comercial: González-Regalado Gourmet), com o número fiscal espanhol (NIF) 77823340-B e domicílio em C/ Don Juan 63. Pode contactar-nos em contacto@regaladogourmet.com e pelo telefone +34 671 474 116."
+   },
+   {
+    "tipo": "p",
+    "texto": "Podem comprar tanto particulares como profissionais. Os pontos 7 e 8 indicam direitos que a lei reconhece aos consumidores, ou seja, a quem compra para fins alheios à sua atividade profissional."
    },
    {
     "tipo": "h2",
-    "texto": "2. Utilização do Sítio Web"
+    "texto": "2. Produtos"
    },
    {
     "tipo": "p",
-    "texto": "Ao aceder a este sítio web, presumimos que aceita estes termos e condições na sua totalidade. Não continue a utilizar o sítio web da González-Regalado Gourmet se não aceitar todos os termos e condições estabelecidos nesta página."
+    "texto": "Só podem ser encomendados os produtos que mostram preço e têm unidades disponíveis. As fotografias são indicativas e o produto pode apresentar pequenas diferenças. Se tiver alguma alergia ou intolerância, pergunte-nos antes de comprar e verifique sempre o rótulo do produto."
+   },
+   {
+    "tipo": "p",
+    "texto": "Não vendemos bebidas alcoólicas a menores de 18 anos. Ao encomendá-las, declara que é maior de idade."
    },
    {
     "tipo": "h2",
-    "texto": "3. Propriedade Intelectual"
+    "texto": "3. Preços e Custos de Envio"
    },
    {
     "tipo": "p",
-    "texto": "Todo o conteúdo incluído neste sítio web, tal como textos, gráficos, logótipos e imagens, bem como a sua compilação, é propriedade da González-Regalado Gourmet ou dos seus fornecedores de conteúdos e está protegido pelas leis de propriedade intelectual espanholas e internacionais."
+    "texto": "Os preços são apresentados em euros e com o IVA incluído. O envio custa 5,50 € e é grátis quando os produtos da encomenda ultrapassam os 50 €, IVA incluído. O carrinho mostra o total, com o envio, antes de enviar a encomenda."
+   },
+   {
+    "tipo": "p",
+    "texto": "Os preços podem mudar, mas a cada encomenda aplicam-se os que eram apresentados no momento em que foi enviada. Se detetarmos um erro evidente num preço, avisaremos antes de confirmar a encomenda e decidirá se quer avançar."
    },
    {
     "tipo": "h2",
-    "texto": "4. Produtos e Serviços"
+    "texto": "4. Como Fazer uma Encomenda"
+   },
+   {
+    "tipo": "li",
+    "texto": "Adicione os produtos ao carrinho e verifique as quantidades e o total."
+   },
+   {
+    "tipo": "li",
+    "texto": "Preencha os seus dados de contacto e de entrega. Pode corrigi-los até ao momento de enviar a encomenda."
+   },
+   {
+    "tipo": "li",
+    "texto": "Envie o pedido. Verá no ecrã o número da encomenda e receberá um resumo por e-mail."
+   },
+   {
+    "tipo": "li",
+    "texto": "Escreveremos para confirmar a disponibilidade, o total, a forma de pagamento e o prazo de entrega."
    },
    {
     "tipo": "p",
-    "texto": "Os nossos produtos estão sujeitos a disponibilidade e podem ser modificados ou descontinuados sem aviso prévio. As imagens dos produtos são representativas e podem diferir ligeiramente do produto real."
+    "texto": "O envio do pedido não o obriga a pagar. O contrato é celebrado quando aceita a nossa confirmação ou efetua o pagamento. Até lá, pode anular o pedido sem qualquer custo, e nós podemos recusá-lo se não nos for possível satisfazê-lo."
+   },
+   {
+    "tipo": "p",
+    "texto": "Guardamos os dados de cada encomenda e pode pedir-nos uma cópia. A encomenda pode ser feita em qualquer um dos idiomas do sítio."
    },
    {
     "tipo": "h2",
-    "texto": "5. Preços e Pagamentos"
+    "texto": "5. Pagamento"
    },
    {
     "tipo": "p",
-    "texto": "Todos os preços estão sujeitos a alterações sem aviso prévio. Reservamo-nos o direito de modificar ou descontinuar qualquer produto sem aviso prévio."
+    "texto": "No sítio não é cobrado nada ao fazer a encomenda. Indicaremos as formas de pagamento disponíveis ao confirmá-la, antes de ficar obrigado a pagar."
    },
    {
     "tipo": "h2",
-    "texto": "6. Responsabilidade"
+    "texto": "6. Entrega"
    },
    {
     "tipo": "p",
-    "texto": "A González-Regalado Gourmet não será responsável por quaisquer danos diretos, indiretos, incidentais, especiais ou consequentes resultantes da utilização ou da impossibilidade de utilizar os nossos produtos ou serviços."
+    "texto": "Por agora só entregamos em Espanha continental. Não enviamos para as Baleares, as Canárias, Ceuta nem Melilha."
+   },
+   {
+    "tipo": "p",
+    "texto": "Entregaremos a encomenda no prazo indicado na confirmação e, no máximo, em 30 dias de calendário a contar da celebração do contrato. Se não o fizermos, pode conceder-nos um prazo adicional adequado e, se também não o cumprirmos, resolver o contrato e recuperar o que tiver pago."
+   },
+   {
+    "tipo": "p",
+    "texto": "O risco de perda ou deterioração passa para si quando recebe os produtos, ou quando os recebe a pessoa que tiver indicado. Se a encomenda chegar danificada ou incompleta, avise-nos o mais depressa possível e, se puder, envie-nos fotografias. Avisar mais tarde não o faz perder os seus direitos."
    },
    {
     "tipo": "h2",
-    "texto": "7. Modificações"
+    "texto": "7. Direito de Livre Resolução"
    },
    {
     "tipo": "p",
-    "texto": "Reservamo-nos o direito de rever estes termos a qualquer momento. Ao utilizar este sítio web, aceita ficar vinculado à versão em vigor destes termos e condições."
+    "texto": "Se comprar como consumidor, pode resolver livremente o contrato no prazo de 14 dias de calendário, sem indicar o motivo. O prazo conta-se a partir do dia em que recebeu os produtos, ou em que os recebeu uma pessoa por si indicada que não seja o transportador; se chegarem em separado, a partir da receção do último."
+   },
+   {
+    "tipo": "p",
+    "texto": "Para exercer este direito, comunique-nos a sua decisão através de uma declaração inequívoca, por e-mail ou por carta, para os contactos do ponto 1. Pode utilizar o modelo que figura mais abaixo, mas não é obrigatório. Basta enviá-la antes de terminar o prazo."
+   },
+   {
+    "tipo": "p",
+    "texto": "Devolveremos tudo o que tiver pago, incluindo os custos de envio normal, sem demora injustificada e, no máximo, em 14 dias de calendário a contar da comunicação da sua decisão. Utilizaremos o mesmo meio de pagamento, salvo indicação sua em contrário, e o reembolso não terá qualquer custo para si. Podemos reter o reembolso até recebermos os produtos ou uma prova de que os devolveu, consoante o que ocorrer primeiro."
+   },
+   {
+    "tipo": "p",
+    "texto": "Deve devolver os produtos, no máximo, em 14 dias de calendário a contar da comunicação da sua decisão. O custo direto da devolução fica a seu cargo. Só responde pela perda de valor causada por uma manipulação que exceda o necessário para verificar a natureza e as características dos produtos."
+   },
+   {
+    "tipo": "p",
+    "texto": "Nos termos do artigo 103.º da Lei Geral espanhola para a Defesa dos Consumidores e Utilizadores, não há direito de livre resolução no caso de:"
+   },
+   {
+    "tipo": "li",
+    "texto": "Produtos suscetíveis de se deteriorarem ou de ficarem rapidamente fora de prazo."
+   },
+   {
+    "tipo": "li",
+    "texto": "Produtos selados que não possam ser devolvidos por motivos de proteção da saúde ou de higiene e que tenham sido abertos após a entrega."
+   },
+   {
+    "tipo": "p",
+    "texto": "Estas exceções não afetam os seus direitos se um produto chegar em mau estado ou não for o que encomendou."
+   },
+   {
+    "tipo": "h3",
+    "texto": "Modelo de Formulário de Livre Resolução"
+   },
+   {
+    "tipo": "p",
+    "texto": "Preencha e envie este formulário apenas se quiser resolver o contrato."
+   },
+   {
+    "tipo": "li",
+    "texto": "Para Eduardo González-Regalado Batllés, C/ Don Juan 63, contacto@regaladogourmet.com:"
+   },
+   {
+    "tipo": "li",
+    "texto": "Pela presente comunico que resolvo o meu contrato de compra e venda dos seguintes produtos:"
+   },
+   {
+    "tipo": "li",
+    "texto": "Número da encomenda, e data em que a fiz ou a recebi:"
+   },
+   {
+    "tipo": "li",
+    "texto": "Nome do consumidor:"
+   },
+   {
+    "tipo": "li",
+    "texto": "Morada do consumidor:"
+   },
+   {
+    "tipo": "li",
+    "texto": "Assinatura do consumidor (só no caso de o formulário ser entregue em papel):"
+   },
+   {
+    "tipo": "li",
+    "texto": "Data:"
    },
    {
     "tipo": "h2",
-    "texto": "8. Lei Aplicável"
+    "texto": "8. Garantia Legal"
    },
    {
     "tipo": "p",
-    "texto": "Estes termos regem-se e interpretam-se de acordo com as leis de Espanha, submetendo-se o utilizador irrevogavelmente à jurisdição exclusiva dos tribunais desse país."
+    "texto": "Os produtos têm a garantia legal de conformidade. Respondemos perante o consumidor pelas faltas de conformidade que existam no momento da entrega e se manifestem nos três anos seguintes."
+   },
+   {
+    "tipo": "p",
+    "texto": "Se um produto chegar em mau estado ou não corresponder ao que encomendou, tem direito a que o resolvamos sem custos, normalmente substituindo-o, e, nos casos previstos na lei, a uma redução do preço ou a resolver o contrato e recuperar o seu dinheiro."
    },
    {
     "tipo": "h2",
-    "texto": "9. Contacto"
+    "texto": "9. Reclamações"
    },
    {
     "tipo": "p",
-    "texto": "Se tiver alguma questão sobre estes Termos e Condições, pode contactar-nos em: contacto@regaladogourmet.com"
+    "texto": "Pode apresentar uma reclamação por e-mail, por telefone ou por carta, com os contactos do ponto 1. Responderemos o mais depressa possível e, em qualquer caso, no prazo máximo de 15 dias. Pode também recorrer aos serviços de defesa do consumidor do seu município ou região."
+   },
+   {
+    "tipo": "h2",
+    "texto": "10. Responsabilidade"
+   },
+   {
+    "tipo": "p",
+    "texto": "Nada do disposto nestas condições limita os direitos que a lei reconhece aos consumidores nem a responsabilidade que legalmente nos cabe. Não respondemos por incumprimentos devidos a causas de força maior."
+   },
+   {
+    "tipo": "h2",
+    "texto": "11. Propriedade Intelectual"
+   },
+   {
+    "tipo": "p",
+    "texto": "Os textos, gráficos, logótipos, imagens e demais conteúdos do sítio pertencem ao seu titular ou são utilizados com autorização, e estão protegidos pelas leis de propriedade intelectual. O Aviso Legal regula a sua utilização."
+   },
+   {
+    "tipo": "h2",
+    "texto": "12. Dados Pessoais"
+   },
+   {
+    "tipo": "p",
+    "texto": "A Política de Privacidade explica como tratamos os dados da sua encomenda."
+   },
+   {
+    "tipo": "a",
+    "texto": "Política de Privacidade",
+    "href": "/pt/privacy/"
+   },
+   {
+    "tipo": "h2",
+    "texto": "13. Alterações a Estas Condições"
+   },
+   {
+    "tipo": "p",
+    "texto": "Podemos atualizar estas condições. A cada encomenda aplica-se a versão publicada no momento em que foi enviada."
+   },
+   {
+    "tipo": "h2",
+    "texto": "14. Lei Aplicável e Tribunais"
+   },
+   {
+    "tipo": "p",
+    "texto": "Estas condições regem-se pela lei espanhola. Se for consumidor, mantém a proteção que lhe conferem as normas imperativas do país onde reside, e os litígios serão resolvidos pelos tribunais competentes segundo a lei, incluindo os do seu domicílio."
+   },
+   {
+    "tipo": "p",
+    "texto": "Última atualização: 1 de janeiro de 2027."
    }
   ]
  },
@@ -224,6 +381,10 @@
     "texto": "As estatísticas de visitas do Vercel Web Analytics, que são agregadas, não identificam os visitantes e não utilizam cookies."
    },
    {
+    "tipo": "p",
+    "texto": "Os dados da encomenda que não estão assinalados como opcionais são necessários para a tratar. Sem eles não podemos satisfazê-la."
+   },
+   {
     "tipo": "h2",
     "texto": "3. Finalidade e Base Jurídica"
    },
@@ -233,7 +394,7 @@
    },
    {
     "tipo": "li",
-    "texto": "Responder às suas questões e gerir a relação comercial com clientes profissionais. Base jurídica: diligências pré-contratuais ou execução de um contrato e, na sua falta, interesse legítimo (art. 6.º, n.º 1, alíneas b) e f), do RGPD)."
+    "texto": "Responder às suas questões e gerir a relação comercial com os clientes, tanto particulares como profissionais. Base jurídica: diligências pré-contratuais ou execução de um contrato e, na sua falta, interesse legítimo (art. 6.º, n.º 1, alíneas b) e f), do RGPD)."
    },
    {
     "tipo": "li",
@@ -257,7 +418,7 @@
    },
    {
     "tipo": "p",
-    "texto": "As encomendas são guardadas na Supabase, fornecedora da base de dados, em servidores situados na União Europeia (Paris). A morada de entrega e os dados de contacto são comunicados à transportadora para entregar a encomenda."
+    "texto": "As encomendas são guardadas na Supabase, fornecedora da base de dados, em servidores situados na União Europeia (Paris). A morada de entrega e os dados de contacto são comunicados à transportadora para entregar a encomenda. Os avisos e resumos das encomendas são enviados através do nosso fornecedor de correio eletrónico."
    },
    {
     "tipo": "p",
@@ -269,7 +430,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Os dados das questões e da relação comercial são conservados enquanto durar a relação e, depois, durante os prazos de prescrição das responsabilidades legais. Os registos técnicos são conservados de acordo com a política do fornecedor de alojamento."
+    "texto": "Os dados das questões e da relação comercial são conservados enquanto durar a relação e, depois, durante os prazos de prescrição das responsabilidades legais. Os registos técnicos são conservados de acordo com a política do fornecedor de alojamento. Os dados das encomendas são conservados durante os prazos exigidos pelas obrigações fiscais e contabilísticas e enquanto puderem ser apresentadas reclamações."
    },
    {
     "tipo": "h2",
@@ -301,7 +462,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Última atualização: 2 de dezembro de 2026."
+    "texto": "Última atualização: 1 de janeiro de 2027."
    }
   ]
  },
@@ -354,7 +515,12 @@
    },
    {
     "tipo": "p",
-    "texto": "O sítio apresenta a seleção de produtos da González-Regalado Gourmet e destina-se a clientes profissionais (distribuição, retalho de viagem, restauração e hotelaria e outros operadores do setor alimentar). Permite pedir encomendas a partir do carrinho, que ficam pendentes de confirmação."
+    "texto": "O sítio apresenta a seleção de produtos da González-Regalado Gourmet e permite pedir encomendas a partir do carrinho, tanto a particulares como a profissionais. As encomendas ficam pendentes de confirmação e regem-se pelos Termos e Condições."
+   },
+   {
+    "tipo": "a",
+    "texto": "Termos e Condições",
+    "href": "/pt/terms/"
    },
    {
     "tipo": "h2",
@@ -362,7 +528,7 @@
    },
    {
     "tipo": "p",
-    "texto": "A informação sobre os produtos (descrições, formatos e fotografias) tem caráter meramente informativo e não constitui uma oferta vinculativa. Os preços, as condições comerciais e a disponibilidade são confirmados por escrito em cada encomenda. As fotografias são ilustrativas e o produto final pode apresentar diferenças."
+    "texto": "As descrições e fotografias dos produtos têm caráter informativo. As fotografias são ilustrativas e o produto pode apresentar pequenas diferenças. Os preços são apresentados com o IVA incluído. A compra, a entrega, as devoluções e a garantia são reguladas pelos Termos e Condições."
    },
    {
     "tipo": "h2",
@@ -406,7 +572,7 @@
    },
    {
     "tipo": "p",
-    "texto": "O titular procura que a informação do sítio seja exata e esteja atualizada, mas não garante a ausência de erros nem a disponibilidade contínua do serviço, e não responde pelos danos resultantes de interrupções, falhas técnicas ou utilização indevida dos conteúdos."
+    "texto": "O titular procura que a informação do sítio seja exata e esteja atualizada, mas não garante a ausência de erros nem a disponibilidade contínua do serviço, e não responde pelos danos resultantes de interrupções, falhas técnicas ou utilização indevida dos conteúdos. Nada do anterior limita os direitos que a lei reconhece aos consumidores."
    },
    {
     "tipo": "p",
@@ -439,7 +605,7 @@
    },
    {
     "tipo": "p",
-    "texto": "O presente Aviso Legal rege-se pela legislação espanhola."
+    "texto": "O presente Aviso Legal rege-se pela legislação espanhola, sem prejuízo da proteção que a lei reconhece aos consumidores."
    },
    {
     "tipo": "h2",

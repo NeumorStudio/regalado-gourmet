@@ -3448,6 +3448,7 @@
   {
    "slug": "dop-cana-lomo",
    "categoria": "embutidos-ibericos",
+   "agotado": true,
    "subcategoria": "lomo",
    "foto": "/productos/dop-cana-lomo.jpg",
    "antetitulo": {
@@ -3489,6 +3490,7 @@
   {
    "slug": "dop-chorizo",
    "categoria": "embutidos-ibericos",
+   "agotado": true,
    "foto": "/productos/dop-chorizo.jpg",
    "antetitulo": {
     "es": "Loncheado",
@@ -3530,6 +3532,7 @@
   {
    "slug": "dop-salchichon",
    "categoria": "embutidos-ibericos",
+   "agotado": true,
    "foto": "/productos/dop-salchichon.jpg",
    "antetitulo": {
     "es": "Loncheado",

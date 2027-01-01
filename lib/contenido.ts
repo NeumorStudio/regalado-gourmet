@@ -115,6 +115,9 @@ export type Grupo = {
    *  cliente confirme que tiene permiso para comercializarlos; el día que
    *  llegue se quita esta línea y vuelven, con su ficha intacta. */
   oculto?: boolean;
+  /** Se va a vender online pero aún no tiene precio: «Sin stock» en vez de
+   *  «No disponible online». Cuando entra en la base manda su stock. */
+  agotado?: boolean;
   /** En qué formatos se sirve. No es la unidad de venta —"caja de 24" es
    *  tarifa y no se publica—: es el tamaño de la pieza, que para el queso y
    *  el embutido es lo primero que el comprador quiere ver.
@@ -255,6 +258,7 @@ export type Ficha = {
   foto: string;
   formatos: { forma: Formato["forma"]; valores: { id: string; texto: string }[] }[];
   venta?: { id: string; texto: string; info?: InfoProducto }[];
+  agotado?: boolean;
   info?: InfoProducto;
 };
 
@@ -276,6 +280,7 @@ function aFicha(g: Grupo, fotoRespaldo: string, lang: Idioma): Ficha {
     caracter: enIdioma(g.caracter, lang),
     // si la ficha no fija foto se queda con la de su primera fila
     foto: g.foto || fotoRespaldo,
+    agotado: g.agotado,
     info: g.etiqueta && infoProducto(g.etiqueta, lang),
     venta: g.venta?.map(({ id, texto, etiqueta }) => ({
       id,

@@ -124,7 +124,7 @@ function Rejilla({ fichas, lang }: { fichas: Ficha[]; lang: Idioma }) {
             <p className="mt-1 font-sans text-xs text-tinta-3">{f.caracter}</p>
           )}
 
-          <Agregar clave={f.clave}>
+          <Agregar clave={f.clave} agotado={f.agotado}>
             {f.formatos.length > 0 && <Formatos formatos={f.formatos} lang={lang} />}
           </Agregar>
         </li>

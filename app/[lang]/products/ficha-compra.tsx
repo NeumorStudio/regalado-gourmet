@@ -5,28 +5,26 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { Idioma } from "@/lib/contenido";
 
-import { calcularTarifa, tarifas, minimoMayor, minimoExportacion, type Articulo, type Linea } from "@/lib/ventas";
+import { tarifas, euros, type Articulo, type Linea } from "@/lib/ventas";
+import { DatosProducto } from "./datos-producto";
 
 type Props = {
   articulo: Articulo;
   lang: Idioma;
   cerrar: string;
   salir: () => void;
+  formato: string;
   incluir: (linea: Linea) => void;
 };
 
-export function FichaCompra({ articulo, lang, cerrar, salir, incluir }: Props) {
+export function FichaCompra({ articulo, lang, cerrar, formato, salir, incluir }: Props) {
   const dialogo = useRef<HTMLDialogElement>(null);
-  const [seleccion, seleccionar] = useState(() => articulo.opciones.map((o) => o.valores[0].id));
-  const [exportacion, exportar] = useState(false);
+  const [variante, elegirVariante] = useState(() => articulo.venta.find((v) => v.stock > 0)!.id);
   const [valor, cambiar] = useState("1");
   const t = tarifas[lang];
-  const euros = new Intl.NumberFormat(lang, { style: "currency", currency: "EUR" });
-  const precio = (centimos: number) => euros.format(centimos / 100);
-  const minimo = exportacion ? minimoExportacion : 1;
+  const { precio, stock } = articulo.venta.find((v) => v.id === variante)!;
   const cantidad = Number(valor);
-  const { base, tramos, activo } = calcularTarifa(lang, { clave: articulo.clave, seleccion, cantidad, exportacion });
-  const valida = Number.isSafeInteger(cantidad) && Number.isSafeInteger(cantidad * base) && cantidad >= minimo;
+  const valida = Number.isSafeInteger(cantidad) && cantidad >= 1 && cantidad <= stock;
 
   useEffect(() => {
     const ficha = dialogo.current!;
@@ -37,13 +35,6 @@ export function FichaCompra({ articulo, lang, cerrar, salir, incluir }: Props) {
     }
     ficha.showModal();
   }, [articulo.foto]);
-
-  function elegir(i: number) {
-    exportar(i === 2);
-    if (i !== activo || !valida) {
-      cambiar(String(i === 2 ? Math.max(minimoExportacion, valida ? cantidad : 0) : i === 1 ? minimoMayor : 1));
-    }
-  }
 
   return (
     <dialog ref={dialogo} aria-labelledby="nombre-producto" onClose={salir}
@@ -64,56 +55,55 @@ export function FichaCompra({ articulo, lang, cerrar, salir, incluir }: Props) {
             <h2 id="nombre-producto" className="mt-1 text-[1.65rem] leading-[1.05] md:text-4xl">{articulo.titulo}</h2>
             {articulo.caracter && <p className="mt-1 font-sans text-sm text-tinta-2">{articulo.caracter}</p>}
           </header>
-          {articulo.opciones.map(({ etiqueta, valores }, i) => (
-            <fieldset key={etiqueta} className={`${estilos.opciones} mt-5 min-w-0`}>
-              <legend className="etiqueta mb-2">{etiqueta}</legend>
+          {articulo.venta.some((v) => v.texto) && (
+            <fieldset className={`${estilos.opciones} mt-5 min-w-0`}>
+              <legend className="etiqueta mb-2">{formato}</legend>
               <div className="flex flex-wrap gap-2">
-                {valores.map((v) => (
-                  <label key={v.id} className="grid min-h-10 flex-1 cursor-pointer place-items-center rounded-xs border border-linea px-2 text-center text-sm hover:border-oro-tinta has-checked:border-oro-tinta has-checked:bg-crema has-checked:text-oro-tinta has-focus-visible:outline-2">
-                    <input type="radio" name={etiqueta} className="sr-only" checked={seleccion[i] === v.id}
-                      onChange={() => seleccionar(seleccion.map((id, j) => i === j ? v.id : id))} />
+                {articulo.venta.map((v) => (
+                  <label key={v.id} className="grid min-h-10 flex-1 cursor-pointer place-items-center rounded-xs border border-linea px-2 text-center text-sm hover:border-oro-tinta has-checked:border-oro-tinta has-checked:bg-crema has-checked:text-oro-tinta has-disabled:cursor-default has-disabled:opacity-40 has-focus-visible:outline-2">
+                    <input type="radio" name="variante" className="sr-only" checked={variante === v.id} disabled={v.stock < 1}
+                      onChange={() => { elegirVariante(v.id); cambiar("1"); }} />
                     {v.texto}
                   </label>
                 ))}
               </div>
             </fieldset>
-          ))}
-          <fieldset className={`${estilos.tarifas} mt-5 min-w-0 border-b border-linea`}>
-            <legend className="etiqueta mb-2">{t.precio}</legend>
-            {tramos.map((tramo, i) => (
-              <label key={tramo.nombre} className="flex min-h-12 cursor-pointer items-center gap-2 border-b border-linea px-2 py-2 font-sans text-xs last:border-0 hover:bg-crema has-checked:bg-crema has-focus-visible:outline-2 md:text-sm">
-                <input type="radio" name="tarifa" checked={activo === i} onChange={() => elegir(i)} className="shrink-0 accent-oro-tinta" />
-                <span className="flex-1">{tramo.nombre}</span>
-                <span className="text-xs whitespace-nowrap text-tinta-2">{tramo.rango} {t.unidad}</span>
-                <span className="min-w-[4.5rem] text-right font-display text-base whitespace-nowrap">{precio(tramo.importe)}</span>
-              </label>
-            ))}
-          </fieldset>
+          )}
+          <div className={`${estilos.tarifas} mt-5 flex items-baseline justify-between gap-2 border-b border-linea pb-3`}>
+            <span className="etiqueta">{t.precio}</span>
+            <span className="font-display text-2xl tabular-nums">{euros(lang, precio)}</span>
+          </div>
           <p className={`${estilos.nota} mt-2 font-sans text-xs text-oro-tinta`}>{t.aviso}</p>
           <div className={`${estilos.cantidad} mt-5 flex flex-wrap items-center justify-between gap-2`}>
             <div className="flex items-center border border-linea font-sans text-sm">
-              <button type="button" className="size-11 cursor-pointer disabled:opacity-30" disabled={!valida || cantidad <= minimo}
+              <button type="button" className="size-11 cursor-pointer disabled:opacity-30" disabled={!valida || cantidad <= 1}
                 onClick={() => cambiar(String(cantidad - 1))}>−</button>
-              <input aria-label={t.cantidad} type="number" inputMode="numeric" min={minimo} aria-invalid={!valida}
+              <input aria-label={t.cantidad} type="number" inputMode="numeric" min={1} max={stock} aria-invalid={!valida}
                 className="w-16 text-center [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
                 value={valor} onChange={(e) => cambiar(e.target.value)}
                 />
-              <button type="button" className="size-11 cursor-pointer disabled:opacity-30" disabled={!Number.isSafeInteger((cantidad + 1) * base)}
-                onClick={() => cambiar(String(valida ? cantidad + 1 : minimo))}>+</button>
+              <button type="button" className="size-11 cursor-pointer disabled:opacity-30" disabled={cantidad >= stock}
+                onClick={() => cambiar(String(valida ? cantidad + 1 : 1))}>+</button>
             </div>
             <output className="ml-auto text-right text-xl tabular-nums md:text-2xl">
               <span className="block font-sans text-xs text-tinta-2">{t.total}</span>
-              {valida ? precio(tramos[activo].importe * cantidad) : "—"}
+              {valida ? euros(lang, precio * cantidad) : "—"}
             </output>
           </div>
           <button type="button" disabled={!valida}
             onClick={() => {
               dialogo.current?.close();
-              incluir({ clave: articulo.clave, seleccion, cantidad, exportacion });
+              incluir({ clave: articulo.clave, variante, cantidad });
             }}
             className={`${estilos.comprar} placa placa-oro mt-4 min-h-13 w-full cursor-pointer bg-negro px-2 font-sans text-xs font-semibold tracking-[0.12em] text-crema uppercase hover:bg-tinta-2 disabled:opacity-50`}>
             {t.agregar}
           </button>
+          {articulo.info && (
+            <details className="mt-3 border-t border-linea">
+              <summary className="etiqueta min-h-11 cursor-pointer py-3">{articulo.info.titulo}</summary>
+              <DatosProducto info={articulo.info} />
+            </details>
+          )}
         </div>
       </div>
     </dialog>

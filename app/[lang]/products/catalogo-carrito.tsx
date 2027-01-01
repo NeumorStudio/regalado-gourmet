@@ -7,20 +7,11 @@ export default function CatalogoCarrito({ children, lang }: { children: React.Re
   const articulos = CATEGORIAS.filter((c) => !c.galeria?.length)
     .flatMap((c) => bloquesDe(c, lang))
     .flatMap((b) => [...b.sueltas, ...fichasDe(b.productos, lang)])
-    .map((f) => ({
-      clave: f.clave,
-      titulo: f.titulo,
-      antetitulo: f.antetitulo,
-      caracter: f.caracter,
-      foto: f.foto,
-      opciones: f.formatos.map(({ forma, valores }) => ({
-        etiqueta: t[forma || "formatos"],
-        valores,
-      })),
-    }));
+    .flatMap(({ clave, titulo, antetitulo, caracter, foto, venta, info }) =>
+      venta ? [{ clave, titulo, antetitulo, caracter, foto, venta, info }] : []);
 
   return (
-    <Carrito lang={lang} articulos={articulos} cerrar={t.cerrar}>
+    <Carrito lang={lang} articulos={articulos} cerrar={t.cerrar} formato={t.formatos}>
       {children}
     </Carrito>
   );

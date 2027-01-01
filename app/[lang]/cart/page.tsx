@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { CONTACTO, esIdioma, T } from "@/lib/contenido";
+import { CONTACTO, esIdioma } from "@/lib/contenido";
 import { textosCarrito } from "@/lib/ventas";
 import Resumen from "./resumen";
 
@@ -18,5 +18,5 @@ export async function generateMetadata({ params }: Props) {
 export default async function PaginaCarrito({ params }: Props) {
   const { lang } = await params;
   if (!esIdioma(lang)) notFound();
-  return <Resumen email={CONTACTO.email} solicitar={T[lang].solicitarPrecio} />;
+  return <Resumen email={CONTACTO.email} />;
 }

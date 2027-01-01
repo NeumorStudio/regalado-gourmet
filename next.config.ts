@@ -8,6 +8,13 @@ const nextConfig: NextConfig = {
    */
   trailingSlash: true,
 
+  // La sección de ibéricos y serrano se retiró; su URL lleva a la de jamones.
+  redirects: async () => [{
+    source: "/:lang/products/jamones-ibericos-serrano/",
+    destination: "/:lang/products/jamones-ibericos-dop/",
+    permanent: false,
+  }],
+
   images: {
     // Sin tocar imageSizes/deviceSizes: recortarlos hace que Next pida anchos
     // que ya no existen y el optimizador responde 400 (imágenes rotas).

@@ -33,6 +33,8 @@ la raíz.
 | Textos de una página | `content/{idioma}.json` |
 | Productos y categorías | `content/catalogo.json` |
 | Juntar variantes de un producto | `grupos` en `content/catalogo.json` |
+| Datos de etiqueta (ingredientes, nutrición…) | `etiqueta` de cada grupo |
+| Precio y stock de venta online | `venta` de cada grupo (céntimos; sin `venta` no se vende) |
 | Ferias y eventos | `content/ferias.json` |
 | Entrevistas y prensa | `content/publicaciones.json` |
 | Etiquetas de interfaz, contacto, idiomas | `lib/contenido.ts` |

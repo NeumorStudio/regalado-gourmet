@@ -1,3 +1,4 @@
+import { infoProducto, type Etiqueta, type InfoProducto } from "./etiqueta";
 import es from "@/content/es.json";
 import en from "@/content/en.json";
 import nb from "@/content/nb.json";
@@ -97,7 +98,12 @@ export function enIdioma(m: Multi, lang: Idioma): string {
  * producto (D.O. Baena, ecológico, 50 % raza ibérica). Ni pesos, ni cajas, ni
  * materiales de envase: eso es logística.
  */
+/** Lo que se vende online. `precio` en céntimos; `stock` 0 muestra el precio
+ *  pero no deja comprar. Una ficha sin `venta` es solo catálogo. */
+export type Venta = { id: string; texto: string | Multi; precio: number; stock: number };
 export type Grupo = {
+  venta?: Venta[];
+  etiqueta?: Etiqueta;
   slug: string;
   categoria: string;
   foto: string;
@@ -132,6 +138,8 @@ export type Categoria = {
   slug: string;
   nombre: Record<Idioma, string>;
   total: number;
+  /** Fuera de la web, pero sin borrar. */
+  oculta?: boolean;
   subcategorias?: Subcategoria[];
   /** Una categoría sin tarifa que aun así tiene algo que enseñar. En vez de la
    *  rejilla de fichas pinta estas fotos y el texto de `intro`: es el caso de
@@ -142,9 +150,11 @@ export type Categoria = {
   intro?: Record<Idioma, string>;
 };
 
-export const CATEGORIAS = catalogo.categorias as Categoria[];
-export const PRODUCTOS = catalogo.productos as Producto[];
+export const CATEGORIAS = (catalogo.categorias as Categoria[]).filter((c) => !c.oculta);
 export const GRUPOS = catalogo.grupos as Grupo[];
+export const PRODUCTOS = (catalogo.productos as Producto[]).filter(
+  (p) => !GRUPOS.some((g) => g.slug === p.grupo && g.oculto),
+);
 
 /**
  * ¿Tiene esta categoría algo que enseñar? Tres formas de tenerlo: filas de
@@ -243,6 +253,8 @@ export type Ficha = {
   caracter: string;
   foto: string;
   formatos: { forma: Formato["forma"]; valores: { id: string; texto: string }[] }[];
+  venta?: { id: string; texto: string; precio: number; stock: number }[];
+  info?: InfoProducto;
 };
 
 /**
@@ -263,6 +275,11 @@ function aFicha(g: Grupo, fotoRespaldo: string, lang: Idioma): Ficha {
     caracter: enIdioma(g.caracter, lang),
     // si la ficha no fija foto se queda con la de su primera fila
     foto: g.foto || fotoRespaldo,
+    info: g.etiqueta && infoProducto(g.etiqueta, lang),
+    venta: g.venta?.map((v) => ({
+      ...v,
+      texto: typeof v.texto === "string" ? v.texto : enIdioma(v.texto, lang),
+    })),
     formatos: (g.formatos ?? []).map((f) => ({
       forma: f.forma,
       // Mantener la selección al cambiar de idioma o reordenar formatos.

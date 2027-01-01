@@ -16,13 +16,13 @@
   {
    "slug": "jamones-ibericos-dop",
    "nombre": {
-    "es": "Jamones Ibéricos D.O.P.",
-    "en": "D.O.P. Iberian hams",
-    "nb": "Iberisk skinke D.O.P.",
-    "fr": "Jambons ibériques A.O.P.",
-    "pt": "Presuntos ibéricos D.O.P.",
-    "it": "Prosciutti iberici D.O.P.",
-    "de": "Iberischer Schinken g.U."
+    "es": "Jamones Ibéricos D.O. Los Pedroches",
+    "en": "Iberian hams D.O. Los Pedroches",
+    "nb": "Iberisk skinke D.O. Los Pedroches",
+    "fr": "Jambons ibériques D.O. Los Pedroches",
+    "pt": "Presuntos ibéricos D.O. Los Pedroches",
+    "it": "Prosciutti iberici D.O. Los Pedroches",
+    "de": "Iberischer Schinken D.O. Los Pedroches"
    },
    "total": 0
   },
@@ -37,7 +37,8 @@
     "it": "Prosciutti iberici e Serrano",
     "de": "Iberischer Schinken und Serrano"
    },
-   "total": 8
+   "total": 8,
+   "oculta": true
   },
   {
    "slug": "embutidos-ibericos",
@@ -1313,6 +1314,28 @@
       "150 g"
      ]
     }
+   ],
+   "venta": [
+    {
+     "id": "gran-reserva",
+     "texto": "Gran Reserva · 230 g",
+     "precio": 1295,
+     "stock": 16
+    },
+    {
+     "id": "curado",
+     "texto": {
+      "es": "Curado · 240 g",
+      "en": "Cured · 240 g",
+      "nb": "Modnet · 240 g",
+      "fr": "Affiné · 240 g",
+      "pt": "Curado · 240 g",
+      "it": "Stagionato · 240 g",
+      "de": "Gereift · 240 g"
+     },
+     "precio": 800,
+     "stock": 11
+    }
    ]
   },
   {
@@ -1418,7 +1441,8 @@
       "80 g"
      ]
     }
-   ]
+   ],
+   "oculto": true
   },
   {
    "slug": "tapas-cebo",
@@ -1458,7 +1482,8 @@
       "90 g"
      ]
     }
-   ]
+   ],
+   "oculto": true
   },
   {
    "slug": "lonch-sost-jamon",
@@ -1498,7 +1523,8 @@
       "100 g"
      ]
     }
-   ]
+   ],
+   "oculto": true
   },
   {
    "slug": "lonch-sost-paleta",
@@ -1538,7 +1564,8 @@
       "100 g"
      ]
     }
-   ]
+   ],
+   "oculto": true
   },
   {
    "slug": "lonch-jamon-cebo",
@@ -1579,7 +1606,8 @@
       "200 g"
      ]
     }
-   ]
+   ],
+   "oculto": true
   },
   {
    "slug": "lonch-paleta-cebo",
@@ -1620,7 +1648,8 @@
       "200 g"
      ]
     }
-   ]
+   ],
+   "oculto": true
   },
   {
    "slug": "lomo-duroc",
@@ -1636,7 +1665,8 @@
     "it": "Lonza incrocio Duroc",
     "de": "Duroc-Kreuzung Lende"
    },
-   "caracter": ""
+   "caracter": "",
+   "oculto": true
   },
   {
    "slug": "lomo-cebo",
@@ -1660,7 +1690,8 @@
     "pt": "50 % raça ibérica",
     "it": "50% razza iberica",
     "de": "50 % iberische Rasse"
-   }
+   },
+   "oculto": true
   },
   {
    "slug": "chorizo-cular",
@@ -1709,7 +1740,8 @@
       }
      ]
     }
-   ]
+   ],
+   "oculto": true
   },
   {
    "slug": "salchichon-cular",
@@ -1758,7 +1790,8 @@
       }
      ]
     }
-   ]
+   ],
+   "oculto": true
   },
   {
    "slug": "salchichon-velita",
@@ -1782,7 +1815,8 @@
       "200 g"
      ]
     }
-   ]
+   ],
+   "oculto": true
   },
   {
    "slug": "chorizo-velita",
@@ -1806,7 +1840,8 @@
       "200 g"
      ]
     }
-   ]
+   ],
+   "oculto": true
   },
   {
    "slug": "chorizo-bellota",
@@ -1855,7 +1890,8 @@
       }
      ]
     }
-   ]
+   ],
+   "oculto": true
   },
   {
    "slug": "salchichon-bellota",
@@ -1904,7 +1940,8 @@
       }
      ]
     }
-   ]
+   ],
+   "oculto": true
   },
   {
    "slug": "lonch-sost-lomo-duroc",
@@ -1936,7 +1973,8 @@
       "100 g"
      ]
     }
-   ]
+   ],
+   "oculto": true
   },
   {
    "slug": "lonch-sost-lomo-cebo",
@@ -1976,7 +2014,8 @@
       "100 g"
      ]
     }
-   ]
+   ],
+   "oculto": true
   },
   {
    "slug": "lonch-sost-chorizo",
@@ -2016,7 +2055,8 @@
       "100 g"
      ]
     }
-   ]
+   ],
+   "oculto": true
   },
   {
    "slug": "lonch-sost-salchichon",
@@ -2056,7 +2096,8 @@
       "100 g"
      ]
     }
-   ]
+   ],
+   "oculto": true
   },
   {
    "slug": "aove-seleccion",
@@ -2982,22 +3023,86 @@
     "de": "Ganzer Schinken"
    },
    "titulo": {
-    "es": "Jamón ibérico D.O.P.",
-    "en": "Iberian ham D.O.P.",
-    "nb": "Iberisk skinke D.O.P.",
-    "fr": "Jambon ibérique A.O.P.",
-    "pt": "Presunto ibérico D.O.P.",
-    "it": "Prosciutto iberico D.O.P.",
-    "de": "Iberischer Schinken g.U."
+    "es": "Jamón de bellota 100 % ibérico",
+    "en": "100% Iberian acorn-fed ham",
+    "nb": "100 % iberisk eikenøttskinke",
+    "fr": "Jambon de bellota 100 % ibérique",
+    "pt": "Presunto de bolota 100 % ibérico",
+    "it": "Prosciutto di bellota 100 % iberico",
+    "de": "100 % iberischer Eichelschinken"
    },
    "caracter": {
-    "es": "Los Pedroches",
-    "en": "Los Pedroches",
-    "nb": "Los Pedroches",
-    "fr": "Los Pedroches",
-    "pt": "Los Pedroches",
-    "it": "Los Pedroches",
-    "de": "Los Pedroches"
+    "es": "D.O. Los Pedroches",
+    "en": "D.O. Los Pedroches",
+    "nb": "D.O. Los Pedroches",
+    "fr": "D.O. Los Pedroches",
+    "pt": "D.O. Los Pedroches",
+    "it": "D.O. Los Pedroches",
+    "de": "D.O. Los Pedroches"
+   }
+  },
+  {
+   "slug": "dop-jamon-pieza-bellota-50",
+   "categoria": "jamones-ibericos-dop",
+   "foto": "/productos/dop-jamon-pieza.jpg",
+   "antetitulo": {
+    "es": "Pieza entera",
+    "en": "Whole leg",
+    "nb": "Hel skinke",
+    "fr": "Pièce entière",
+    "pt": "Peça inteira",
+    "it": "Pezzo intero",
+    "de": "Ganzer Schinken"
+   },
+   "titulo": {
+    "es": "Jamón de bellota ibérico 50 % raza ibérica",
+    "en": "Acorn-fed Iberian ham, 50% Iberian breed",
+    "nb": "Iberisk eikenøttskinke, 50 % iberisk rase",
+    "fr": "Jambon de bellota ibérique, 50 % race ibérique",
+    "pt": "Presunto de bolota ibérico, 50 % raça ibérica",
+    "it": "Prosciutto di bellota iberico, 50 % razza iberica",
+    "de": "Iberischer Eichelschinken, 50 % iberische Rasse"
+   },
+   "caracter": {
+    "es": "D.O. Los Pedroches",
+    "en": "D.O. Los Pedroches",
+    "nb": "D.O. Los Pedroches",
+    "fr": "D.O. Los Pedroches",
+    "pt": "D.O. Los Pedroches",
+    "it": "D.O. Los Pedroches",
+    "de": "D.O. Los Pedroches"
+   }
+  },
+  {
+   "slug": "dop-jamon-pieza-cebo",
+   "categoria": "jamones-ibericos-dop",
+   "foto": "/productos/dop-jamon-pieza.jpg",
+   "antetitulo": {
+    "es": "Pieza entera",
+    "en": "Whole leg",
+    "nb": "Hel skinke",
+    "fr": "Pièce entière",
+    "pt": "Peça inteira",
+    "it": "Pezzo intero",
+    "de": "Ganzer Schinken"
+   },
+   "titulo": {
+    "es": "Jamón de cebo de campo ibérico 50 % raza ibérica",
+    "en": "Free-range Iberian cebo ham, 50% Iberian breed",
+    "nb": "Iberisk cebo de campo-skinke, 50 % iberisk rase",
+    "fr": "Jambon ibérique cebo de campo, 50 % race ibérique",
+    "pt": "Presunto ibérico de cebo de campo, 50 % raça ibérica",
+    "it": "Prosciutto iberico cebo de campo, 50 % razza iberica",
+    "de": "Iberischer Cebo-de-Campo-Schinken, 50 % iberische Rasse"
+   },
+   "caracter": {
+    "es": "D.O. Los Pedroches",
+    "en": "D.O. Los Pedroches",
+    "nb": "D.O. Los Pedroches",
+    "fr": "D.O. Los Pedroches",
+    "pt": "D.O. Los Pedroches",
+    "it": "D.O. Los Pedroches",
+    "de": "D.O. Los Pedroches"
    }
   },
   {
@@ -3014,22 +3119,22 @@
     "de": "Mit dem Messer geschnitten"
    },
    "titulo": {
-    "es": "Jamón ibérico D.O.P.",
-    "en": "Iberian ham D.O.P.",
-    "nb": "Iberisk skinke D.O.P.",
-    "fr": "Jambon ibérique A.O.P.",
-    "pt": "Presunto ibérico D.O.P.",
-    "it": "Prosciutto iberico D.O.P.",
-    "de": "Iberischer Schinken g.U."
+    "es": "Jamón de bellota 100 % ibérico",
+    "en": "100% Iberian acorn-fed ham",
+    "nb": "100 % iberisk eikenøttskinke",
+    "fr": "Jambon de bellota 100 % ibérique",
+    "pt": "Presunto de bolota 100 % ibérico",
+    "it": "Prosciutto di bellota 100 % iberico",
+    "de": "100 % iberischer Eichelschinken"
    },
    "caracter": {
-    "es": "Los Pedroches",
-    "en": "Los Pedroches",
-    "nb": "Los Pedroches",
-    "fr": "Los Pedroches",
-    "pt": "Los Pedroches",
-    "it": "Los Pedroches",
-    "de": "Los Pedroches"
+    "es": "D.O. Los Pedroches",
+    "en": "D.O. Los Pedroches",
+    "nb": "D.O. Los Pedroches",
+    "fr": "D.O. Los Pedroches",
+    "pt": "D.O. Los Pedroches",
+    "it": "D.O. Los Pedroches",
+    "de": "D.O. Los Pedroches"
    },
    "formatos": [
     {
@@ -3038,7 +3143,240 @@
       "100 g"
      ]
     }
-   ]
+   ],
+   "venta": [
+    {
+     "id": "unidad",
+     "texto": "100 g",
+     "precio": 1450,
+     "stock": 14
+    }
+   ],
+   "etiqueta": {
+    "ingredientes": {
+     "es": "Jamón de bellota 100 % ibérico, azúcar y sal común; conservadores E-250 y E-252, antioxidante E-301 y corrector de acidez E-331.",
+     "en": "100% Iberian acorn-fed ham, sugar and salt; preservatives E-250 and E-252, antioxidant E-301 and acidity regulator E-331.",
+     "nb": "100 % iberisk eikenøttskinke, sukker og salt; konserveringsmidler E-250 og E-252, antioksidant E-301 og surhetsregulerende middel E-331.",
+     "fr": "Jambon de bellota 100 % ibérique, sucre et sel ; conservateurs E-250 et E-252, antioxydant E-301 et correcteur d’acidité E-331.",
+     "pt": "Presunto de bolota 100 % ibérico, açúcar e sal; conservantes E-250 e E-252, antioxidante E-301 e regulador de acidez E-331.",
+     "it": "Prosciutto di bellota 100 % iberico, zucchero e sale; conservanti E-250 ed E-252, antiossidante E-301 e correttore di acidità E-331.",
+     "de": "100 % iberischer Eichelschinken, Zucker und Salz; Konservierungsstoffe E-250 und E-252, Antioxidationsmittel E-301 und Säureregulator E-331."
+    },
+    "neto": "100 g",
+    "conservacion": {
+     "es": "Envasado al vacío. Conservar a ≤7 °C.",
+     "en": "Vacuum packed. Store at ≤7 °C.",
+     "nb": "Vakuumpakket. Oppbevares ved ≤7 °C.",
+     "fr": "Sous vide. À conserver à ≤7 °C.",
+     "pt": "Embalado a vácuo. Conservar a ≤7 °C.",
+     "it": "Confezionato sottovuoto. Conservare a ≤7 °C.",
+     "de": "Vakuumverpackt. Bei ≤7 °C lagern."
+    },
+    "origen": {
+     "es": "España",
+     "en": "Spain",
+     "nb": "Spania",
+     "fr": "Espagne",
+     "pt": "Espanha",
+     "it": "Spagna",
+     "de": "Spanien"
+    },
+    "certificacion": "AIVT (ECI-25-024)",
+    "productor": "Jamón Jarote S.L., Avenida del Matadero, 40, 14440 Villanueva de Córdoba (Córdoba) · ES 10.0019208/CO UE",
+    "nutricion": {
+     "por": "100 g",
+     "kj": "1347",
+     "kcal": "322",
+     "grasas": "22",
+     "saturadas": "9",
+     "hidratos": "1",
+     "azucares": "<0.1",
+     "proteinas": "30",
+     "sal": "2.8"
+    }
+   }
+  },
+  {
+   "slug": "dop-jamon-cuchillo-bellota-50",
+   "categoria": "jamones-ibericos-dop",
+   "foto": "/productos/dop-jamon-cuchillo.jpg",
+   "antetitulo": {
+    "es": "Cortado a cuchillo",
+    "en": "Knife-cut",
+    "nb": "Skåret med kniv",
+    "fr": "Coupé au couteau",
+    "pt": "Cortado à faca",
+    "it": "Tagliato a coltello",
+    "de": "Mit dem Messer geschnitten"
+   },
+   "titulo": {
+    "es": "Jamón de bellota ibérico 50 % raza ibérica",
+    "en": "Acorn-fed Iberian ham, 50% Iberian breed",
+    "nb": "Iberisk eikenøttskinke, 50 % iberisk rase",
+    "fr": "Jambon de bellota ibérique, 50 % race ibérique",
+    "pt": "Presunto de bolota ibérico, 50 % raça ibérica",
+    "it": "Prosciutto di bellota iberico, 50 % razza iberica",
+    "de": "Iberischer Eichelschinken, 50 % iberische Rasse"
+   },
+   "caracter": {
+    "es": "D.O. Los Pedroches",
+    "en": "D.O. Los Pedroches",
+    "nb": "D.O. Los Pedroches",
+    "fr": "D.O. Los Pedroches",
+    "pt": "D.O. Los Pedroches",
+    "it": "D.O. Los Pedroches",
+    "de": "D.O. Los Pedroches"
+   },
+   "formatos": [
+    {
+     "forma": "formatos",
+     "valores": [
+      "100 g"
+     ]
+    }
+   ],
+   "venta": [
+    {
+     "id": "unidad",
+     "texto": "100 g",
+     "precio": 1250,
+     "stock": 22
+    }
+   ],
+   "etiqueta": {
+    "ingredientes": {
+     "es": "Jamón de bellota ibérico 50 % raza ibérica, azúcar y sal común; conservadores E-250 y E-252, antioxidante E-301 y corrector de acidez E-331.",
+     "en": "Acorn-fed Iberian ham, 50% Iberian breed, sugar and salt; preservatives E-250 and E-252, antioxidant E-301 and acidity regulator E-331.",
+     "nb": "Iberisk eikenøttskinke, 50 % iberisk rase, sukker og salt; konserveringsmidler E-250 og E-252, antioksidant E-301 og surhetsregulerende middel E-331.",
+     "fr": "Jambon de bellota ibérique, 50 % race ibérique, sucre et sel ; conservateurs E-250 et E-252, antioxydant E-301 et correcteur d’acidité E-331.",
+     "pt": "Presunto de bolota ibérico, 50 % raça ibérica, açúcar e sal; conservantes E-250 e E-252, antioxidante E-301 e regulador de acidez E-331.",
+     "it": "Prosciutto di bellota iberico, 50 % razza iberica, zucchero e sale; conservanti E-250 ed E-252, antiossidante E-301 e correttore di acidità E-331.",
+     "de": "Iberischer Eichelschinken, 50 % iberische Rasse, Zucker und Salz; Konservierungsstoffe E-250 und E-252, Antioxidationsmittel E-301 und Säureregulator E-331."
+    },
+    "neto": "100 g",
+    "conservacion": {
+     "es": "Envasado al vacío. Conservar a ≤7 °C.",
+     "en": "Vacuum packed. Store at ≤7 °C.",
+     "nb": "Vakuumpakket. Oppbevares ved ≤7 °C.",
+     "fr": "Sous vide. À conserver à ≤7 °C.",
+     "pt": "Embalado a vácuo. Conservar a ≤7 °C.",
+     "it": "Confezionato sottovuoto. Conservare a ≤7 °C.",
+     "de": "Vakuumverpackt. Bei ≤7 °C lagern."
+    },
+    "origen": {
+     "es": "España",
+     "en": "Spain",
+     "nb": "Spania",
+     "fr": "Espagne",
+     "pt": "Espanha",
+     "it": "Spagna",
+     "de": "Spanien"
+    },
+    "certificacion": "AIVT (ECI-25-024)",
+    "productor": "Jamón Jarote S.L., Avenida del Matadero, 40, 14440 Villanueva de Córdoba (Córdoba) · ES 10.0019208/CO UE",
+    "nutricion": {
+     "por": "100 g",
+     "kj": "1272",
+     "kcal": "304",
+     "grasas": "19.1",
+     "saturadas": "6.8",
+     "hidratos": "0.1",
+     "azucares": "<0.1",
+     "proteinas": "32.2",
+     "sal": "2.8"
+    }
+   }
+  },
+  {
+   "slug": "dop-jamon-cebo",
+   "categoria": "jamones-ibericos-dop",
+   "foto": "/productos/dop-jamon-cebo.jpg",
+   "antetitulo": {
+    "es": "Cortado a cuchillo",
+    "en": "Knife-cut",
+    "nb": "Skåret med kniv",
+    "fr": "Coupé au couteau",
+    "pt": "Cortado à faca",
+    "it": "Tagliato a coltello",
+    "de": "Mit dem Messer geschnitten"
+   },
+   "titulo": {
+    "es": "Jamón de cebo de campo ibérico 50 % raza ibérica",
+    "en": "Free-range Iberian cebo ham, 50% Iberian breed",
+    "nb": "Iberisk cebo de campo-skinke, 50 % iberisk rase",
+    "fr": "Jambon ibérique cebo de campo, 50 % race ibérique",
+    "pt": "Presunto ibérico de cebo de campo, 50 % raça ibérica",
+    "it": "Prosciutto iberico cebo de campo, 50 % razza iberica",
+    "de": "Iberischer Cebo-de-Campo-Schinken, 50 % iberische Rasse"
+   },
+   "caracter": {
+    "es": "D.O. Los Pedroches",
+    "en": "D.O. Los Pedroches",
+    "nb": "D.O. Los Pedroches",
+    "fr": "D.O. Los Pedroches",
+    "pt": "D.O. Los Pedroches",
+    "it": "D.O. Los Pedroches",
+    "de": "D.O. Los Pedroches"
+   },
+   "formatos": [
+    {
+     "forma": "formatos",
+     "valores": [
+      "100 g"
+     ]
+    }
+   ],
+   "venta": [
+    {
+     "id": "unidad",
+     "texto": "100 g",
+     "precio": 1050,
+     "stock": 14
+    }
+   ],
+   "etiqueta": {
+    "ingredientes": {
+     "es": "Jamón de cebo de campo ibérico 50 % raza ibérica, azúcar y sal común; conservadores E-250 y E-252, antioxidante E-301 y corrector de acidez E-331.",
+     "en": "Free-range Iberian cebo ham, 50% Iberian breed, sugar and salt; preservatives E-250 and E-252, antioxidant E-301 and acidity regulator E-331.",
+     "nb": "Iberisk cebo de campo-skinke, 50 % iberisk rase, sukker og salt; konserveringsmidler E-250 og E-252, antioksidant E-301 og surhetsregulerende middel E-331.",
+     "fr": "Jambon ibérique cebo de campo, 50 % race ibérique, sucre et sel ; conservateurs E-250 et E-252, antioxydant E-301 et correcteur d’acidité E-331.",
+     "pt": "Presunto ibérico de cebo de campo, 50 % raça ibérica, açúcar e sal; conservantes E-250 e E-252, antioxidante E-301 e regulador de acidez E-331.",
+     "it": "Prosciutto iberico cebo de campo, 50 % razza iberica, zucchero e sale; conservanti E-250 ed E-252, antiossidante E-301 e correttore di acidità E-331.",
+     "de": "Iberischer Cebo-de-Campo-Schinken, 50 % iberische Rasse, Zucker und Salz; Konservierungsstoffe E-250 und E-252, Antioxidationsmittel E-301 und Säureregulator E-331."
+    },
+    "neto": "100 g",
+    "conservacion": {
+     "es": "Envasado al vacío. Conservar a ≤7 °C.",
+     "en": "Vacuum packed. Store at ≤7 °C.",
+     "nb": "Vakuumpakket. Oppbevares ved ≤7 °C.",
+     "fr": "Sous vide. À conserver à ≤7 °C.",
+     "pt": "Embalado a vácuo. Conservar a ≤7 °C.",
+     "it": "Confezionato sottovuoto. Conservare a ≤7 °C.",
+     "de": "Vakuumverpackt. Bei ≤7 °C lagern."
+    },
+    "origen": {
+     "es": "España",
+     "en": "Spain",
+     "nb": "Spania",
+     "fr": "Espagne",
+     "pt": "Espanha",
+     "it": "Spagna",
+     "de": "Spanien"
+    },
+    "certificacion": "AIVT (ECI-25-024)",
+    "productor": "Jamón Jarote S.L., Avenida del Matadero, 40, 14440 Villanueva de Córdoba (Córdoba) · ES 10.0019208/CO UE",
+    "nutricion": {
+     "por": "100 g",
+     "kj": "1272",
+     "kcal": "304",
+     "grasas": "19.1",
+     "saturadas": "6.8",
+     "hidratos": "0.1",
+     "azucares": "<0.1",
+     "proteinas": "32.2",
+     "sal": "2.8"
+    }
+   }
   },
   {
    "slug": "dop-cana-lomo",
@@ -3121,46 +3459,6 @@
     }
    ],
    "subcategoria": "chorizo"
-  },
-  {
-   "slug": "dop-jamon-cebo",
-   "categoria": "jamones-ibericos-serrano",
-   "foto": "/productos/dop-jamon-cebo.jpg",
-   "antetitulo": {
-    "es": "Cebo de campo",
-    "en": "Cebo de campo",
-    "nb": "Cebo de campo",
-    "fr": "Cebo de campo",
-    "pt": "Cebo de campo",
-    "it": "Cebo de campo",
-    "de": "Cebo de campo"
-   },
-   "titulo": {
-    "es": "Jamón ibérico",
-    "en": "Iberian ham",
-    "nb": "Iberisk skinke",
-    "fr": "Jambon ibérique",
-    "pt": "Presunto ibérico",
-    "it": "Prosciutto iberico",
-    "de": "Iberischer Schinken"
-   },
-   "caracter": {
-    "es": "Los Pedroches",
-    "en": "Los Pedroches",
-    "nb": "Los Pedroches",
-    "fr": "Los Pedroches",
-    "pt": "Los Pedroches",
-    "it": "Los Pedroches",
-    "de": "Los Pedroches"
-   },
-   "formatos": [
-    {
-     "forma": "formatos",
-     "valores": [
-      "100 g"
-     ]
-    }
-   ]
   },
   {
    "slug": "dop-salchichon",
@@ -3516,7 +3814,22 @@
     "it": "70 % Rufete · 30 % Tempranillo",
     "de": "70 % Rufete · 30 % Tempranillo"
    },
-   "subcategoria": "sierra-de-salamanca"
+   "subcategoria": "sierra-de-salamanca",
+   "venta": [
+    {
+     "id": "unidad",
+     "texto": "",
+     "precio": 828,
+     "stock": 8
+    }
+   ],
+   "etiqueta": {
+    "denominacion": "D.O.P. Sierra de Salamanca",
+    "variedades": "70 % Rufete, 30 % Tempranillo",
+    "grado": "13.5",
+    "neto": "75 cl",
+    "productor": "Dominio de la Sierra, San Esteban de la Sierra (Salamanca)"
+   }
   },
   {
    "slug": "santo-rostro-2024",
@@ -3582,7 +3895,22 @@
     "it": "100 % Rufete Serrano Blanco",
     "de": "100 % Rufete Serrano Blanco"
    },
-   "subcategoria": "sierra-de-salamanca"
+   "subcategoria": "sierra-de-salamanca",
+   "venta": [
+    {
+     "id": "unidad",
+     "texto": "",
+     "precio": 828,
+     "stock": 0
+    }
+   ],
+   "etiqueta": {
+    "denominacion": "D.O.P. Sierra de Salamanca",
+    "variedades": "100 % Rufete Serrano Blanco",
+    "grado": "13.5",
+    "neto": "75 cl",
+    "productor": "Dominio de la Sierra, San Esteban de la Sierra (Salamanca)"
+   }
   },
   {
    "slug": "valmedroso-2024",
@@ -3615,7 +3943,36 @@
     "it": "100 % Rufete",
     "de": "100 % Rufete"
    },
-   "subcategoria": "sierra-de-salamanca"
+   "subcategoria": "sierra-de-salamanca",
+   "venta": [
+    {
+     "id": "unidad",
+     "texto": "",
+     "precio": 2300,
+     "stock": 0
+    }
+   ],
+   "etiqueta": {
+    "denominacion": "D.O.P. Sierra de Salamanca",
+    "variedades": "100 % Rufete",
+    "grado": "14.5",
+    "neto": "75 cl",
+    "productor": "Dominio de la Sierra S.L., C/ Chorrito s/n, 37671 San Esteban de la Sierra (Salamanca)",
+    "alergenos": {
+     "es": "Contiene sulfitos.",
+     "en": "Contains sulphites.",
+     "nb": "Inneholder sulfitter.",
+     "fr": "Contient des sulfites.",
+     "pt": "Contém sulfitos.",
+     "it": "Contiene solfiti.",
+     "de": "Enthält Sulfite."
+    },
+    "nutricion": {
+     "por": "100 ml",
+     "kj": "313",
+     "kcal": "74"
+    }
+   }
   },
   {
    "slug": "salmon-noruego",
@@ -3648,6 +4005,286 @@
     "it": "",
     "de": ""
    }
+  },
+  {
+   "slug": "aceite-4generaciones",
+   "categoria": "aceites-premium-do",
+   "foto": "/productos/aceite-4generaciones.jpg",
+   "antetitulo": {
+    "es": "4Generaciones",
+    "en": "4Generaciones",
+    "nb": "4Generaciones",
+    "fr": "4Generaciones",
+    "pt": "4Generaciones",
+    "it": "4Generaciones",
+    "de": "4Generaciones"
+   },
+   "titulo": {
+    "es": "Aceite de Oliva Virgen Extra",
+    "en": "Extra Virgin Olive Oil",
+    "nb": "Ekstra virgin olivenolje",
+    "fr": "Huile d'olive vierge extra",
+    "pt": "Azeite virgem extra",
+    "it": "Olio extravergine di oliva",
+    "de": "Natives Olivenöl Extra"
+   },
+   "caracter": {
+    "es": "Hojiblanca",
+    "en": "Hojiblanca",
+    "nb": "Hojiblanca",
+    "fr": "Hojiblanca",
+    "pt": "Hojiblanca",
+    "it": "Hojiblanca",
+    "de": "Hojiblanca"
+   },
+   "venta": [
+    {
+     "id": "unidad",
+     "texto": "500 ml",
+     "precio": 1450,
+     "stock": 6
+    }
+   ]
+  },
+  {
+   "slug": "pate-campagne",
+   "categoria": "otros-productos-salsas",
+   "foto": "/productos/pate-campagne.jpg",
+   "antetitulo": "",
+   "titulo": {
+    "es": "Paté de campagne",
+    "en": "Country pâté (pâté de campagne)",
+    "nb": "Landpaté",
+    "fr": "Pâté de campagne",
+    "pt": "Patê de campagne",
+    "it": "Pâté di campagna",
+    "de": "Landpastete"
+   },
+   "caracter": "",
+   "venta": [
+    {
+     "id": "unidad",
+     "texto": "",
+     "precio": 290,
+     "stock": 4
+    }
+   ]
+  },
+  {
+   "slug": "pate-jabali",
+   "categoria": "otros-productos-salsas",
+   "foto": "/productos/pate-jabali.jpg",
+   "antetitulo": "",
+   "titulo": {
+    "es": "Paté con jabalí",
+    "en": "Wild boar pâté",
+    "nb": "Paté med villsvin",
+    "fr": "Pâté au sanglier",
+    "pt": "Patê com javali",
+    "it": "Pâté con cinghiale",
+    "de": "Wildschweinpastete"
+   },
+   "caracter": "",
+   "venta": [
+    {
+     "id": "unidad",
+     "texto": "",
+     "precio": 350,
+     "stock": 0
+    }
+   ]
+  },
+  {
+   "slug": "pate-txuleton",
+   "categoria": "otros-productos-salsas",
+   "foto": "",
+   "antetitulo": "",
+   "titulo": {
+    "es": "Paté de txuletón con foie gras",
+    "en": "Aged beef (txuletón) pâté with foie gras",
+    "nb": "Txuletón-paté med foie gras",
+    "fr": "Pâté de txuletón au foie gras",
+    "pt": "Patê de txuletón com foie gras",
+    "it": "Pâté di txuletón con foie gras",
+    "de": "Txuletón-Pastete mit Foie gras"
+   },
+   "caracter": "",
+   "venta": [
+    {
+     "id": "unidad",
+     "texto": "",
+     "precio": 410,
+     "stock": 5
+    }
+   ]
+  },
+  {
+   "slug": "bloc-jamon",
+   "categoria": "otros-productos-salsas",
+   "foto": "/productos/bloc-jamon.jpg",
+   "antetitulo": "",
+   "titulo": {
+    "es": "Bloc de jamón ibérico",
+    "en": "Iberian ham bloc",
+    "nb": "Bloc av iberisk skinke",
+    "fr": "Bloc de jambon ibérique",
+    "pt": "Bloco de presunto ibérico",
+    "it": "Bloc di prosciutto iberico",
+    "de": "Block vom iberischen Schinken"
+   },
+   "caracter": "",
+   "venta": [
+    {
+     "id": "unidad",
+     "texto": "",
+     "precio": 310,
+     "stock": 2
+    }
+   ]
+  },
+  {
+   "slug": "mermelada-higo",
+   "categoria": "otros-productos-salsas",
+   "foto": "/productos/mermelada-higo.jpg",
+   "antetitulo": "",
+   "titulo": {
+    "es": "Mermelada de higo",
+    "en": "Fig jam",
+    "nb": "Fikensyltetøy",
+    "fr": "Confiture de figue",
+    "pt": "Doce de figo",
+    "it": "Confettura di fichi",
+    "de": "Feigenkonfitüre"
+   },
+   "caracter": "",
+   "venta": [
+    {
+     "id": "unidad",
+     "texto": "305 g",
+     "precio": 520,
+     "stock": 9
+    }
+   ]
+  },
+  {
+   "slug": "mermelada-pimiento",
+   "categoria": "otros-productos-salsas",
+   "foto": "",
+   "antetitulo": "",
+   "titulo": {
+    "es": "Mermelada de pimiento dulce",
+    "en": "Sweet pepper jam",
+    "nb": "Syltetøy av søt paprika",
+    "fr": "Confiture de poivron doux",
+    "pt": "Doce de pimento doce",
+    "it": "Confettura di peperone dolce",
+    "de": "Paprikakonfitüre"
+   },
+   "caracter": "",
+   "venta": [
+    {
+     "id": "unidad",
+     "texto": "305 g",
+     "precio": 510,
+     "stock": 6
+    }
+   ]
+  },
+  {
+   "slug": "mermelada-melocoton",
+   "categoria": "otros-productos-salsas",
+   "foto": "/productos/mermelada-melocoton.jpg",
+   "antetitulo": "",
+   "titulo": {
+    "es": "Mermelada de melocotón",
+    "en": "Peach jam",
+    "nb": "Ferskensyltetøy",
+    "fr": "Confiture de pêche",
+    "pt": "Doce de pêssego",
+    "it": "Confettura di pesche",
+    "de": "Pfirsichkonfitüre"
+   },
+   "caracter": "",
+   "venta": [
+    {
+     "id": "unidad",
+     "texto": "305 g",
+     "precio": 510,
+     "stock": 3
+    }
+   ]
+  },
+  {
+   "slug": "mermelada-fresa",
+   "categoria": "otros-productos-salsas",
+   "foto": "/productos/mermelada-fresa.jpg",
+   "antetitulo": "",
+   "titulo": {
+    "es": "Mermelada de fresa",
+    "en": "Strawberry jam",
+    "nb": "Jordbærsyltetøy",
+    "fr": "Confiture de fraise",
+    "pt": "Doce de morango",
+    "it": "Confettura di fragole",
+    "de": "Erdbeerkonfitüre"
+   },
+   "caracter": "",
+   "venta": [
+    {
+     "id": "unidad",
+     "texto": "305 g",
+     "precio": 520,
+     "stock": 1
+    }
+   ]
+  },
+  {
+   "slug": "mermelada-frutos-rojos",
+   "categoria": "otros-productos-salsas",
+   "foto": "",
+   "antetitulo": "",
+   "titulo": {
+    "es": "Mermelada de frutos rojos",
+    "en": "Red berry jam",
+    "nb": "Syltetøy av røde bær",
+    "fr": "Confiture de fruits rouges",
+    "pt": "Doce de frutos vermelhos",
+    "it": "Confettura di frutti rossi",
+    "de": "Rote-Früchte-Konfitüre"
+   },
+   "caracter": "",
+   "venta": [
+    {
+     "id": "unidad",
+     "texto": "305 g",
+     "precio": 590,
+     "stock": 0
+    }
+   ]
+  },
+  {
+   "slug": "mermelada-mango",
+   "categoria": "otros-productos-salsas",
+   "foto": "",
+   "antetitulo": "",
+   "titulo": {
+    "es": "Mermelada de mango",
+    "en": "Mango jam",
+    "nb": "Mangosyltetøy",
+    "fr": "Confiture de mangue",
+    "pt": "Doce de manga",
+    "it": "Confettura di mango",
+    "de": "Mangokonfitüre"
+   },
+   "caracter": "",
+   "venta": [
+    {
+     "id": "unidad",
+     "texto": "305 g",
+     "precio": 590,
+     "stock": 0
+    }
+   ]
   }
  ]
 }

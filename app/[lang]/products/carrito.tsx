@@ -4,10 +4,10 @@ import { createContext, useContext, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FichaCompra } from "./ficha-compra";
-import { textosCarrito, minimoExportacion, type Articulo, type Linea } from "@/lib/ventas";
+import { textosCarrito, tarifas, euros, type Articulo, type Linea } from "@/lib/ventas";
 import type { Idioma } from "@/lib/contenido";
 
-const almacenamiento = "gr:carrito:v1";
+const almacenamiento = "gr:carrito:v2";
 const Contexto = createContext<{
   abrir: (clave: string) => void;
   agregar: string;
@@ -26,13 +26,10 @@ export function useCarrito() {
 
 export function descripcion(catalogo: Map<string, Articulo>, linea: Linea) {
   const articulo = catalogo.get(linea?.clave);
-  if (!articulo || (linea.exportacion && linea.cantidad < minimoExportacion) || !Array.isArray(linea.seleccion) ||
-      articulo.opciones.length !== linea.seleccion.length ||
-      !Number.isSafeInteger(linea.cantidad) || linea.cantidad < 1) return null;
-  const formatos = articulo.opciones.map((opcion, i) =>
-    opcion.valores.find((v) => v.id === linea.seleccion[i])?.texto);
-  if (formatos.some((v) => !v)) return null;
-  return [articulo.antetitulo, articulo.titulo, articulo.caracter, ...formatos].filter(Boolean).join(" · ");
+  const variante = articulo?.venta.find((v) => v.id === linea.variante);
+  if (!articulo || !variante || !Number.isSafeInteger(linea.cantidad) ||
+      linea.cantidad < 1 || linea.cantidad > variante.stock) return null;
+  return [articulo.antetitulo, articulo.titulo, articulo.caracter, variante.texto].filter(Boolean).join(" · ");
 }
 
 export function BotonCarrito({ cerrarMenu }: { cerrarMenu: () => void }) {
@@ -56,10 +53,19 @@ export function BotonCarrito({ cerrarMenu }: { cerrarMenu: () => void }) {
 }
 
 export function Agregar({ clave }: { clave: string }) {
-  const { abrir, agregar } = useCarrito();
+  const { abrir, agregar, catalogo, lang } = useCarrito();
+  const venta = catalogo.get(clave)?.venta;
+  // Lo que no se vende online también lo dice: sin precio y sin botón.
+  const precios = [...new Set(venta?.map((v) => v.precio))].sort((a, b) => a - b);
   return (
     <div className="mt-auto">
-      <button type="button" className="placa placa-oro mt-5 flex min-h-12 w-full cursor-pointer items-center justify-center gap-2.5 bg-negro px-2 font-sans text-xs font-semibold tracking-[0.12em] text-crema uppercase hover:bg-tinta-2"
+      {venta && <p className="mt-3 text-lg tabular-nums">{precios.map((p) => euros(lang, p)).join(" – ")}</p>}
+      {!venta?.some((v) => v.stock > 0) ? (
+        <p className={`${venta ? "mt-2" : "mt-5"} flex min-h-12 items-center justify-center border border-linea px-2 text-center font-sans text-xs text-tinta-2`}>
+          {tarifas[lang].agotado}
+        </p>
+      ) : (
+      <button type="button" className="placa placa-oro mt-2 flex min-h-12 w-full cursor-pointer items-center justify-center gap-2.5 bg-negro px-2 font-sans text-xs font-semibold tracking-[0.12em] text-crema uppercase hover:bg-tinta-2"
         aria-haspopup="dialog" onClick={() => abrir(clave)}>
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
           strokeWidth="1.5" className="size-5 shrink-0 text-oro">
@@ -67,6 +73,7 @@ export function Agregar({ clave }: { clave: string }) {
         </svg>
         {agregar}
       </button>
+      )}
     </div>
   );
 }
@@ -75,10 +82,11 @@ type Props = {
   lang: Idioma;
   articulos: Articulo[];
   cerrar: string;
+  formato: string;
   children: React.ReactNode;
 };
 
-export function Carrito({ lang, articulos, cerrar, children }: Props) {
+export function Carrito({ lang, articulos, cerrar, formato, children }: Props) {
   const [titulo, agregar] = textosCarrito[lang];
   const router = useRouter();
   const [listo, marcarListo] = useState(false);
@@ -102,16 +110,16 @@ export function Carrito({ lang, articulos, cerrar, children }: Props) {
   }
 
   function cambiar(linea: Linea, cantidad: number) {
-    if (!Number.isSafeInteger(cantidad) || (cantidad !== 0 && cantidad < (linea.exportacion ? minimoExportacion : 1))) return;
+    if (cantidad !== 0 && !descripcion(catalogo, { ...linea, cantidad })) return;
     guardar(cantidad > 0
       ? lineas.map((l) => l === linea ? { ...l, cantidad } : l)
       : lineas.filter((l) => l !== linea));
   }
 
   function incluir(linea: Linea) {
-    const previa = lineas.find((l) => l.clave === linea.clave && !!l.exportacion === linea.exportacion &&
-      l.seleccion.every((v, i) => v === linea.seleccion[i]));
-    if (previa) cambiar(previa, previa.cantidad + linea.cantidad);
+    const previa = lineas.find((l) => l.clave === linea.clave && l.variante === linea.variante);
+    const stock = catalogo.get(linea.clave)!.venta.find((v) => v.id === linea.variante)!.stock;
+    if (previa) cambiar(previa, Math.min(stock, previa.cantidad + linea.cantidad));
     else guardar([...lineas, linea]);
     mostrar(null);
     router.push(`/${lang}/cart/`);
@@ -127,7 +135,7 @@ export function Carrito({ lang, articulos, cerrar, children }: Props) {
     }}>
       {children}
       {producto && (
-        <FichaCompra articulo={producto} lang={lang} cerrar={cerrar}
+        <FichaCompra articulo={producto} lang={lang} cerrar={cerrar} formato={formato}
           salir={() => mostrar(null)} incluir={incluir} />
       )}
     </Contexto.Provider>

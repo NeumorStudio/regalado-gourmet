@@ -144,7 +144,7 @@ export function Carrito({ lang, articulos, cerrar, formato, children }: Props) {
       {children}
       {producto && (
         <FichaCompra articulo={producto} lang={lang} cerrar={cerrar} formato={formato}
-          salir={() => mostrar(null)} incluir={incluir} />
+          salir={() => mostrar(null)} incluir={incluir} lineas={lineas} />
       )}
     </Contexto.Provider>
   );

@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Idioma } from "@/lib/contenido";
-import { envioGratisDesde, euros, gastosEnvio, nombreDe, tarifas, textosCarrito, type Linea } from "@/lib/ventas";
+import { envioGratisDesde, euros, gastosEnvio, nombreDe, quedan, tarifas, textosCarrito, type Linea } from "@/lib/ventas";
 import { useCarrito } from "../products/carrito";
 import { type Fallo, Formulario, ID_FORMULARIO } from "./formulario";
 import { textosPedido } from "./textos-pedido";
@@ -26,23 +26,28 @@ function Cantidad({ linea, nombre }: { linea: Linea; nombre: string }) {
   const stock = catalogo.get(linea.clave)!.venta.find((v) => v.id === linea.variante)!.stock;
   const texto = tarifas[lang].cantidad + " · " + nombre;
   return (
-    <div className="flex items-center rounded-sm border border-linea bg-white font-sans text-sm">
-      <button aria-label={`− ${texto}`} disabled={linea.cantidad <= 1}
-        className="size-11 cursor-pointer hover:bg-crema disabled:cursor-default disabled:opacity-30"
-        onClick={() => cambiar(linea, linea.cantidad - 1)}>−</button>
-      <input type="number" inputMode="numeric" min={1} max={stock} aria-label={texto}
-        className="h-10 w-14 text-center [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
-        value={borrador ?? linea.cantidad}
-        onChange={(e) => {
-          editar(e.target.value);
-          const n = e.target.valueAsNumber;
-          if (n >= 1 && n <= stock) cambiar(linea, n);
-        }}
-        onFocus={(e) => e.target.select()} onBlur={() => editar(null)}
-        onKeyDown={(e) => { if (e.key === "Enter") e.currentTarget.blur(); }} />
-      <button aria-label={`+ ${texto}`} className="size-11 cursor-pointer hover:bg-crema disabled:cursor-default disabled:opacity-30"
-        disabled={linea.cantidad >= stock} onClick={() => cambiar(linea, linea.cantidad + 1)}>+</button>
-    </div>
+    <>
+      <div className="flex w-fit items-center rounded-sm border border-linea bg-white font-sans text-sm">
+        <button aria-label={`− ${texto}`} disabled={linea.cantidad <= 1}
+          className="size-11 cursor-pointer hover:bg-crema disabled:cursor-default disabled:opacity-30"
+          onClick={() => cambiar(linea, linea.cantidad - 1)}>−</button>
+        <input type="number" inputMode="numeric" min={1} max={stock} aria-label={texto}
+          className="h-10 w-14 text-center [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
+          value={borrador ?? linea.cantidad}
+          onChange={(e) => {
+            const n = e.target.valueAsNumber;
+            editar(n > stock ? null : e.target.value);
+            if (n >= 1) cambiar(linea, Math.min(n, stock));
+          }}
+          onFocus={(e) => e.target.select()} onBlur={() => editar(null)}
+          onKeyDown={(e) => { if (e.key === "Enter") e.currentTarget.blur(); }} />
+        <button aria-label={`+ ${texto}`} className="size-11 cursor-pointer hover:bg-crema disabled:cursor-default disabled:opacity-30"
+          disabled={linea.cantidad >= stock} onClick={() => cambiar(linea, linea.cantidad + 1)}>+</button>
+      </div>
+      <p role="status" className="mt-2 font-sans text-xs text-oro-tinta empty:hidden">
+        {linea.cantidad >= stock && quedan(lang, stock)}
+      </p>
+    </>
   );
 }
 

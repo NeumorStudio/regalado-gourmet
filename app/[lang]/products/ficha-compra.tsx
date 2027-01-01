@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { Idioma } from "@/lib/contenido";
 
-import { tarifas, euros, type Articulo, type Linea } from "@/lib/ventas";
+import { tarifas, euros, quedan, type Articulo, type Linea } from "@/lib/ventas";
 import { DatosProducto } from "./datos-producto";
 
 type Props = {
@@ -15,16 +15,20 @@ type Props = {
   salir: () => void;
   formato: string;
   incluir: (linea: Linea) => void;
+  lineas: Linea[];
 };
 
-export function FichaCompra({ articulo, lang, cerrar, formato, salir, incluir }: Props) {
+export function FichaCompra({ articulo, lang, cerrar, formato, salir, incluir, lineas }: Props) {
   const dialogo = useRef<HTMLDialogElement>(null);
   const [variante, elegirVariante] = useState(() => articulo.venta.find((v) => v.stock > 0)!.id);
   const [valor, cambiar] = useState("1");
   const t = tarifas[lang];
   const { precio, stock } = articulo.venta.find((v) => v.id === variante)!;
   const cantidad = Number(valor);
-  const valida = Number.isSafeInteger(cantidad) && cantidad >= 1 && cantidad <= stock;
+  // Lo que ya está en el carrito también cuenta.
+  const puestas = lineas.find((l) => l.clave === articulo.clave && l.variante === variante)?.cantidad ?? 0;
+  const disponible = stock - puestas;
+  const valida = Number.isSafeInteger(cantidad) && cantidad >= 1 && cantidad <= disponible;
 
   useEffect(() => {
     const ficha = dialogo.current!;
@@ -81,11 +85,11 @@ export function FichaCompra({ articulo, lang, cerrar, formato, salir, incluir }:
             <div className="flex items-center border border-linea font-sans text-sm">
               <button type="button" className="size-11 cursor-pointer disabled:opacity-30" disabled={!valida || cantidad <= 1}
                 onClick={() => cambiar(String(cantidad - 1))}>−</button>
-              <input aria-label={t.cantidad} type="number" inputMode="numeric" min={1} max={stock} aria-invalid={!valida}
+              <input aria-label={t.cantidad} type="number" inputMode="numeric" min={1} max={disponible} aria-invalid={!valida}
                 className="w-16 text-center [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
-                value={valor} onChange={(e) => cambiar(e.target.value)}
-                />
-              <button type="button" className="size-11 cursor-pointer disabled:opacity-30" disabled={cantidad >= stock}
+                value={valor}
+                onChange={(e) => cambiar(e.target.valueAsNumber > disponible ? String(Math.max(disponible, 1)) : e.target.value)} />
+              <button type="button" className="size-11 cursor-pointer disabled:opacity-30" disabled={cantidad >= disponible}
                 onClick={() => cambiar(String(valida ? cantidad + 1 : 1))}>+</button>
             </div>
             <output className="ml-auto text-right text-xl tabular-nums md:text-2xl">
@@ -93,6 +97,9 @@ export function FichaCompra({ articulo, lang, cerrar, formato, salir, incluir }:
               {valida ? euros(lang, precio * cantidad) : "—"}
             </output>
           </div>
+          <p role="status" className="mt-2 font-sans text-xs text-oro-tinta empty:hidden">
+            {cantidad >= disponible && quedan(lang, stock, puestas)}
+          </p>
           <button type="button" disabled={!valida}
             onClick={() => {
               dialogo.current?.close();

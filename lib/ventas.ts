@@ -51,6 +51,21 @@ export const tarifas = {
   de: { precio: "Stückpreis", total: "Gesamt", unidad: "Stk.", aviso: "Versand: 5,50 €. Kostenlos bei Bestellungen über 50 € inkl. MwSt.", sinIva: "Zzgl. MwSt.", iva: "MwSt.", gratis: "Kostenlos", agotado: "Nicht vorrätig", cantidad: "Menge", agregar: "In den Warenkorb", pedir: "Bestellung anfragen" },
 } satisfies Record<Idioma, Record<string, string>>;
 
+/** Por qué no se pueden pedir más. `puestas` son las que ya están en el carrito. */
+export function quedan(lang: Idioma, stock: number, puestas = 0) {
+  const [una, varias, carrito] = textosQuedan[lang];
+  return (stock === 1 ? una : varias.replace("#", String(stock))) + (puestas ? `. ${carrito}: ${puestas}` : "");
+}
+const textosQuedan: Record<Idioma, [una: string, varias: string, carrito: string]> = {
+  es: ["Solo queda 1 unidad", "Solo quedan # unidades", "En tu carrito"],
+  en: ["Only 1 unit left", "Only # units left", "In your cart"],
+  nb: ["Bare 1 igjen", "Bare # igjen", "I handlekurven"],
+  fr: ["Il ne reste qu’1 unité", "Il ne reste que # unités", "Dans votre panier"],
+  pt: ["Só resta 1 unidade", "Só restam # unidades", "No seu carrinho"],
+  it: ["Resta solo 1 unità", "Restano solo # unità", "Nel tuo carrello"],
+  de: ["Nur noch 1 Stück verfügbar", "Nur noch # Stück verfügbar", "In Ihrem Warenkorb"],
+};
+
 export const textosCarrito = {
   es: ["Carrito", "Añadir", "Quitar", "El carrito está vacío"],
   en: ["Cart", "Add", "Remove", "Your cart is empty"],

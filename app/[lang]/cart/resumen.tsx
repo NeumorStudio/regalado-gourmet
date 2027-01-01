@@ -176,7 +176,6 @@ export default function Resumen({ email }: { email: string }) {
                 className="placa oro-lamina mt-7 block w-full cursor-pointer px-3 py-4 text-center font-sans text-xs font-semibold tracking-widest text-negro uppercase disabled:cursor-default disabled:opacity-60">
                 {enviando ? p.enviando : <>{t.pedir} <span aria-hidden>→</span></>}
               </button>
-              <p className="mt-4 font-sans text-xs leading-relaxed text-crema/80">{p.nota}</p>
             </div>
           </aside>
         </div>

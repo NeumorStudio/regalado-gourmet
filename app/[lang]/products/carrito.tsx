@@ -57,7 +57,7 @@ export function BotonCarrito({ cerrarMenu }: { cerrarMenu: () => void }) {
 export function Agregar({ clave }: { clave: string }) {
   const { abrir, agregar, catalogo, lang } = useCarrito();
   const venta = catalogo.get(clave)?.venta;
-  // Lo que no se vende online también lo dice: sin precio y sin botón.
+  // Sin `venta` no se vende online: lo dice, sin precio y sin botón. «Sin stock» es para lo que sí se vende y está agotado.
   const precios = [...new Set(venta?.map((v) => v.precio))].sort((a, b) => a - b);
   return (
     <div className="mt-auto">
@@ -69,7 +69,7 @@ export function Agregar({ clave }: { clave: string }) {
       )}
       {!venta?.some((v) => v.stock > 0) ? (
         <p className={`${venta ? "mt-2" : "mt-5"} flex min-h-12 items-center justify-center border border-linea px-2 text-center font-sans text-xs text-tinta-2`}>
-          {tarifas[lang].agotado}
+          {venta ? tarifas[lang].agotado : tarifas[lang].noOnline}
         </p>
       ) : (
       <button type="button" className="placa placa-oro mt-2 flex min-h-12 w-full cursor-pointer items-center justify-center gap-2.5 bg-negro px-2 font-sans text-xs font-semibold tracking-[0.12em] text-crema uppercase hover:bg-tinta-2"

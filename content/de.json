@@ -200,6 +200,15 @@
    },
    {
     "tipo": "p",
+    "texto": "Sie können Ihr Widerrufsrecht auch online und ohne Registrierung auf der Seite „Vertrag widerrufen“ ausüben, die am Ende jeder Seite der Website verlinkt ist. Wenn Sie diese Funktion nutzen, senden wir Ihnen unverzüglich eine Eingangsbestätigung per E-Mail mit dem Inhalt Ihrer Erklärung sowie Datum und Uhrzeit der Übermittlung."
+   },
+   {
+    "tipo": "a",
+    "texto": "Vertrag widerrufen",
+    "href": "/de/withdrawal/"
+   },
+   {
+    "tipo": "p",
     "texto": "Wir erstatten Ihnen alle geleisteten Zahlungen einschließlich der Kosten des Standardversands unverzüglich und spätestens 14 Kalendertage, nachdem Sie uns Ihre Entscheidung mitgeteilt haben. Wir verwenden dasselbe Zahlungsmittel, sofern Sie nichts anderes bestimmen, und die Erstattung ist für Sie kostenlos. Wir können die Erstattung verweigern, bis wir die Produkte zurückerhalten haben oder Sie deren Rücksendung nachgewiesen haben, je nachdem, was zuerst eintritt."
    },
    {
@@ -212,15 +221,19 @@
    },
    {
     "tipo": "li",
-    "texto": "Produkten, die schnell verderben können oder deren Haltbarkeit schnell überschritten wäre, zum Beispiel geschnittenem Schinken und Käsestücken, die gekühlt werden müssen."
+    "texto": "Versiegelten Produkten, die aus Gründen des Gesundheitsschutzes oder der Hygiene nicht zur Rückgabe geeignet sind und deren Versiegelung nach der Lieferung entfernt wurde."
    },
    {
     "tipo": "li",
-    "texto": "Versiegelten Produkten, die aus Gründen des Gesundheitsschutzes oder der Hygiene nicht zur Rückgabe geeignet sind und deren Versiegelung nach der Lieferung entfernt wurde."
+    "texto": "Produkten, die schnell verderben können oder deren Haltbarkeit schnell überschritten wäre, weil sie gekühlt werden müssen."
    },
    {
     "tipo": "p",
     "texto": "Diese Ausnahmen berühren Ihre Rechte nicht, wenn ein Produkt in schlechtem Zustand ankommt oder nicht das bestellte ist."
+   },
+   {
+    "tipo": "p",
+    "texto": "Bei lange haltbaren Produkten, die noch verschlossen sind, können Sie den Vertrag innerhalb der Frist von 14 Kalendertagen widerrufen."
    },
    {
     "tipo": "h3",
@@ -325,7 +338,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Zuletzt aktualisiert: 1. Januar 2027."
+    "texto": "Zuletzt aktualisiert: 2. Januar 2027."
    }
   ]
  },
@@ -371,6 +384,10 @@
    {
     "tipo": "li",
     "texto": "Daten, die Sie uns freiwillig per E-Mail, Telefon oder Nachricht übermitteln: Name, Unternehmen, Kontaktdaten und der Inhalt Ihrer Anfrage."
+   },
+   {
+    "tipo": "li",
+    "texto": "Widerrufsdaten, wenn Sie den Widerruf über die Website erklären: Name, Bestellnummer, E-Mail und die von Ihnen angegebenen Produkte. Um Missbrauch zu verhindern, werden fehlgeschlagene Versuche für kurze Zeit mit der E-Mail-Adresse in kodierter Form erfasst."
    },
    {
     "tipo": "li",
@@ -466,7 +483,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Zuletzt aktualisiert: 1. Januar 2027."
+    "texto": "Zuletzt aktualisiert: 2. Januar 2027."
    }
   ]
  },

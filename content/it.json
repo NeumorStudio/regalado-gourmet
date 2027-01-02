@@ -200,6 +200,15 @@
    },
    {
     "tipo": "p",
+    "texto": "Può esercitare il diritto di recesso anche online, senza registrarsi, nella pagina «Recedere dal contratto qui», collegata in fondo a tutte le pagine del sito. Se la utilizza, Le invieremo senza indebito ritardo una conferma di ricevimento per e-mail, con il contenuto della Sua dichiarazione e la data e l’ora di presentazione."
+   },
+   {
+    "tipo": "a",
+    "texto": "Recedere dal contratto qui",
+    "href": "/it/withdrawal/"
+   },
+   {
+    "tipo": "p",
     "texto": "Le rimborseremo tutto ciò che ha pagato, comprese le spese di spedizione ordinaria, senza indebito ritardo e al più tardi entro 14 giorni di calendario dalla comunicazione della Sua decisione. Useremo lo stesso mezzo di pagamento, salvo Sua diversa indicazione, e il rimborso non Le comporterà alcun costo. Possiamo trattenere il rimborso finché non avremo ricevuto i prodotti o una prova della loro restituzione, a seconda di quale evento si verifichi per primo."
    },
    {
@@ -212,15 +221,19 @@
    },
    {
     "tipo": "li",
-    "texto": "Prodotti che possono deteriorarsi o scadere rapidamente, come il prosciutto affettato e gli spicchi di formaggio, che vanno conservati in frigorifero."
+    "texto": "Prodotti sigillati che non si prestano a essere restituiti per motivi di protezione della salute o di igiene e che sono stati aperti dopo la consegna."
    },
    {
     "tipo": "li",
-    "texto": "Prodotti sigillati che non si prestano a essere restituiti per motivi di protezione della salute o di igiene e che sono stati aperti dopo la consegna."
+    "texto": "Prodotti che possono deteriorarsi o scadere rapidamente perché devono essere conservati al freddo."
    },
    {
     "tipo": "p",
     "texto": "Queste eccezioni non pregiudicano i Suoi diritti se un prodotto arriva in cattivo stato o non è quello ordinato."
+   },
+   {
+    "tipo": "p",
+    "texto": "Per i prodotti a lunga conservazione ancora chiusi può invece recedere entro il termine di 14 giorni di calendario."
    },
    {
     "tipo": "h3",
@@ -325,7 +338,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Ultimo aggiornamento: 1 gennaio 2027."
+    "texto": "Ultimo aggiornamento: 2 gennaio 2027."
    }
   ]
  },
@@ -371,6 +384,10 @@
    {
     "tipo": "li",
     "texto": "I dati che ci invia volontariamente per posta elettronica, telefono o messaggio: nome, azienda, dati di contatto e contenuto della richiesta."
+   },
+   {
+    "tipo": "li",
+    "texto": "I dati del recesso, se lo esercita sul sito: nome, numero d'ordine, posta elettronica e prodotti che indica. Per evitare abusi, i tentativi non riusciti vengono registrati per un breve periodo con l'indirizzo di posta elettronica in forma codificata."
    },
    {
     "tipo": "li",
@@ -466,7 +483,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Ultimo aggiornamento: 1 gennaio 2027."
+    "texto": "Ultimo aggiornamento: 2 gennaio 2027."
    }
   ]
  },

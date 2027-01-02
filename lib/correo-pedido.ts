@@ -1,5 +1,6 @@
 import type { Cliente } from "./cliente";
 import type { Idioma } from "./contenido";
+import { htmlCondiciones, textoCondiciones } from "./correo-condiciones";
 import { euros, ivaIncluido, tarifas, type cuentas } from "./ventas";
 
 export type Aviso = {
@@ -17,7 +18,7 @@ export type Aviso = {
 };
 export type Correo = { asunto: string; texto: string; html: string };
 
-const MARCA = "González-Regalado Gourmet";
+export const MARCA = "González-Regalado Gourmet";
 const AVISO = "Está pagado y el stock ya está descontado. Si el pedido no sigue adelante, hay que devolver el dinero en Stripe y cancelarlo para que las unidades vuelvan a la web.";
 const PRUEBA = "Pedido de prueba: no se ha cobrado dinero de verdad.";
 
@@ -33,9 +34,9 @@ const textos: Record<Idioma, {
   de: { recibido: "Wir haben Ihre Bestellung erhalten", gracias: "Vielen Dank für Ihre Bestellung", pedido: "Bestellung", productos: "Produkte", envio: "Versand", conTodo: "Gesamt inkl. MwSt. und Versand", entrega: "Lieferung an", pago: "Wir haben Ihre Zahlung erhalten. Ihre Bestellung ist bestätigt.", dudas: "Bei Fragen, oder falls Sie diese Bestellung nicht aufgegeben haben, antworten Sie bitte auf diese E-Mail." },
 };
 
-const enlaceCorreo = (email: string) => `mailto:${encodeURIComponent(email).replace("%40", "@")}`;
+export const enlaceCorreo = (email: string) => `mailto:${encodeURIComponent(email).replace("%40", "@")}`;
 const mayuscula = (texto: string) => texto.charAt(0).toUpperCase() + texto.slice(1);
-const nombreIdioma = (codigo: Idioma) =>
+export const nombreIdioma = (codigo: Idioma) =>
   codigo === "nb" ? "Noruego" : mayuscula(new Intl.DisplayNames("es", { type: "language" }).of(codigo) ?? codigo);
 const poblacion = (c: Cliente) => `${c.codigo_postal} ${c.localidad}${c.provincia && c.provincia !== c.localidad ? ` (${c.provincia})` : ""}`;
 const fechaDe = (a: Aviso, lang: Idioma) =>
@@ -59,14 +60,14 @@ const textoCompra = (a: Aviso, lang: Idioma) => [
 ];
 
 /** Lo que escribe el cliente pasa siempre por aquí antes de entrar en el HTML. */
-const e = (texto: string) => texto
+export const e = (texto: string) => texto
   .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
 // Los programas de correo no cargan hojas de estilo ni las fuentes de la web: tablas, estilos en
 // línea y Georgia, que es la fuente de reserva de la web. Los colores son los de `globals.css`.
-const SERIF = "font-family:Georgia,'Times New Roman',serif;";
+export const SERIF = "font-family:Georgia,'Times New Roman',serif;";
 const SANS = "font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;";
-const etiqueta = (texto: string) =>
+export const etiqueta = (texto: string) =>
   `<p style="margin:0 0 10px;${SANS}font-size:11px;line-height:16px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:#7d600f;">${texto}</p>`;
 const boton = (texto: string, enlace: string, fondo: string, color: string) =>
   `<a href="${e(enlace)}" style="display:inline-block;margin:0 8px 8px 0;padding:13px 20px;border:1px solid #0e0e11;background:${fondo};color:${color};${SANS}font-size:12px;line-height:16px;font-weight:600;letter-spacing:1px;text-decoration:none;text-transform:uppercase;">${texto}</a>`;
@@ -115,7 +116,7 @@ ${e(c.direccion)}<br>${e(poblacion(c))}<br>${e(c.pais)}
 </td></tr>`;
 
 /** `logo` es la dirección de la imagen; sin ella va el nombre escrito. `filas` ya es HTML. */
-function marco(p: { lang: Idioma; logo: string | null; previa: string; antetitulo: string; titulo: string; fecha: string; filas: string; pie: string }) {
+export function marco(p: { lang: Idioma; logo: string | null; previa: string; antetitulo: string; titulo: string; fecha: string; filas: string; pie: string }) {
   return `<!DOCTYPE html>
 <html lang="${p.lang}">
 <head>
@@ -150,7 +151,7 @@ ${p.filas}
 </html>`;
 }
 
-const filaDestacada = (html: string) => `
+export const filaDestacada = (html: string) => `
 <tr><td style="padding:24px 24px 0;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
 <td style="padding:16px 18px;background:#fcf7ec;border-left:2px solid #e8c570;${SANS}font-size:15px;line-height:24px;color:#17181c;word-break:break-word;">
@@ -212,11 +213,12 @@ export function correoCliente(a: Aviso, logo: string | null): Correo {
       `${t.entrega}:`, c.nombre, c.direccion, poblacion(c), c.pais, "",
       t.dudas, "",
       MARCA,
+      textoCondiciones(lang),
     ].join("\n"),
     html: marco({
       lang, logo,
       previa: `${pedido}. ${t.conTodo}: ${euros(lang, a.total)}`,
-      antetitulo: pedido, titulo: t.gracias, fecha: fechaDe(a, lang), pie: t.dudas,
+      antetitulo: pedido, titulo: t.gracias, fecha: fechaDe(a, lang), pie: t.dudas + htmlCondiciones(lang),
       filas: `${filaDestacada(t.pago)}${filasCompra(a, lang)}
 ${filaEntrega(c, lang)}
 <tr><td style="padding:0 0 32px;font-size:0;line-height:0;">&nbsp;</td></tr>`,

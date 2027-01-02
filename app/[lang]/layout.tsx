@@ -10,6 +10,7 @@ import {
 } from "@/lib/contenido";
 import CatalogoCarrito from "./products/catalogo-carrito";
 import Navegacion from "./navegacion";
+import { textosDesistir } from "./withdrawal/textos-desistir";
 import Colaboracion from "./colaboracion";
 import { Analytics } from "@vercel/analytics/next";
 
@@ -169,6 +170,13 @@ export default async function Layout({
                     </Link>
                   </li>
                 ))}
+                {/* Lo exige la ley: a la vista en todas las páginas y con estas palabras. */}
+                <li>
+                  <Link href={`/${lang}/withdrawal/`}
+                        className="inline-flex min-h-9 items-center font-semibold text-oro-tinta underline underline-offset-4">
+                    {textosDesistir[lang].enlace}
+                  </Link>
+                </li>
               </ul>
             </div>
           </div>

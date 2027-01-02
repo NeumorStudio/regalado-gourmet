@@ -200,6 +200,15 @@
    },
    {
     "tipo": "p",
+    "texto": "You can also exercise your right of withdrawal online, without registering, on the “Withdraw from contract here” page, linked at the foot of every page of the website. If you use it, we will send you an acknowledgement of receipt by email without undue delay, with the content of your statement and the date and time it was submitted."
+   },
+   {
+    "tipo": "a",
+    "texto": "Withdraw from contract here",
+    "href": "/en/withdrawal/"
+   },
+   {
+    "tipo": "p",
     "texto": "We will refund everything you have paid, including standard shipping costs, without undue delay and no later than 14 calendar days after you inform us of your decision. We will use the same means of payment, unless you arrange otherwise, and the refund will not cost you anything. We may withhold the refund until we have received the products or proof that you have returned them, whichever comes first."
    },
    {
@@ -212,15 +221,19 @@
    },
    {
     "tipo": "li",
-    "texto": "Products that may deteriorate or expire rapidly, such as sliced ham and cheese wedges, which must be kept refrigerated."
+    "texto": "Sealed products that are not suitable for return for health protection or hygiene reasons and that have been unsealed after delivery."
    },
    {
     "tipo": "li",
-    "texto": "Sealed products that are not suitable for return for health protection or hygiene reasons and that have been unsealed after delivery."
+    "texto": "Products that may deteriorate or expire rapidly because they must be kept refrigerated."
    },
    {
     "tipo": "p",
     "texto": "These exceptions do not affect your rights if a product arrives in poor condition or is not the one you ordered."
+   },
+   {
+    "tipo": "p",
+    "texto": "For long-life products that are still sealed, you do have the right to withdraw within the 14 calendar days."
    },
    {
     "tipo": "h3",
@@ -325,7 +338,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Last updated: 1 January 2027."
+    "texto": "Last updated: 2 January 2027."
    }
   ]
  },
@@ -371,6 +384,10 @@
    {
     "tipo": "li",
     "texto": "Data you send us voluntarily by email, telephone or message: name, company, contact details and the content of your enquiry."
+   },
+   {
+    "tipo": "li",
+    "texto": "Withdrawal details, if you withdraw through the website: name, order number, email and any products you indicate. To prevent abuse, failed attempts are recorded for a short period with the email in encoded form."
    },
    {
     "tipo": "li",
@@ -466,7 +483,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Last updated: 1 January 2027."
+    "texto": "Last updated: 2 January 2027."
    }
   ]
  },

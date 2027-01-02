@@ -200,6 +200,15 @@
    },
    {
     "tipo": "p",
+    "texto": "Vous pouvez aussi exercer votre droit de rétractation en ligne, sans inscription, sur la page « Renoncer au contrat ici », accessible au bas de toutes les pages du site. Si vous l’utilisez, nous vous enverrons sans retard injustifié un accusé de réception par e-mail, avec le contenu de votre déclaration ainsi que la date et l’heure de son envoi."
+   },
+   {
+    "tipo": "a",
+    "texto": "Renoncer au contrat ici",
+    "href": "/fr/withdrawal/"
+   },
+   {
+    "tipo": "p",
     "texto": "Nous vous rembourserons tout ce que vous avez payé, y compris les frais de livraison standard, sans retard injustifié et au plus tard 14 jours calendaires après que vous nous aurez informés de votre décision. Nous utiliserons le même moyen de paiement, sauf instruction contraire de votre part, et le remboursement ne vous coûtera rien. Nous pouvons différer le remboursement jusqu’à la réception des produits ou d’une preuve de leur renvoi, selon le premier de ces événements."
    },
    {
@@ -212,15 +221,19 @@
    },
    {
     "tipo": "li",
-    "texto": "Produits susceptibles de se détériorer ou de se périmer rapidement, comme le jambon tranché et les portions de fromage, qui doivent être conservés au frais."
+    "texto": "Produits scellés ne pouvant être renvoyés pour des raisons de protection de la santé ou d’hygiène et qui ont été descellés après la livraison."
    },
    {
     "tipo": "li",
-    "texto": "Produits scellés ne pouvant être renvoyés pour des raisons de protection de la santé ou d’hygiène et qui ont été descellés après la livraison."
+    "texto": "Produits susceptibles de se détériorer ou de se périmer rapidement parce qu’ils doivent être conservés au frais."
    },
    {
     "tipo": "p",
     "texto": "Ces exceptions n’affectent pas vos droits si un produit arrive en mauvais état ou n’est pas celui que vous avez commandé."
+   },
+   {
+    "tipo": "p",
+    "texto": "Pour les produits de longue conservation encore fermés, vous pouvez bien vous rétracter dans le délai de 14 jours calendaires."
    },
    {
     "tipo": "h3",
@@ -325,7 +338,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Dernière mise à jour : 1er janvier 2027."
+    "texto": "Dernière mise à jour : 2 janvier 2027."
    }
   ]
  },
@@ -371,6 +384,10 @@
    {
     "tipo": "li",
     "texto": "Les données que vous nous envoyez volontairement par courrier électronique, téléphone ou message : nom, entreprise, coordonnées et contenu de votre demande."
+   },
+   {
+    "tipo": "li",
+    "texto": "Les données de rétractation, si vous l’exercez sur le site : nom, numéro de commande, adresse électronique et produits que vous indiquez. Pour éviter les abus, les tentatives infructueuses sont enregistrées pendant une courte période avec l’adresse électronique sous forme codée."
    },
    {
     "tipo": "li",
@@ -466,7 +483,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Dernière mise à jour : 1er janvier 2027."
+    "texto": "Dernière mise à jour : 2 janvier 2027."
    }
   ]
  },

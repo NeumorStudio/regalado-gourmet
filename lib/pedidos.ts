@@ -71,3 +71,27 @@ export type Pagado = {
 /** Se puede repetir. Falla si lo cobrado no es el total del pedido. */
 export const pagarPedido = (id: string, pago: string, total: number) =>
   llamar<Pagado>("pagar_pedido", { p_id: id, p_pago: pago, p_total: total });
+
+export type Desistimiento = {
+  id: string;
+  /** Fecha y hora de la declaración, en ISO. Si se repite, la de la primera. */
+  recibido: string;
+  /** Si la tienda ya ha recibido el correo. */
+  avisado: boolean;
+  nombre: string;
+  /** Lo que ha escrito el cliente. Vacío: todo el pedido. */
+  productos: string;
+  numero: number;
+  email: string;
+  telefono: string;
+  pagado: string;
+  estado: string;
+  total: number;
+  prueba: boolean;
+  lineas: { descripcion: string; cantidad: number }[];
+};
+/** Guarda la declaración si el número y el correo son de un pedido pagado. No cancela ni devuelve nada. */
+export const desistirDe = (p: { numero: number; email: string; nombre: string; productos: string; idioma: Idioma; prueba: boolean }) =>
+  llamar<Desistimiento | { error: "NO_COINCIDE" | "DEMASIADOS" }>("desistir", { p });
+export const marcarDesistimiento = (id: string, avisado: boolean, acusado: boolean) =>
+  llamar<null>("desistimiento_enviado", { p_id: id, p_avisado: avisado, p_acusado: acusado });

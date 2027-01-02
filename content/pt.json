@@ -200,6 +200,15 @@
    },
    {
     "tipo": "p",
+    "texto": "Também pode exercer o seu direito em linha, sem necessidade de registo, na página «Retratar-se do contrato aqui», com ligação no rodapé de todo o sítio. Se a utilizar, enviaremos sem demora injustificada um aviso de receção por e-mail, com o conteúdo da sua declaração e a data e a hora da apresentação."
+   },
+   {
+    "tipo": "a",
+    "texto": "Retratar-se do contrato aqui",
+    "href": "/pt/withdrawal/"
+   },
+   {
+    "tipo": "p",
     "texto": "Devolveremos tudo o que tiver pago, incluindo os custos de envio normal, sem demora injustificada e, no máximo, em 14 dias de calendário a contar da comunicação da sua decisão. Utilizaremos o mesmo meio de pagamento, salvo indicação sua em contrário, e o reembolso não terá qualquer custo para si. Podemos reter o reembolso até recebermos os produtos ou uma prova de que os devolveu, consoante o que ocorrer primeiro."
    },
    {
@@ -212,15 +221,19 @@
    },
    {
     "tipo": "li",
-    "texto": "Produtos suscetíveis de se deteriorarem ou de ficarem rapidamente fora de prazo, como o presunto fatiado e as cunhas de queijo, que precisam de refrigeração."
+    "texto": "Produtos selados que não possam ser devolvidos por motivos de proteção da saúde ou de higiene e que tenham sido abertos após a entrega."
    },
    {
     "tipo": "li",
-    "texto": "Produtos selados que não possam ser devolvidos por motivos de proteção da saúde ou de higiene e que tenham sido abertos após a entrega."
+    "texto": "Produtos suscetíveis de se deteriorarem ou de ficarem rapidamente fora de prazo por precisarem de ser conservados no frio."
    },
    {
     "tipo": "p",
     "texto": "Estas exceções não afetam os seus direitos se um produto chegar em mau estado ou não for o que encomendou."
+   },
+   {
+    "tipo": "p",
+    "texto": "No caso dos produtos de longa conservação que continuem fechados, pode exercer o direito de livre resolução no prazo de 14 dias de calendário."
    },
    {
     "tipo": "h3",
@@ -325,7 +338,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Última atualização: 1 de janeiro de 2027."
+    "texto": "Última atualização: 2 de janeiro de 2027."
    }
   ]
  },
@@ -371,6 +384,10 @@
    {
     "tipo": "li",
     "texto": "Os dados que nos envia voluntariamente por correio eletrónico, telefone ou mensagem: nome, empresa, dados de contacto e o conteúdo da sua questão."
+   },
+   {
+    "tipo": "li",
+    "texto": "Os dados da retratação, se a exercer no sítio: nome, número da encomenda, correio eletrónico e os produtos que indicar. Para evitar abusos, as tentativas falhadas são registadas durante um breve período com o correio eletrónico codificado."
    },
    {
     "tipo": "li",
@@ -466,7 +483,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Última atualização: 1 de janeiro de 2027."
+    "texto": "Última atualização: 2 de janeiro de 2027."
    }
   ]
  },

@@ -10,7 +10,7 @@ import type { Desistimiento } from "./pedidos";
 type Direccion = { name: string; address: string };
 
 /** Sale del buzón de CORREO_USUARIO. */
-async function enviar(de: string, para: string | Direccion, responderA: string | Direccion, crear: (logo: string | null) => Correo) {
+async function enviar(de: string, para: string | Direccion, responderA: string | Direccion, crear: (logo: string | null) => Correo, copia?: string) {
   const { CORREO_SERVIDOR, CORREO_USUARIO, CORREO_CLAVE } = process.env;
   if (!CORREO_SERVIDOR || !CORREO_USUARIO || !CORREO_CLAVE) {
     throw new Error("Faltan CORREO_SERVIDOR, CORREO_USUARIO o CORREO_CLAVE");
@@ -27,6 +27,7 @@ async function enviar(de: string, para: string | Direccion, responderA: string |
   await transporte.sendMail({
     from: { name: de, address: CORREO_USUARIO },
     to: para,
+    cc: copia,
     replyTo: responderA,
     subject: asunto,
     text: texto,
@@ -46,9 +47,9 @@ export const avisarDesistimiento = (d: Desistimiento, lang: Idioma) =>
 export const acusarDesistimiento = (d: Desistimiento, lang: Idioma) =>
   enviar("González-Regalado Gourmet", { name: d.nombre, address: d.email }, tienda(), (logo) => correoAcuse(d, lang, logo));
 
-/** A la tienda. Responder escribe al cliente. */
+/** A la tienda, con copia a PEDIDOS_COPIA (opcional; varias direcciones, separadas por comas). Responder escribe al cliente. */
 export const avisarPedido = (a: Aviso) =>
-  enviar("Pedidos web", tienda(), comprador(a), (logo) => correoTienda(a, logo));
+  enviar("Pedidos web", tienda(), comprador(a), (logo) => correoTienda(a, logo), process.env.PEDIDOS_COPIA);
 
 /** A quien compra. Responder escribe a la tienda. */
 export const confirmarPedido = (a: Aviso) =>

@@ -42,6 +42,7 @@ la raíz.
 | A dónde se envía | países, `ENVIOS` en `lib/paises.ts`; códigos postales excluidos, `lib/cliente.ts` |
 | Diseño y textos de los dos correos del pedido | `lib/correo-pedido.ts` |
 | A quién avisa un pedido | Variable `PEDIDOS_PARA`; sin ella, el correo de contacto |
+| Quién recibe copia del aviso de pedido | Variable `PEDIDOS_COPIA`, opcional; varias direcciones, separadas por comas |
 | Desde qué buzón avisa | Variables `CORREO_SERVIDOR`, `CORREO_USUARIO` y `CORREO_CLAVE`. El de la tienda es `smtp.dondominio.com` |
 | Ferias y eventos | `content/ferias.json` |
 | Entrevistas y prensa | `content/publicaciones.json` |

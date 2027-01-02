@@ -1381,13 +1381,13 @@
      "de": "SCHAFMILCH (98,32 %), Salz (1,56 %), Milchsäurekulturen (0,06 %) und Lab (0,06 %)."
     },
     "alergenos": {
-     "es": "Contiene leche. Sin lactosa, según el elaborador.",
-     "en": "Contains milk. Lactose-free, according to the producer.",
-     "nb": "Inneholder melk. Laktosefri, ifølge produsenten.",
-     "fr": "Contient du lait. Sans lactose, selon le producteur.",
-     "pt": "Contém leite. Sem lactose, segundo o produtor.",
-     "it": "Contiene latte. Senza lattosio, secondo il produttore.",
-     "de": "Enthält Milch. Laktosefrei laut Hersteller."
+     "es": "Contiene leche. Sin lactosa.",
+     "en": "Contains milk. Lactose-free.",
+     "nb": "Inneholder melk. Laktosefri.",
+     "fr": "Contient du lait. Sans lactose.",
+     "pt": "Contém leite. Sem lactose.",
+     "it": "Contiene latte. Senza lattosio.",
+     "de": "Enthält Milch. Laktosefrei."
     },
     "denominacion": "D.O.P. Queso Manchego",
     "conservacion": {

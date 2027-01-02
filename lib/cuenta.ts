@@ -27,14 +27,16 @@ export type Cuenta = {
     lineas: (Linea & { descripcion: string; precio: number; iva: number })[];
   }[];
 };
-type Sesion = { access_token: string; refresh_token: string; expires_in: number; user: { id: string } };
+type Sesion = { access_token: string; refresh_token: string; user: { id: string } };
 
 const ACCESO = "gr_acceso";
 const RENOVAR = "gr_renovar";
 /** La única que lee el navegador, y no lleva datos: evita preguntar al servidor por quien no ha entrado. */
 const MARCA = "gr_cuenta";
+/** Lo que vale la marca cuando el cliente ha pedido que la sesión dure. */
+const LARGA = "30";
 const TERMINADA = new Set(["validation_failed", "refresh_token_not_found", "refresh_token_already_used", "session_not_found", "session_expired", "user_not_found", "user_banned"]);
-/** Días sin entrar hasta que hay que pedir otro código. */
+/** Sin entrar, hasta que hay que pedir otro código. Solo si el cliente lo elige: una sesión que sobrevive al navegador necesita su permiso. */
 const DURACION = 30 * 24 * 60 * 60;
 
 function entorno() {
@@ -102,13 +104,22 @@ async function comprobar(email: string, codigo: string): Promise<Sesion | "codig
   return r.status === 429 ? "demasiados" : "codigo";
 }
 
-async function recordar(s: Sesion) {
+async function recordar(s: Sesion, larga: boolean) {
   const c = await cookies();
-  const comun = { secure: true, sameSite: "lax", path: "/" } as const;
-  // Caduca un minuto antes que el permiso: cuando falta, toca renovar.
-  c.set(ACCESO, s.access_token, { ...comun, httpOnly: true, maxAge: Math.max(s.expires_in - 60, 1) });
-  c.set(RENOVAR, s.refresh_token, { ...comun, httpOnly: true, maxAge: DURACION });
-  c.set(MARCA, "1", { ...comun, maxAge: DURACION });
+  // Sin `maxAge`, el navegador las borra al cerrarse.
+  const comun = { secure: true, sameSite: "lax", path: "/", ...(larga && { maxAge: DURACION }) } as const;
+  c.set(ACCESO, s.access_token, { ...comun, httpOnly: true });
+  c.set(RENOVAR, s.refresh_token, { ...comun, httpOnly: true });
+  c.set(MARCA, larga ? LARGA : "1", comun);
+}
+
+/** Si al permiso le queda más de un minuto. Lo comprueba la base; aquí solo se evita una llamada que va a fallar. */
+function vale(token: string) {
+  try {
+    return JSON.parse(Buffer.from(token.split(".")[1], "base64url").toString()).exp * 1000 > Date.now() + 60_000;
+  } catch {
+    return false;
+  }
 }
 
 async function olvidar() {
@@ -120,13 +131,13 @@ async function olvidar() {
 async function acceso(): Promise<string | null> {
   const c = await cookies();
   const vigente = c.get(ACCESO)?.value;
-  if (vigente) return vigente;
+  if (vigente && vale(vigente)) return vigente;
   const renovar = c.get(RENOVAR)?.value;
   if (renovar) {
     const r = await llamar("/auth/v1/token?grant_type=refresh_token", { cuerpo: { refresh_token: renovar } });
     if (r.ok) {
       const s: Sesion = await r.json();
-      await recordar(s);
+      await recordar(s, c.get(MARCA)?.value === LARGA);
       return s.access_token;
     }
     // Solo se cierra si la sesión ha terminado de verdad. Un fallo pasajero la conserva.
@@ -151,10 +162,10 @@ async function comoCliente(funcion: string, cuerpo: unknown) {
 }
 
 /** Entra con el código del correo. Devuelve por qué no, o null si ha entrado. */
-export async function abrirSesion(email: string, codigo: string) {
+export async function abrirSesion(email: string, codigo: string, larga: boolean) {
   const s = await comprobar(email, codigo);
   if (typeof s === "string") return s;
-  await recordar(s);
+  await recordar(s, larga);
   return null;
 }
 

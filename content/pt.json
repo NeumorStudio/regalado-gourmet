@@ -276,7 +276,15 @@
    },
    {
     "tipo": "p",
-    "texto": "Pode apresentar uma reclamação por e-mail, por telefone ou por carta, com os contactos do ponto 1. Responderemos o mais depressa possível e, em qualquer caso, no prazo máximo de 15 dias. Pode também recorrer aos serviços de defesa do consumidor do seu município ou região."
+    "texto": "Pode apresentar uma reclamação por e-mail, por telefone ou por carta, com os contactos do ponto 1. Responderemos o mais depressa possível e, em qualquer caso, no prazo máximo de 15 dias."
+   },
+   {
+    "tipo": "p",
+    "texto": "Pode também obter o formulário oficial de reclamação do Governo Regional da Andaluzia em www.consumoresponde.es e apresentá-lo na morada ou no e-mail do ponto 1. Nesse caso, responderemos no prazo máximo de 10 dias úteis."
+   },
+   {
+    "tipo": "p",
+    "texto": "Se não ficar satisfeito, pode recorrer aos serviços de defesa do consumidor do seu município ou região e pedir uma mediação ou uma arbitragem de consumo. É voluntário: na nossa resposta diremos se aceitamos."
    },
    {
     "tipo": "h2",
@@ -430,7 +438,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Os pagamentos são geridos pela Stripe Payments Europe, Ltd. (Irlanda), que trata os dados necessários para cobrar e prevenir a fraude e pode transferi-los para fora da União Europeia com as garantias previstas no RGPD. Nós não recebemos os dados do cartão."
+    "texto": "Os pagamentos são geridos pela Stripe Payments Europe, Ltd. (Irlanda), que trata os dados necessários para cobrar e prevenir a fraude e pode transferi-los para fora da União Europeia com as garantias previstas no RGPD. Nós não recebemos os dados do cartão. Se algum fornecedor tratar dados a partir de fora da União Europeia, fá-lo com as garantias previstas no RGPD. Pode pedir-nos mais informações sobre elas."
    },
    {
     "tipo": "p",
@@ -442,7 +450,39 @@
    },
    {
     "tipo": "p",
-    "texto": "Os dados das questões e da relação comercial são conservados enquanto durar a relação e, depois, durante os prazos de prescrição das responsabilidades legais. Os registos técnicos são conservados de acordo com a política do fornecedor de alojamento. Os dados das encomendas são conservados durante os prazos exigidos pelas obrigações fiscais e contabilísticas e enquanto puderem ser apresentadas reclamações. Os dados da sua conta são conservados até que a elimine. Eliminá-la não apaga as encomendas já feitas, que seguem estes prazos."
+    "texto": "Conservamos os dados apenas durante estes prazos:"
+   },
+   {
+    "tipo": "li",
+    "texto": "Encomendas pagas: 6 anos a contar do último lançamento contabilístico do exercício, como exige o artigo 30.º do Código Comercial espanhol. Depois, e até se completarem 8 anos desde a entrega, ficam bloqueadas e só são usadas para tratar eventuais reclamações: a garantia legal dura 3 anos e pode reclamar-se durante os 5 seguintes ao aparecimento do problema."
+   },
+   {
+    "tipo": "li",
+    "texto": "Encomendas que não chegam a ser pagas: 1 ano, no máximo."
+   },
+   {
+    "tipo": "li",
+    "texto": "Correspondência sobre encomendas, orçamentos e relação comercial: 6 anos, pela mesma obrigação do Código Comercial. Outras questões: 1 ano a contar da última comunicação."
+   },
+   {
+    "tipo": "li",
+    "texto": "Formulários oficiais de reclamação: 4 anos a contar da nossa resposta, como exige o Decreto 82/2022 do Governo Regional da Andaluzia."
+   },
+   {
+    "tipo": "li",
+    "texto": "Dados da sua conta: até que a elimine. Eliminá-la não apaga as encomendas já feitas, que seguem os seus próprios prazos."
+   },
+   {
+    "tipo": "li",
+    "texto": "Registo de pedidos de códigos e endereços de correio eletrónico com os quais nunca se entrou: 1 dia. São apagados com o pedido de código seguinte."
+   },
+   {
+    "tipo": "li",
+    "texto": "Registos técnicos de ligação: de acordo com a política do fornecedor de alojamento."
+   },
+   {
+    "tipo": "p",
+    "texto": "Quando o prazo termina, os dados são apagados."
    },
    {
     "tipo": "h2",
@@ -450,7 +490,11 @@
    },
    {
     "tipo": "p",
-    "texto": "Este sítio não utiliza cookies próprios nem de terceiros que exijam consentimento, pelo que não apresenta banner de cookies. Se entrar na sua conta, usamos cookies técnicos apenas para manter a sua sessão. Expiram após 30 dias sem utilização ou quando a termina."
+    "texto": "Este sítio não utiliza cookies de publicidade nem de rastreamento e, por isso, só apresenta um aviso, sem nada para aceitar ou recusar. Se entrar na sua conta, usamos cookies técnicos apenas para manter a sua sessão. São apagados ao fechar o navegador ou a sessão, e só duram 30 dias sem utilização se marcar essa opção ao entrar."
+   },
+   {
+    "tipo": "p",
+    "texto": "O carrinho é guardado no seu próprio navegador, sem cookies, para que não o perca. Também fica guardado que já leu o aviso. Enquanto paga ou espera por um código, também são guardados aí os dados que escreveu, até terminar ou fechar o separador. A página de pagamento é da Stripe e usa os seus próprios cookies."
    },
    {
     "tipo": "h2",
@@ -458,7 +502,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Pode exercer os direitos de acesso, retificação, apagamento, oposição, limitação do tratamento e portabilidade escrevendo para contacto@regaladogourmet.com, indicando o direito que exerce e anexando cópia de um documento de identificação. Se tiver conta, pode corrigir os seus dados guardados e eliminá-la no próprio sítio."
+    "texto": "Pode exercer os direitos de acesso, retificação, apagamento, oposição, limitação do tratamento e portabilidade escrevendo para contacto@regaladogourmet.com e indicando o direito que exerce. É gratuito e responderemos no prazo máximo de um mês. Só lhe pediremos que comprove a sua identidade se tivermos dúvidas razoáveis sobre ela. Se tiver conta, pode corrigir os seus dados guardados e eliminá-la no próprio sítio."
    },
    {
     "tipo": "p",
@@ -604,7 +648,7 @@
    },
    {
     "tipo": "p",
-    "texto": "O tratamento de dados pessoais é descrito na Política de Privacidade. Este sítio não utiliza cookies nem outras tecnologias de rastreamento que exijam consentimento."
+    "texto": "O tratamento de dados pessoais é descrito na Política de Privacidade. Este sítio não utiliza cookies de publicidade nem de rastreamento."
    },
    {
     "tipo": "a",

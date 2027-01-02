@@ -100,7 +100,9 @@ export function Formulario({ lang, paises, prefijos, lineas, total, correo, erro
       </div>
       <p className="mt-4 font-sans text-xs leading-relaxed text-tinta-2">
         {t.uso}{" "}
-        <Link href={`/${lang}/privacy/`} target="_blank" className="text-oro-tinta underline underline-offset-2">{t.privacidad}</Link>.
+        <Link href={`/${lang}/privacy/`} target="_blank" className="text-oro-tinta underline underline-offset-2">{t.privacidad}</Link>.{" "}
+        {t.acepta}{" "}
+        <Link href={`/${lang}/terms/`} target="_blank" className="text-oro-tinta underline underline-offset-2">{t.terminos}</Link>.
       </p>
       <div ref={aviso} role="alert" className="font-sans text-sm">
         {error && (

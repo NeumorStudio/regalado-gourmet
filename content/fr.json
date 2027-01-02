@@ -276,7 +276,15 @@
    },
    {
     "tipo": "p",
-    "texto": "Vous pouvez présenter une réclamation par e-mail, par téléphone ou par courrier, aux coordonnées de l’article 1. Nous vous répondrons dès que possible et, en tout état de cause, dans un délai maximal de 15 jours. Vous pouvez aussi vous adresser aux services de la consommation de votre commune ou de votre région."
+    "texto": "Vous pouvez présenter une réclamation par e-mail, par téléphone ou par courrier, aux coordonnées de l’article 1. Nous vous répondrons dès que possible et, en tout état de cause, dans un délai maximal de 15 jours."
+   },
+   {
+    "tipo": "p",
+    "texto": "Vous pouvez aussi obtenir le formulaire officiel de réclamation du gouvernement régional d’Andalousie sur www.consumoresponde.es et nous le remettre à l’adresse postale ou électronique de l’article 1. Dans ce cas, nous vous répondrons dans un délai maximal de 10 jours ouvrables."
+   },
+   {
+    "tipo": "p",
+    "texto": "Si vous n’êtes pas satisfait, vous pouvez vous adresser aux services de la consommation de votre commune ou de votre région et demander une médiation ou un arbitrage de consommation. C’est volontaire : dans notre réponse, nous vous dirons si nous l’acceptons."
    },
    {
     "tipo": "h2",
@@ -430,7 +438,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Les paiements sont gérés par Stripe Payments Europe, Ltd. (Irlande), qui traite les données nécessaires à l'encaissement et à la prévention de la fraude et peut les transférer hors de l'Union européenne avec les garanties prévues par le RGPD. Nous ne recevons pas les données de la carte."
+    "texto": "Les paiements sont gérés par Stripe Payments Europe, Ltd. (Irlande), qui traite les données nécessaires à l'encaissement et à la prévention de la fraude et peut les transférer hors de l'Union européenne avec les garanties prévues par le RGPD. Nous ne recevons pas les données de la carte. Si un prestataire traite des données depuis un pays situé hors de l'Union européenne, il le fait avec les garanties prévues par le RGPD. Vous pouvez nous demander plus d'informations à leur sujet."
    },
    {
     "tipo": "p",
@@ -442,7 +450,39 @@
    },
    {
     "tipo": "p",
-    "texto": "Les données relatives aux demandes et à la relation commerciale sont conservées pendant la durée de la relation puis, ensuite, pendant les délais de prescription des responsabilités légales. Les journaux techniques sont conservés selon la politique de l'hébergeur. Les données des commandes sont conservées pendant les durées exigées par les obligations fiscales et comptables et tant que des réclamations peuvent être présentées. Les données de votre compte sont conservées jusqu'à ce que vous le supprimiez. Sa suppression n'efface pas les commandes déjà passées, qui suivent ces durées."
+    "texto": "Nous conservons les données uniquement pendant les durées suivantes :"
+   },
+   {
+    "tipo": "li",
+    "texto": "Commandes payées : 6 ans à compter de la dernière écriture comptable de l'exercice, comme l'exige l'article 30 du Code de commerce espagnol. Ensuite, et jusqu'à 8 ans après la livraison, elles sont bloquées et ne servent qu'à traiter d'éventuelles réclamations : la garantie légale dure 3 ans et il est possible de réclamer pendant les 5 ans qui suivent l'apparition du problème."
+   },
+   {
+    "tipo": "li",
+    "texto": "Commandes jamais payées : 1 an au maximum."
+   },
+   {
+    "tipo": "li",
+    "texto": "Correspondance relative aux commandes, aux devis et à la relation commerciale : 6 ans, en vertu de la même obligation du Code de commerce. Autres demandes : 1 an à compter de la dernière communication."
+   },
+   {
+    "tipo": "li",
+    "texto": "Formulaires officiels de réclamation : 4 ans à compter de notre réponse, comme l'exige le décret 82/2022 du gouvernement régional d'Andalousie."
+   },
+   {
+    "tipo": "li",
+    "texto": "Données de votre compte : jusqu'à ce que vous le supprimiez. Sa suppression n'efface pas les commandes déjà passées, qui suivent leurs propres durées."
+   },
+   {
+    "tipo": "li",
+    "texto": "Registre des demandes de codes et adresses électroniques jamais utilisées pour se connecter : 1 jour. Elles sont effacées lors de la demande de code suivante."
+   },
+   {
+    "tipo": "li",
+    "texto": "Journaux techniques de connexion : selon la politique de l'hébergeur."
+   },
+   {
+    "tipo": "p",
+    "texto": "À la fin de ces durées, les données sont effacées."
    },
    {
     "tipo": "h2",
@@ -450,7 +490,11 @@
    },
    {
     "tipo": "p",
-    "texto": "Ce site n'utilise pas de cookies propres ou de tiers nécessitant un consentement et n'affiche donc pas de bandeau de cookies. Si vous vous connectez à votre compte, nous utilisons des cookies techniques uniquement pour maintenir votre session. Ils expirent après 30 jours sans utilisation ou lorsque vous vous déconnectez."
+    "texto": "Ce site n'utilise pas de cookies publicitaires ou de suivi et n'affiche donc qu'un simple avis, sans rien à accepter ni à refuser. Si vous vous connectez à votre compte, nous utilisons des cookies techniques uniquement pour maintenir votre session. Ils sont effacés lorsque vous fermez le navigateur ou que vous vous déconnectez, et ne durent 30 jours sans utilisation que si vous cochez cette option en vous connectant."
+   },
+   {
+    "tipo": "p",
+    "texto": "Le panier est enregistré dans votre propre navigateur, sans cookies, afin que vous ne le perdiez pas. Le fait que vous avez lu l'avis y est aussi enregistré. Pendant que vous payez ou que vous attendez un code, les données que vous avez saisies y sont également enregistrées, jusqu'à ce que vous ayez terminé ou que vous fermiez l'onglet. La page de paiement appartient à Stripe et utilise ses propres cookies."
    },
    {
     "tipo": "h2",
@@ -458,7 +502,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Vous pouvez exercer vos droits d'accès, de rectification, d'effacement, d'opposition, de limitation du traitement et de portabilité en écrivant à contacto@regaladogourmet.com, en indiquant le droit exercé et en joignant une copie d'une pièce d'identité. Si vous avez un compte, vous pouvez corriger vos données enregistrées et le supprimer directement sur le site."
+    "texto": "Vous pouvez exercer vos droits d'accès, de rectification, d'effacement, d'opposition, de limitation du traitement et de portabilité en écrivant à contacto@regaladogourmet.com et en indiquant le droit exercé. C'est gratuit et nous vous répondrons dans un délai maximal d'un mois. Nous ne vous demanderons de justifier votre identité qu'en cas de doute raisonnable. Si vous avez un compte, vous pouvez corriger vos données enregistrées et le supprimer directement sur le site."
    },
    {
     "tipo": "p",
@@ -604,7 +648,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Le traitement des données personnelles est décrit dans la Politique de confidentialité. Ce site n'utilise pas de cookies ni d'autres technologies de suivi nécessitant un consentement."
+    "texto": "Le traitement des données personnelles est décrit dans la Politique de confidentialité. Ce site n'utilise pas de cookies publicitaires ou de suivi."
    },
    {
     "tipo": "a",

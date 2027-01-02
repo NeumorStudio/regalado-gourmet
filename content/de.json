@@ -276,7 +276,15 @@
    },
    {
     "tipo": "p",
-    "texto": "Beschwerden können Sie per E-Mail, telefonisch oder per Brief über die Kontaktdaten in Abschnitt 1 einreichen. Wir antworten so bald wie möglich, in jedem Fall innerhalb von höchstens 15 Tagen. Sie können sich auch an die Verbraucherstellen Ihrer Gemeinde oder Region wenden."
+    "texto": "Beschwerden können Sie per E-Mail, telefonisch oder per Brief über die Kontaktdaten in Abschnitt 1 einreichen. Wir antworten so bald wie möglich, in jedem Fall innerhalb von höchstens 15 Tagen."
+   },
+   {
+    "tipo": "p",
+    "texto": "Sie können auch das amtliche Beschwerdeformular der Regionalregierung von Andalusien unter www.consumoresponde.es erhalten und es uns an die Post- oder E-Mail-Adresse in Abschnitt 1 senden. In diesem Fall antworten wir innerhalb von höchstens 10 Werktagen."
+   },
+   {
+    "tipo": "p",
+    "texto": "Wenn Sie nicht zufrieden sind, können Sie sich an die Verbraucherstellen Ihrer Gemeinde oder Region wenden und eine Verbraucherschlichtung oder ein Schiedsverfahren beantragen. Die Teilnahme ist freiwillig: In unserer Antwort teilen wir Ihnen mit, ob wir zustimmen."
    },
    {
     "tipo": "h2",
@@ -430,7 +438,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Die Zahlungen werden von Stripe Payments Europe, Ltd. (Irland) abgewickelt. Stripe verarbeitet die Daten, die für die Zahlung und zur Betrugsprävention nötig sind, und kann sie mit den in der DSGVO vorgesehenen Garantien in Länder außerhalb der Europäischen Union übermitteln. Wir erhalten die Kartendaten nicht."
+    "texto": "Die Zahlungen werden von Stripe Payments Europe, Ltd. (Irland) abgewickelt. Stripe verarbeitet die Daten, die für die Zahlung und zur Betrugsprävention nötig sind, und kann sie mit den in der DSGVO vorgesehenen Garantien in Länder außerhalb der Europäischen Union übermitteln. Wir erhalten die Kartendaten nicht. Verarbeitet ein Anbieter Daten von außerhalb der Europäischen Union, geschieht dies mit den in der DSGVO vorgesehenen Garantien. Auf Anfrage geben wir Ihnen nähere Auskunft dazu."
    },
    {
     "tipo": "p",
@@ -442,7 +450,39 @@
    },
    {
     "tipo": "p",
-    "texto": "Daten aus Anfragen und der Geschäftsbeziehung werden für die Dauer der Beziehung und danach für die Verjährungsfristen etwaiger rechtlicher Ansprüche gespeichert. Technische Protokolle werden gemäß den Richtlinien des Hosting-Anbieters gespeichert. Bestelldaten werden so lange gespeichert, wie es steuer- und buchhaltungsrechtliche Pflichten verlangen und solange Ansprüche geltend gemacht werden können. Die Daten Ihres Kontos werden gespeichert, bis Sie es löschen. Die Löschung entfernt keine bereits aufgegebenen Bestellungen; für diese gelten die genannten Fristen."
+    "texto": "Wir speichern die Daten nur für diese Zeiträume:"
+   },
+   {
+    "tipo": "li",
+    "texto": "Bezahlte Bestellungen: 6 Jahre ab der letzten Buchung des Geschäftsjahres, wie es Artikel 30 des spanischen Handelsgesetzbuchs verlangt. Danach sind sie bis zum Ablauf von 8 Jahren ab der Lieferung gesperrt und werden nur zur Bearbeitung möglicher Ansprüche verwendet: Die gesetzliche Gewährleistung beträgt 3 Jahre, und Ansprüche können 5 Jahre lang ab Auftreten des Mangels geltend gemacht werden."
+   },
+   {
+    "tipo": "li",
+    "texto": "Nie bezahlte Bestellungen: höchstens 1 Jahr."
+   },
+   {
+    "tipo": "li",
+    "texto": "Schriftverkehr zu Bestellungen, Angeboten und zur Geschäftsbeziehung: 6 Jahre aufgrund derselben Pflicht des Handelsgesetzbuchs. Sonstige Anfragen: 1 Jahr ab der letzten Mitteilung."
+   },
+   {
+    "tipo": "li",
+    "texto": "Amtliche Beschwerdeformulare: 4 Jahre ab unserer Antwort, wie es das Dekret 82/2022 der Regionalregierung von Andalusien verlangt."
+   },
+   {
+    "tipo": "li",
+    "texto": "Daten Ihres Kontos: bis Sie es löschen. Die Löschung entfernt keine bereits aufgegebenen Bestellungen; für diese gelten eigene Fristen."
+   },
+   {
+    "tipo": "li",
+    "texto": "Aufzeichnung der Codeanforderungen und E-Mail-Adressen, mit denen nie eine Anmeldung erfolgt ist: 1 Tag. Sie werden bei der nächsten Codeanforderung gelöscht."
+   },
+   {
+    "tipo": "li",
+    "texto": "Technische Verbindungsprotokolle: gemäß den Richtlinien des Hosting-Anbieters."
+   },
+   {
+    "tipo": "p",
+    "texto": "Nach Ablauf der Frist werden die Daten gelöscht."
    },
    {
     "tipo": "h2",
@@ -450,7 +490,11 @@
    },
    {
     "tipo": "p",
-    "texto": "Diese Website verwendet keine eigenen oder fremden Cookies, die eine Einwilligung erfordern, und zeigt daher kein Cookie-Banner an. Wenn Sie sich in Ihrem Konto anmelden, verwenden wir technische Cookies nur, um Ihre Sitzung aufrechtzuerhalten. Sie laufen nach 30 Tagen ohne Nutzung oder beim Abmelden ab."
+    "texto": "Diese Website verwendet keine Werbe- oder Tracking-Cookies und zeigt daher nur einen Hinweis an, bei dem nichts anzunehmen oder abzulehnen ist. Wenn Sie sich in Ihrem Konto anmelden, verwenden wir technische Cookies nur, um Ihre Sitzung aufrechtzuerhalten. Sie werden gelöscht, wenn Sie den Browser schließen oder sich abmelden, und bleiben nur dann 30 Tage ohne Nutzung bestehen, wenn Sie diese Option bei der Anmeldung ankreuzen."
+   },
+   {
+    "tipo": "p",
+    "texto": "Der Warenkorb wird ohne Cookies in Ihrem eigenen Browser gespeichert, damit er nicht verloren geht. Dort wird auch gespeichert, dass Sie den Hinweis gelesen haben. Während Sie bezahlen oder auf einen Code warten, werden dort auch die eingegebenen Daten gespeichert, bis Sie fertig sind oder den Tab schließen. Die Zahlungsseite gehört Stripe und verwendet eigene Cookies."
    },
    {
     "tipo": "h2",
@@ -458,7 +502,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Sie können Ihre Rechte auf Auskunft, Berichtigung, Löschung, Widerspruch, Einschränkung der Verarbeitung und Datenübertragbarkeit ausüben, indem Sie an contacto@regaladogourmet.com schreiben, das ausgeübte Recht angeben und eine Kopie eines Ausweisdokuments beifügen. Wenn Sie ein Konto haben, können Sie Ihre gespeicherten Daten direkt auf der Website berichtigen und das Konto dort löschen."
+    "texto": "Sie können Ihre Rechte auf Auskunft, Berichtigung, Löschung, Widerspruch, Einschränkung der Verarbeitung und Datenübertragbarkeit ausüben, indem Sie an contacto@regaladogourmet.com schreiben und das ausgeübte Recht angeben. Das ist kostenlos, und wir antworten innerhalb von höchstens einem Monat. Einen Identitätsnachweis verlangen wir nur bei begründeten Zweifeln. Wenn Sie ein Konto haben, können Sie Ihre gespeicherten Daten direkt auf der Website berichtigen und das Konto dort löschen."
    },
    {
     "tipo": "p",
@@ -604,7 +648,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Die Verarbeitung personenbezogener Daten ist in der Datenschutzerklärung beschrieben. Diese Website verwendet keine Cookies oder sonstigen Tracking-Technologien, die eine Einwilligung erfordern."
+    "texto": "Die Verarbeitung personenbezogener Daten ist in der Datenschutzerklärung beschrieben. Diese Website verwendet keine Werbe- oder Tracking-Cookies."
    },
    {
     "tipo": "a",

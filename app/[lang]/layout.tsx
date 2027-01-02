@@ -11,6 +11,7 @@ import {
 import CatalogoCarrito from "./products/catalogo-carrito";
 import Navegacion from "./navegacion";
 import Colaboracion from "./colaboracion";
+import AvisoCookies from "./aviso-cookies";
 import { textosCuenta } from "./account/textos-cuenta";
 import { Analytics } from "@vercel/analytics/next";
 
@@ -197,8 +198,9 @@ export default async function Layout({
         </footer>
 
         {/* Panel en el dashboard de Vercel: páginas, país, referrer, dispositivo.
-            Agregado y sin cookies, así que no pide banner de consentimiento. */}
+            Agregado y sin cookies, así que no hay que pedir consentimiento. */}
         <Analytics />
+        <AvisoCookies lang={lang as Idioma} />
       </body>
     </html>
   );

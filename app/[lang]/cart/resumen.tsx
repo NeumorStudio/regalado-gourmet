@@ -83,7 +83,7 @@ export default function Resumen({ email, paises, prefijos }: { email: string; pa
         guardarVisita(null);
       }
       // Quien no ha entrado no espera, y quien sí, como mucho tres segundos. Lo escrito antes de ir a pagar manda sobre lo guardado.
-      const mio = !numero && document.cookie.includes("gr_cuenta=1")
+      const mio = !numero && document.cookie.includes("gr_cuenta=")
         ? await Promise.race([misDatos().catch(() => null), new Promise<null>((r) => setTimeout(r, 3000, null))]) : null;
       if (mio) {
         const { cliente, prefijo } = visita ?? desdeCuenta(mio.datos ?? {}, prefijos);

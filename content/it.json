@@ -276,7 +276,15 @@
    },
    {
     "tipo": "p",
-    "texto": "Può presentare un reclamo per e-mail, per telefono o per lettera, ai recapiti del punto 1. Le risponderemo il prima possibile e, in ogni caso, entro un termine massimo di 15 giorni. Può inoltre rivolgersi ai servizi per i consumatori del Suo comune o della Sua regione."
+    "texto": "Può presentare un reclamo per e-mail, per telefono o per lettera, ai recapiti del punto 1. Le risponderemo il prima possibile e, in ogni caso, entro un termine massimo di 15 giorni."
+   },
+   {
+    "tipo": "p",
+    "texto": "Può anche ottenere il modulo ufficiale di reclamo del Governo regionale dell’Andalusia su www.consumoresponde.es e presentarcelo all’indirizzo postale o e-mail del punto 1. In tal caso Le risponderemo entro un massimo di 10 giorni lavorativi."
+   },
+   {
+    "tipo": "p",
+    "texto": "Se non è soddisfatto, può rivolgersi ai servizi per i consumatori del Suo comune o della Sua regione e chiedere una mediazione o un arbitrato di consumo. È volontario: nella nostra risposta Le diremo se lo accettiamo."
    },
    {
     "tipo": "h2",
@@ -430,7 +438,7 @@
    },
    {
     "tipo": "p",
-    "texto": "I pagamenti sono gestiti da Stripe Payments Europe, Ltd. (Irlanda), che tratta i dati necessari per l'incasso e la prevenzione delle frodi e può trasferirli fuori dall'Unione europea con le garanzie previste dal GDPR. Noi non riceviamo i dati della carta."
+    "texto": "I pagamenti sono gestiti da Stripe Payments Europe, Ltd. (Irlanda), che tratta i dati necessari per l'incasso e la prevenzione delle frodi e può trasferirli fuori dall'Unione europea con le garanzie previste dal GDPR. Noi non riceviamo i dati della carta. Se un fornitore tratta dati da Paesi fuori dall'Unione europea, lo fa con le garanzie previste dal GDPR. Può chiederci maggiori informazioni al riguardo."
    },
    {
     "tipo": "p",
@@ -442,7 +450,39 @@
    },
    {
     "tipo": "p",
-    "texto": "I dati relativi alle richieste e al rapporto commerciale sono conservati per la durata del rapporto e, successivamente, per i termini di prescrizione delle responsabilità legali. I registri tecnici sono conservati secondo la politica del fornitore di hosting. I dati degli ordini sono conservati per i periodi richiesti dagli obblighi fiscali e contabili e finché possono essere presentati reclami. I dati del Suo account sono conservati finché non lo elimina. L'eliminazione non cancella gli ordini già effettuati, che seguono questi termini."
+    "texto": "Conserviamo i dati solo per questi periodi:"
+   },
+   {
+    "tipo": "li",
+    "texto": "Ordini pagati: 6 anni dall'ultima registrazione contabile dell'esercizio, come richiede l'articolo 30 del Codice di commercio spagnolo. In seguito, e fino a 8 anni dalla consegna, restano bloccati e si usano solo per gestire eventuali reclami: la garanzia legale dura 3 anni e si può reclamare nei 5 anni successivi alla comparsa del problema."
+   },
+   {
+    "tipo": "li",
+    "texto": "Ordini mai pagati: 1 anno al massimo."
+   },
+   {
+    "tipo": "li",
+    "texto": "Corrispondenza su ordini, preventivi e rapporto commerciale: 6 anni, per lo stesso obbligo del Codice di commercio. Altre richieste: 1 anno dall'ultima comunicazione."
+   },
+   {
+    "tipo": "li",
+    "texto": "Moduli ufficiali di reclamo: 4 anni dalla nostra risposta, come richiede il Decreto 82/2022 del Governo regionale dell'Andalusia."
+   },
+   {
+    "tipo": "li",
+    "texto": "Dati del Suo account: finché non lo elimina. L'eliminazione non cancella gli ordini già effettuati, che seguono i propri termini."
+   },
+   {
+    "tipo": "li",
+    "texto": "Registro delle richieste di codici e indirizzi e-mail mai usati per accedere: 1 giorno. Vengono cancellati alla successiva richiesta di un codice."
+   },
+   {
+    "tipo": "li",
+    "texto": "Registri tecnici di connessione: secondo la politica del fornitore di hosting."
+   },
+   {
+    "tipo": "p",
+    "texto": "Al termine del periodo, i dati vengono cancellati."
    },
    {
     "tipo": "h2",
@@ -450,7 +490,11 @@
    },
    {
     "tipo": "p",
-    "texto": "Questo sito non utilizza cookie propri o di terze parti che richiedano il consenso, e pertanto non mostra alcun banner dei cookie. Se accede al Suo account, utilizziamo cookie tecnici solo per mantenere la sessione. Scadono dopo 30 giorni senza utilizzo o quando esce."
+    "texto": "Questo sito non utilizza cookie pubblicitari né di tracciamento e pertanto mostra solo un avviso, senza nulla da accettare o rifiutare. Se accede al Suo account, utilizziamo cookie tecnici solo per mantenere la sessione. Vengono cancellati quando chiude il browser o esce, e durano 30 giorni senza utilizzo solo se seleziona questa opzione quando accede."
+   },
+   {
+    "tipo": "p",
+    "texto": "Il carrello viene salvato nel Suo browser, senza cookie, perché non lo perda. Viene salvato anche che ha già letto l'avviso. Mentre paga o attende un codice, vi vengono salvati anche i dati che ha scritto, finché non termina o chiude la scheda. La pagina di pagamento è di Stripe e utilizza i propri cookie."
    },
    {
     "tipo": "h2",
@@ -458,7 +502,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Può esercitare i diritti di accesso, rettifica, cancellazione, opposizione, limitazione del trattamento e portabilità scrivendo a contacto@regaladogourmet.com, indicando il diritto che esercita e allegando copia di un documento di identità. Se ha un account, può correggere i dati salvati ed eliminarlo direttamente sul sito."
+    "texto": "Può esercitare i diritti di accesso, rettifica, cancellazione, opposizione, limitazione del trattamento e portabilità scrivendo a contacto@regaladogourmet.com e indicando il diritto che esercita. È gratuito e Le risponderemo entro un termine massimo di un mese. Le chiederemo di dimostrare la Sua identità solo in caso di dubbi ragionevoli. Se ha un account, può correggere i dati salvati ed eliminarlo direttamente sul sito."
    },
    {
     "tipo": "p",
@@ -604,7 +648,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Il trattamento dei dati personali è descritto nell'Informativa sulla privacy. Questo sito non utilizza cookie né altre tecnologie di tracciamento che richiedano il consenso."
+    "texto": "Il trattamento dei dati personali è descritto nell'Informativa sulla privacy. Questo sito non utilizza cookie pubblicitari né di tracciamento."
    },
    {
     "tipo": "a",

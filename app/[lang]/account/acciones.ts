@@ -58,12 +58,12 @@ export async function pedirCodigo(p: { email: string; lang: string; web: string 
   }
 }
 
-export async function entrar(p: { email: string; codigo: string }): Promise<Resultado> {
+export async function entrar(p: { email: string; codigo: string; recordar: boolean }): Promise<Resultado> {
   const email = String(p?.email).trim().toLowerCase();
   const codigo = limpiarCodigo(p?.codigo);
   if (!esEmail(email) || !CODIGO.test(codigo)) return { error: "codigo" };
   try {
-    const error = await cuentas.abrirSesion(email, codigo);
+    const error = await cuentas.abrirSesion(email, codigo, p.recordar === true);
     return error && { error };
   } catch (e) {
     return fallo("No se ha podido entrar", e);

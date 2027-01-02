@@ -276,7 +276,15 @@
    },
    {
     "tipo": "p",
-    "texto": "Du kan klage på e-post, telefon eller i brev, med kontaktopplysningene i punkt 1. Vi svarer så snart som mulig og senest innen 15 dager. Du kan også henvende deg til forbrukermyndighetene i kommunen eller regionen din."
+    "texto": "Du kan klage på e-post, telefon eller i brev, med kontaktopplysningene i punkt 1. Vi svarer så snart som mulig og senest innen 15 dager."
+   },
+   {
+    "tipo": "p",
+    "texto": "Du kan også hente det offisielle klageskjemaet fra regionstyret i Andalucía på www.consumoresponde.es og sende det til postadressen eller e-postadressen vår i punkt 1. Da svarer vi senest innen 10 virkedager."
+   },
+   {
+    "tipo": "p",
+    "texto": "Hvis du ikke er fornøyd, kan du henvende deg til forbrukermyndighetene i kommunen eller regionen din og be om mekling eller voldgift i forbrukersaker. Det er frivillig: i svaret vårt sier vi om vi godtar det."
    },
    {
     "tipo": "h2",
@@ -430,7 +438,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Betalingene håndteres av Stripe Payments Europe, Ltd. (Irland), som behandler opplysningene som trengs for å ta betalt og forebygge svindel, og som kan overføre dem til land utenfor Den europeiske union med garantiene som er fastsatt i GDPR. Vi mottar ikke kortopplysningene."
+    "texto": "Betalingene håndteres av Stripe Payments Europe, Ltd. (Irland), som behandler opplysningene som trengs for å ta betalt og forebygge svindel, og som kan overføre dem til land utenfor Den europeiske union med garantiene som er fastsatt i GDPR. Vi mottar ikke kortopplysningene. Hvis en leverandør behandler opplysninger fra land utenfor Den europeiske union, skjer det med garantiene som er fastsatt i GDPR. Du kan be oss om mer informasjon om dem."
    },
    {
     "tipo": "p",
@@ -442,7 +450,39 @@
    },
    {
     "tipo": "p",
-    "texto": "Opplysninger fra henvendelser og forretningsforholdet lagres så lenge forholdet varer og deretter i foreldelsesfristene for eventuelt rettslig ansvar. Tekniske logger lagres i henhold til vertsleverandørens retningslinjer. Opplysninger om bestillinger lagres så lenge skatte- og regnskapsreglene krever, og så lenge det kan fremmes krav. Opplysningene i kontoen din lagres til du sletter den. Sletting fjerner ikke bestillinger som allerede er gjort; de følger disse fristene."
+    "texto": "Vi lagrer opplysningene bare i disse periodene:"
+   },
+   {
+    "tipo": "li",
+    "texto": "Betalte bestillinger: 6 år fra siste regnskapspost i regnskapsåret, slik artikkel 30 i den spanske handelsloven krever. Deretter, og til det har gått 8 år siden leveringen, er de sperret og brukes bare til å behandle eventuelle krav: den lovbestemte garantien varer i 3 år, og krav kan fremmes i 5 år etter at problemet viser seg."
+   },
+   {
+    "tipo": "li",
+    "texto": "Bestillinger som aldri blir betalt: høyst 1 år."
+   },
+   {
+    "tipo": "li",
+    "texto": "Korrespondanse om bestillinger, tilbud og forretningsforholdet: 6 år, etter samme plikt i handelsloven. Andre henvendelser: 1 år fra siste kontakt."
+   },
+   {
+    "tipo": "li",
+    "texto": "Offisielle klageskjemaer: 4 år fra svaret vårt, slik dekret 82/2022 fra regionstyret i Andalucía krever."
+   },
+   {
+    "tipo": "li",
+    "texto": "Opplysningene i kontoen din: til du sletter den. Sletting fjerner ikke bestillinger som allerede er gjort; de følger sine egne frister."
+   },
+   {
+    "tipo": "li",
+    "texto": "Registrering av kodeforespørsler og e-postadresser som aldri er brukt til å logge inn: 1 dag. De slettes neste gang noen ber om en kode."
+   },
+   {
+    "tipo": "li",
+    "texto": "Tekniske tilkoblingslogger: i henhold til vertsleverandørens retningslinjer."
+   },
+   {
+    "tipo": "p",
+    "texto": "Når perioden er over, slettes opplysningene."
    },
    {
     "tipo": "h2",
@@ -450,7 +490,11 @@
    },
    {
     "tipo": "p",
-    "texto": "Dette nettstedet bruker ingen egne eller tredjeparts informasjonskapsler som krever samtykke, og viser derfor ikke noe banner for informasjonskapsler. Hvis du logger inn på kontoen din, bruker vi tekniske informasjonskapsler bare for å holde deg innlogget. De utløper etter 30 dager uten bruk eller når du logger ut."
+    "texto": "Dette nettstedet bruker ikke informasjonskapsler til reklame eller sporing, og viser derfor bare en melding, uten noe å godta eller avvise. Hvis du logger inn på kontoen din, bruker vi tekniske informasjonskapsler bare for å holde deg innlogget. De slettes når du lukker nettleseren eller logger ut, og varer i 30 dager uten bruk bare hvis du krysser av for det når du logger inn."
+   },
+   {
+    "tipo": "p",
+    "texto": "Handlekurven lagres i din egen nettleser, uten informasjonskapsler, slik at du ikke mister den. Der lagres det også at du har lest meldingen. Mens du betaler eller venter på en kode, lagres også opplysningene du har skrevet inn der, til du er ferdig eller lukker fanen. Betalingssiden tilhører Stripe og bruker egne informasjonskapsler."
    },
    {
     "tipo": "h2",
@@ -458,7 +502,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Du kan utøve retten til innsyn, retting, sletting, innsigelse, begrenset behandling og dataportabilitet ved å skrive til contacto@regaladogourmet.com, oppgi hvilken rettighet du utøver og legge ved kopi av et identifikasjonsdokument. Har du en konto, kan du rette de lagrede opplysningene og slette kontoen på selve nettstedet."
+    "texto": "Du kan utøve retten til innsyn, retting, sletting, innsigelse, begrenset behandling og dataportabilitet ved å skrive til contacto@regaladogourmet.com og oppgi hvilken rettighet du utøver. Det er gratis, og vi svarer senest innen én måned. Vi ber deg bare om å bekrefte identiteten din hvis vi har rimelig tvil om den. Har du en konto, kan du rette de lagrede opplysningene og slette kontoen på selve nettstedet."
    },
    {
     "tipo": "p",
@@ -604,7 +648,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Behandlingen av personopplysninger er beskrevet i personvernerklæringen. Dette nettstedet bruker ikke informasjonskapsler eller andre sporingsteknologier som krever samtykke."
+    "texto": "Behandlingen av personopplysninger er beskrevet i personvernerklæringen. Dette nettstedet bruker ikke informasjonskapsler til reklame eller sporing."
    },
    {
     "tipo": "a",

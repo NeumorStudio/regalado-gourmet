@@ -276,7 +276,15 @@
    },
    {
     "tipo": "p",
-    "texto": "You can make a complaint by email, by telephone or by letter, using the details in section 1. We will reply as soon as possible and in any event within 15 days. You can also contact the consumer services of your municipality or region."
+    "texto": "You can make a complaint by email, by telephone or by letter, using the details in section 1. We will reply as soon as possible and in any event within 15 days."
+   },
+   {
+    "tipo": "p",
+    "texto": "You can also obtain the official complaint form of the Regional Government of Andalusia at www.consumoresponde.es and submit it to us at the postal or email address in section 1. In that case we will reply within 10 working days at most."
+   },
+   {
+    "tipo": "p",
+    "texto": "If you are not satisfied, you can contact the consumer services of your municipality or region and request consumer mediation or arbitration. It is voluntary: in our reply we will tell you whether we accept it."
    },
    {
     "tipo": "h2",
@@ -430,7 +438,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Payments are handled by Stripe Payments Europe, Ltd. (Ireland), which processes the data needed to take payment and prevent fraud and may transfer it outside the European Union with the safeguards provided for in the GDPR. We do not receive your card details."
+    "texto": "Payments are handled by Stripe Payments Europe, Ltd. (Ireland), which processes the data needed to take payment and prevent fraud and may transfer it outside the European Union with the safeguards provided for in the GDPR. We do not receive your card details. If any provider processes data from outside the European Union, it does so with the safeguards provided for in the GDPR. You may ask us for more information about them."
    },
    {
     "tipo": "p",
@@ -442,7 +450,39 @@
    },
    {
     "tipo": "p",
-    "texto": "Data from enquiries and the business relationship is kept for as long as the relationship lasts and, afterwards, for the limitation periods of any legal liabilities. Technical logs are kept in accordance with the hosting provider's policy. Order data is kept for the periods required by tax and accounting obligations and for as long as claims may be made. Your account data is kept until you delete the account. Deleting it does not remove orders already placed, which follow these periods."
+    "texto": "We keep data only for these periods:"
+   },
+   {
+    "tipo": "li",
+    "texto": "Paid orders: 6 years from the last accounting entry of the financial year, as required by Article 30 of the Spanish Commercial Code. After that, and until 8 years have passed since delivery, they are blocked and used only to deal with possible claims: the legal guarantee lasts 3 years and a claim may be made within 5 years of the problem appearing."
+   },
+   {
+    "tipo": "li",
+    "texto": "Orders that are never paid: 1 year at most."
+   },
+   {
+    "tipo": "li",
+    "texto": "Correspondence about orders, quotations and the business relationship: 6 years, under the same obligation in the Commercial Code. Other enquiries: 1 year from the last communication."
+   },
+   {
+    "tipo": "li",
+    "texto": "Official complaint forms: 4 years from our reply, as required by Decree 82/2022 of the Regional Government of Andalusia."
+   },
+   {
+    "tipo": "li",
+    "texto": "Your account data: until you delete the account. Deleting it does not remove orders already placed, which follow their own periods."
+   },
+   {
+    "tipo": "li",
+    "texto": "Record of code requests, and emails that were never used to sign in: 1 day. They are deleted when the next code is requested."
+   },
+   {
+    "tipo": "li",
+    "texto": "Technical connection logs: in accordance with the hosting provider's policy."
+   },
+   {
+    "tipo": "p",
+    "texto": "When the period ends, the data is deleted."
    },
    {
     "tipo": "h2",
@@ -450,7 +490,11 @@
    },
    {
     "tipo": "p",
-    "texto": "This site does not use first-party or third-party cookies that require consent, so it does not show a cookie banner. If you sign in to your account, we use technical cookies only to keep you signed in. They expire after 30 days without use or when you sign out."
+    "texto": "This site does not use advertising or tracking cookies, so it only shows a notice, with nothing to accept or reject. If you sign in to your account, we use technical cookies only to keep you signed in. They are deleted when you close the browser or sign out, and last for 30 days without use only if you tick that option when signing in."
+   },
+   {
+    "tipo": "p",
+    "texto": "The cart is stored in your own browser, without cookies, so that you do not lose it. The fact that you have read the notice is stored there too. While you are paying or waiting for a code, the details you have typed are also stored there until you finish or close the tab. The payment page belongs to Stripe and uses its own cookies."
    },
    {
     "tipo": "h2",
@@ -458,7 +502,7 @@
    },
    {
     "tipo": "p",
-    "texto": "You may exercise your rights of access, rectification, erasure, objection, restriction of processing and portability by writing to contacto@regaladogourmet.com, stating the right you wish to exercise and attaching a copy of an identity document. If you have an account, you can correct your saved details and delete the account on the website itself."
+    "texto": "You may exercise your rights of access, rectification, erasure, objection, restriction of processing and portability by writing to contacto@regaladogourmet.com and stating the right you wish to exercise. It is free and we will reply within one month at most. We will only ask you to prove your identity if we have reasonable doubts about it. If you have an account, you can correct your saved details and delete the account on the website itself."
    },
    {
     "tipo": "p",
@@ -604,7 +648,7 @@
    },
    {
     "tipo": "p",
-    "texto": "The processing of personal data is described in the Privacy Policy. This site does not use cookies or other tracking technologies that require consent."
+    "texto": "The processing of personal data is described in the Privacy Policy. This site does not use advertising or tracking cookies."
    },
    {
     "tipo": "a",

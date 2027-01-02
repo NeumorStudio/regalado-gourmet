@@ -105,13 +105,18 @@ function Entrada({ lang, aviso, dentro }: { lang: Idioma; aviso: string | null; 
       ) : (
         <form noValidate className="mt-4 font-sans text-sm" onSubmit={(e) => {
           e.preventDefault();
-          const codigo = String(new FormData(e.currentTarget).get("codigo"));
-          hacer(() => entrar({ email: email.trim(), codigo }), () => { marcar(false); dentro(); });
+          const datos = new FormData(e.currentTarget);
+          const codigo = String(datos.get("codigo"));
+          hacer(() => entrar({ email: email.trim(), codigo, recordar: datos.has("recordar") }), () => { marcar(false); dentro(); });
         }}>
           <p role="status" className="leading-relaxed text-tinta-2">
             {t.enviado} <strong className="break-words text-tinta">{email.trim()}</strong>. {t.espera}
           </p>
           <div className="mt-6"><Codigo lang={lang} id="cuenta-codigo" /></div>
+          <label className="mt-4 flex min-h-11 cursor-pointer items-center gap-3 text-tinta-2">
+            <input type="checkbox" name="recordar" className="size-4 shrink-0 accent-negro" />
+            {t.recordar}
+          </label>
           <Aviso lang={lang} error={error} />
           <button disabled={ocupado} className={`${BOTON} mt-6 w-full`}>{t.entrar}</button>
           <div className="mt-3 flex flex-wrap justify-between gap-x-6">

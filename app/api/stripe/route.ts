@@ -2,6 +2,7 @@ import { revalidateTag } from "next/cache";
 import type Stripe from "stripe";
 import { detallar } from "@/lib/articulos";
 import { avisarPedido, confirmarPedido } from "@/lib/correo";
+import { crearCuenta } from "@/lib/cuenta";
 import { nombrePais } from "@/lib/paises";
 import { stripe } from "@/lib/pago";
 import { marcarAvisado, pagarPedido, soltarPedido } from "@/lib/pedidos";
@@ -49,8 +50,13 @@ async function cobrado(s: Stripe.Checkout.Session) {
   // Edu lee el pedido en español, lo haga quien lo haga; el cliente, en su idioma.
   await avisarPedido({ ...aviso, cliente: { ...p.cliente, pais: nombrePais(p.cliente.pais, "es") } });
   await marcarAvisado(s.client_reference_id);
+  // Si falla no se pierde nada: la cuenta también se crea la primera vez que pide un código.
+  const cuentaCreada = s.metadata?.cuenta === "si" && await crearCuenta(p.cliente.email).catch((e) => {
+    console.error(`Pedido ${p.numero} pagado, pero no se ha podido crear la cuenta:`, e);
+    return false;
+  });
   try {
-    await confirmarPedido({ ...aviso, lineas: suyas, cliente: { ...p.cliente, pais: nombrePais(p.cliente.pais, p.idioma) } });
+    await confirmarPedido({ ...aviso, cuentaCreada, lineas: suyas, cliente: { ...p.cliente, pais: nombrePais(p.cliente.pais, p.idioma) } });
   } catch (e) {
     console.error(`Pedido ${p.numero} pagado, pero el correo al cliente no ha salido:`, e);
   }

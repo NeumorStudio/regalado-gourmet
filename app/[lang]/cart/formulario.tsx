@@ -28,7 +28,7 @@ type Props = {
   avisar: (error: Fallo) => void;
   enviando: (si: boolean) => void;
   /** Lo que ya había escrito antes de ir a pagar, o lo que tiene en su cuenta. */
-  previo: { cliente: Partial<Cliente>; prefijo?: string } | null;
+  previo: { cliente: Partial<Cliente>; prefijo?: string; cuenta?: boolean } | null;
   correoFijo: boolean;
 };
 
@@ -36,7 +36,7 @@ export function Formulario({ lang, paises, prefijos, lineas, total, correo, erro
   const t = textosPedido[lang];
   const [pendiente, empezar] = useTransition();
   const [errores, marcar] = useState<Errores>({});
-  // Mismo carrito, mismo identificador: reintentar no crea otro pedido.
+  // Mismo carrito y misma elección, mismo identificador: reintentar no crea otro pedido.
   const intento = useRef({ carrito: "", id: "" });
 
   // El botón está en el resumen: el aviso puede quedar fuera de la pantalla.
@@ -56,20 +56,21 @@ export function Formulario({ lang, paises, prefijos, lineas, total, correo, erro
     avisar(null);
     senalar(form, campos, marcar);
     if (Object.keys(campos).length) return;
-    const carrito = JSON.stringify(lineas);
+    const cuenta = datos.has("cuenta");
+    const carrito = JSON.stringify([lineas, cuenta]);
     if (intento.current.carrito !== carrito) intento.current = { carrito, id: crypto.randomUUID() };
     enviando(true);
     empezar(async () => {
       let r: Respuesta;
       let respondido = true;
       try {
-        r = await pedir({ id: intento.current.id, lang, cliente, prefijo, lineas, total, web: String(datos.get("web") ?? "") });
+        r = await pedir({ id: intento.current.id, lang, cliente, prefijo, cuenta, lineas, total, web: String(datos.get("web") ?? "") });
       } catch {
         r = { error: "fallo" };
         respondido = false;
       }
       if ("url" in r) {
-        guardarVisita({ pedido: intento.current.id, cliente, prefijo });
+        guardarVisita({ pedido: intento.current.id, cliente, prefijo, cuenta });
         // El botón sigue desactivado hasta que se abre Stripe.
         window.location.assign(r.url);
         return;
@@ -98,6 +99,15 @@ export function Formulario({ lang, paises, prefijos, lineas, total, correo, erro
           <input name="web" tabIndex={-1} autoComplete="off" />
         </div>
       </div>
+      {!correoFijo && (
+        <div className="mt-5 font-sans text-sm">
+          <label className="flex min-h-11 w-fit cursor-pointer items-center gap-3">
+            <input type="checkbox" name="cuenta" defaultChecked={previo?.cuenta} aria-describedby="pedido-cuenta-ayuda" className="size-4 shrink-0 accent-negro" />
+            {t.cuenta}
+          </label>
+          <p id="pedido-cuenta-ayuda" className="pl-7 text-xs leading-relaxed text-tinta-2">{t.cuentaAyuda}</p>
+        </div>
+      )}
       <p className="mt-4 font-sans text-xs leading-relaxed text-tinta-2">
         {t.uso}{" "}
         <Link href={`/${lang}/privacy/`} target="_blank" className="text-oro-tinta underline underline-offset-2">{t.privacidad}</Link>.{" "}

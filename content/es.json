@@ -384,7 +384,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Puede comprar sin registrarse. Crear una cuenta es opcional. Se tratan los siguientes datos:"
+    "texto": "Puede comprar sin registrarse. Crear una cuenta es opcional. Si marca la casilla al hacer un pedido, la creamos cuando se paga, con el correo de ese pedido. Se tratan los siguientes datos:"
    },
    {
     "tipo": "li",
@@ -492,7 +492,7 @@
    },
    {
     "tipo": "li",
-    "texto": "Registro de peticiones de códigos y correos con los que nunca se ha entrado: 1 día. Se borran con la siguiente petición de un código."
+    "texto": "Registro de peticiones de códigos y correos con los que nunca se ha entrado: 1 día. Se borran con la siguiente petición de un código. No afecta a las cuentas creadas al hacer un pedido."
    },
    {
     "tipo": "li",

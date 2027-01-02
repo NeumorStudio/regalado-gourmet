@@ -19,6 +19,8 @@ export type Solicitud = {
   cliente: Cliente;
   /** País del prefijo del teléfono, en código ISO. */
   prefijo: string;
+  /** Si al pagar se le crea una cuenta con ese correo. */
+  cuenta: boolean;
   lineas: Linea[];
   /** El total que ha visto el cliente, en céntimos. Si ya no es ese, no se guarda. */
   total: number;
@@ -41,7 +43,7 @@ function limpiar(s: Solicitud): (Solicitud & { lang: Idioma }) | null {
   if (!Number.isSafeInteger(s.total) || !Array.isArray(s.lineas) || !s.lineas.length || s.lineas.length > 50) return null;
   const lineas = s.lineas.map((l) => ({ clave: String(l?.clave), variante: String(l?.variante), cantidad: l?.cantidad }));
   if (lineas.some((l) => !Number.isSafeInteger(l.cantidad) || l.cantidad < 1 || l.cantidad > 10000)) return null;
-  return { ...s, lang, prefijo: String(s.prefijo), lineas, cliente: limpiarCliente(s.cliente) };
+  return { ...s, lang, prefijo: String(s.prefijo), cuenta: s.cuenta === true, lineas, cliente: limpiarCliente(s.cliente) };
 }
 
 export async function pedir(solicitud: Solicitud): Promise<Respuesta> {
@@ -84,7 +86,7 @@ async function cobrar(s: Solicitud & { lang: Idioma }, numero: number) {
   if (total !== s.total) throw new Error(`Pedido ${numero}: el total de la web es ${total} y el del pedido, ${s.total}`);
   const host = h.get("host");
   const { sesion, url } = await abrirPago({
-    id: s.id, numero, lang: s.lang, email: s.cliente.email, lineas,
+    id: s.id, numero, lang: s.lang, email: s.cliente.email, cuenta: s.cuenta, lineas,
     portes,
     envio: textosPedido[s.lang].envio,
     origen: `${host?.startsWith("localhost") ? "http" : "https"}://${host}`,

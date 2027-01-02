@@ -6,7 +6,7 @@ import type { Linea } from "./ventas";
 
 /**
  * Cuentas de cliente. Supabase guarda los usuarios y comprueba los códigos; los correos los manda la web.
- * Solo se puede llamar desde acciones de servidor: renovar la sesión escribe cookies, y al pintar una página no se puede.
+ * Salvo `crearCuenta`, solo se puede llamar desde acciones de servidor: renovar la sesión escribe cookies, y al pintar una página no se puede.
  */
 
 /** Lo que se guarda para no reescribirlo en el carrito. */
@@ -95,6 +95,19 @@ export async function generarCodigo(email: string): Promise<string | null> {
   const { email_otp } = await r.json();
   if (!email_otp) throw new Error("Supabase no ha devuelto el código");
   return email_otp;
+}
+
+/**
+ * La cuenta que pidió al hacer un pedido, ya pagado. False si ese correo ya tenía una: no se toca.
+ * Con `invite` Supabase tampoco manda nada, y el correo sigue sin verificar hasta que entre con un código.
+ * La dirección no se guarda aparte: mientras no guarde otra, `mi_cuenta` da la de su último pedido.
+ */
+export async function crearCuenta(email: string): Promise<boolean> {
+  const r = await llamar("/auth/v1/admin/generate_link", { cuerpo: { type: "invite", email } });
+  if (r.ok) return true;
+  const { error_code } = await r.json().catch(() => ({}));
+  if (error_code === "email_exists") return false;
+  throw new Error(`Supabase respondió ${r.status} al crear la cuenta: ${error_code}`);
 }
 
 async function comprobar(email: string, codigo: string): Promise<Sesion | "codigo" | "demasiados"> {

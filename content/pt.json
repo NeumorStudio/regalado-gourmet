@@ -383,7 +383,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Pode comprar sem se registar. Criar uma conta é opcional. São tratados os seguintes dados:"
+    "texto": "Pode comprar sem se registar. Criar uma conta é opcional. Se marcar a caixa ao fazer uma encomenda, criamo-la quando esta é paga, com o correio eletrónico dessa encomenda. São tratados os seguintes dados:"
    },
    {
     "tipo": "li",
@@ -491,7 +491,7 @@
    },
    {
     "tipo": "li",
-    "texto": "Registo de pedidos de códigos e endereços de correio eletrónico com os quais nunca se entrou: 1 dia. São apagados com o pedido de código seguinte."
+    "texto": "Registo de pedidos de códigos e endereços de correio eletrónico com os quais nunca se entrou: 1 dia. São apagados com o pedido de código seguinte. Não afeta as contas criadas ao fazer uma encomenda."
    },
    {
     "tipo": "li",

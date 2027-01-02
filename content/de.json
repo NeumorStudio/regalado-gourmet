@@ -383,7 +383,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Sie können ohne Registrierung einkaufen. Ein Konto anzulegen ist freiwillig. Folgende Daten werden verarbeitet:"
+    "texto": "Sie können ohne Registrierung einkaufen. Ein Konto anzulegen ist freiwillig. Wenn Sie bei einer Bestellung das Kästchen ankreuzen, legen wir es nach deren Bezahlung mit der E-Mail-Adresse dieser Bestellung an. Folgende Daten werden verarbeitet:"
    },
    {
     "tipo": "li",
@@ -491,7 +491,7 @@
    },
    {
     "tipo": "li",
-    "texto": "Aufzeichnung der Codeanforderungen und E-Mail-Adressen, mit denen nie eine Anmeldung erfolgt ist: 1 Tag. Sie werden bei der nächsten Codeanforderung gelöscht."
+    "texto": "Aufzeichnung der Codeanforderungen und E-Mail-Adressen, mit denen nie eine Anmeldung erfolgt ist: 1 Tag. Sie werden bei der nächsten Codeanforderung gelöscht. Dies gilt nicht für Konten, die bei einer Bestellung angelegt wurden."
    },
    {
     "tipo": "li",

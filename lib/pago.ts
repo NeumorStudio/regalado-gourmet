@@ -19,6 +19,8 @@ type Cobro = {
   numero: number;
   lang: Idioma;
   email: string;
+  /** Quiere una cuenta. Viaja con el pago, porque se crea al cobrarse. */
+  cuenta: boolean;
   /** `precio` en céntimos, por unidad y con IVA. */
   lineas: { titulo: string; detalle: string; foto: string; cantidad: number; precio: number }[];
   portes: number;
@@ -28,14 +30,14 @@ type Cobro = {
 };
 
 /** Abre la página de pago de Stripe para un pedido ya guardado. */
-export async function abrirPago({ id, numero, lang, email, lineas, portes, envio, origen }: Cobro) {
+export async function abrirPago({ id, numero, lang, email, cuenta, lineas, portes, envio, origen }: Cobro) {
   const pedido = { pedido: id, numero: String(numero) };
   const sesion = await stripe().checkout.sessions.create({
     mode: "payment",
     locale: lang,
     customer_email: email,
     client_reference_id: id,
-    metadata: pedido,
+    metadata: cuenta ? { ...pedido, cuenta: "si" } : pedido,
     payment_intent_data: { description: `Pedido ${numero}`, metadata: pedido },
     line_items: lineas.map((l) => ({
       quantity: l.cantidad,

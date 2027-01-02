@@ -1,7 +1,7 @@
 import type { Cliente } from "@/lib/cliente";
 
 /** Lo que hay que recordar mientras el cliente está en la página de pago. Solo en esta pestaña. */
-export type Visita = { pedido: string; cliente: Cliente; prefijo: string };
+export type Visita = { pedido: string; cliente: Cliente; prefijo: string; cuenta: boolean };
 const CLAVE = "gr:pago";
 
 export function leerVisita(): Visita | null {

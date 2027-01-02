@@ -383,7 +383,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Vous pouvez acheter sans vous inscrire. La création d'un compte est facultative. Les données suivantes sont traitées :"
+    "texto": "Vous pouvez acheter sans vous inscrire. La création d'un compte est facultative. Si vous cochez la case en passant une commande, nous le créons une fois celle-ci payée, avec l'adresse électronique de cette commande. Les données suivantes sont traitées :"
    },
    {
     "tipo": "li",
@@ -491,7 +491,7 @@
    },
    {
     "tipo": "li",
-    "texto": "Registre des demandes de codes et adresses électroniques jamais utilisées pour se connecter : 1 jour. Elles sont effacées lors de la demande de code suivante."
+    "texto": "Registre des demandes de codes et adresses électroniques jamais utilisées pour se connecter : 1 jour. Elles sont effacées lors de la demande de code suivante. Cela ne concerne pas les comptes créés lors d'une commande."
    },
    {
     "tipo": "li",

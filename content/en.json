@@ -383,7 +383,7 @@
    },
    {
     "tipo": "p",
-    "texto": "You can buy without registering. Creating an account is optional. The following data is processed:"
+    "texto": "You can buy without registering. Creating an account is optional. If you tick the box when placing an order, we create it once the order is paid, with the email address of that order. The following data is processed:"
    },
    {
     "tipo": "li",
@@ -491,7 +491,7 @@
    },
    {
     "tipo": "li",
-    "texto": "Record of code requests, and emails that were never used to sign in: 1 day. They are deleted when the next code is requested."
+    "texto": "Record of code requests, and emails that were never used to sign in: 1 day. They are deleted when the next code is requested. This does not affect accounts created when placing an order."
    },
    {
     "tipo": "li",

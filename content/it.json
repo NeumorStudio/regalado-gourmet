@@ -383,7 +383,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Può acquistare senza registrarsi. Creare un account è facoltativo. Vengono trattati i seguenti dati:"
+    "texto": "Può acquistare senza registrarsi. Creare un account è facoltativo. Se seleziona la casella quando effettua un ordine, lo creiamo una volta pagato, con l'e-mail di quell'ordine. Vengono trattati i seguenti dati:"
    },
    {
     "tipo": "li",
@@ -491,7 +491,7 @@
    },
    {
     "tipo": "li",
-    "texto": "Registro delle richieste di codici e indirizzi e-mail mai usati per accedere: 1 giorno. Vengono cancellati alla successiva richiesta di un codice."
+    "texto": "Registro delle richieste di codici e indirizzi e-mail mai usati per accedere: 1 giorno. Vengono cancellati alla successiva richiesta di un codice. Ciò non riguarda gli account creati effettuando un ordine."
    },
    {
     "tipo": "li",

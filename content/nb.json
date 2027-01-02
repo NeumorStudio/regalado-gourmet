@@ -383,7 +383,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Du kan handle uten å registrere deg. Det er valgfritt å opprette en konto. Følgende opplysninger behandles:"
+    "texto": "Du kan handle uten å registrere deg. Det er valgfritt å opprette en konto. Hvis du krysser av i boksen når du bestiller, oppretter vi den når bestillingen er betalt, med e-postadressen fra bestillingen. Følgende opplysninger behandles:"
    },
    {
     "tipo": "li",
@@ -491,7 +491,7 @@
    },
    {
     "tipo": "li",
-    "texto": "Registrering av kodeforespørsler og e-postadresser som aldri er brukt til å logge inn: 1 dag. De slettes neste gang noen ber om en kode."
+    "texto": "Registrering av kodeforespørsler og e-postadresser som aldri er brukt til å logge inn: 1 dag. De slettes neste gang noen ber om en kode. Dette gjelder ikke kontoer som er opprettet i forbindelse med en bestilling."
    },
    {
     "tipo": "li",

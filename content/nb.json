@@ -200,11 +200,20 @@
    },
    {
     "tipo": "p",
+    "texto": "Du kan også bruke angreretten på nettet, uten å registrere deg, på siden «Angre avtalen her», som det er lenke til nederst på alle sider. Hvis du bruker den, sender vi deg uten unødig opphold en kvittering på e-post med innholdet i erklæringen og dato og klokkeslett for innsendingen."
+   },
+   {
+    "tipo": "a",
+    "texto": "Angre avtalen her",
+    "href": "/nb/withdrawal/"
+   },
+   {
+    "tipo": "p",
     "texto": "Vi betaler tilbake alt du har betalt, inkludert vanlige fraktkostnader, uten unødig opphold og senest 14 kalenderdager etter at du har gitt oss beskjed. Vi bruker samme betalingsmiddel, med mindre du bestemmer noe annet, og tilbakebetalingen koster deg ingenting. Vi kan holde tilbake beløpet til vi har mottatt produktene eller dokumentasjon på at du har returnert dem, avhengig av hva som skjer først."
    },
    {
     "tipo": "p",
-    "texto": "Du må returnere produktene senest 14 kalenderdager etter at du har gitt oss beskjed. Du dekker de direkte kostnadene ved returen. Du er bare ansvarlig for verdireduksjon som skyldes annen håndtering enn det som er nødvendig for å fastslå produktenes art og egenskaper."
+    "texto": "Du må returnere produktene senest 14 kalenderdager etter at du har gitt oss beskjed. Send dem til C/ Don Juan 63, Bajo B, 41007 Sevilla. Du dekker de direkte kostnadene ved returen. Du er bare ansvarlig for verdireduksjon som skyldes annen håndtering enn det som er nødvendig for å fastslå produktenes art og egenskaper."
    },
    {
     "tipo": "p",
@@ -212,15 +221,19 @@
    },
    {
     "tipo": "li",
-    "texto": "Produkter som raskt kan forringes eller gå ut på dato, for eksempel skivet skinke og ostestykker, som må oppbevares kjølig."
+    "texto": "Forseglede produkter som av hensyn til helsevern eller hygiene ikke egner seg for retur, og der forseglingen er brutt etter levering."
    },
    {
     "tipo": "li",
-    "texto": "Forseglede produkter som av hensyn til helsevern eller hygiene ikke egner seg for retur, og der forseglingen er brutt etter levering."
+    "texto": "Produkter som raskt kan forringes eller gå ut på dato fordi de må oppbevares kjølig."
    },
    {
     "tipo": "p",
     "texto": "Disse unntakene påvirker ikke rettighetene dine dersom et produkt kommer frem i dårlig stand eller ikke er det du bestilte."
+   },
+   {
+    "tipo": "p",
+    "texto": "For produkter med lang holdbarhet som fortsatt er uåpnet, gjelder angreretten innenfor fristen på 14 kalenderdager."
    },
    {
     "tipo": "h3",
@@ -232,7 +245,7 @@
    },
    {
     "tipo": "li",
-    "texto": "Til Eduardo González-Regalado Batllés, C/ Don Juan 63, 41007 Sevilla, contacto@regaladogourmet.com:"
+    "texto": "Til Eduardo González-Regalado Batllés, C/ Don Juan 63, Bajo B, 41007 Sevilla, contacto@regaladogourmet.com:"
    },
    {
     "tipo": "li",
@@ -333,7 +346,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Sist oppdatert: 1. januar 2027."
+    "texto": "Sist oppdatert: 2. januar 2027."
    }
   ]
  },
@@ -383,6 +396,10 @@
    {
     "tipo": "li",
     "texto": "Opplysninger du frivillig sender oss per e-post, telefon eller melding: navn, selskap, kontaktopplysninger og innholdet i henvendelsen."
+   },
+   {
+    "tipo": "li",
+    "texto": "Opplysninger om angring, hvis du angrer på nettstedet: navn, bestillingsnummer, e-post og produktene du oppgir. For å hindre misbruk registreres mislykkede forsøk i en kort periode med e-posten i kodet form."
    },
    {
     "tipo": "li",
@@ -518,7 +535,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Sist oppdatert: 1. januar 2027."
+    "texto": "Sist oppdatert: 2. januar 2027."
    }
   ]
  },

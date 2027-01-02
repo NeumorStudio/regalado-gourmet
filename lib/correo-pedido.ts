@@ -1,5 +1,6 @@
 import type { Cliente } from "./cliente";
 import { type Idioma, SITIO } from "./contenido";
+import { htmlCondiciones, textoCondiciones } from "./correo-condiciones";
 import { euros, ivaIncluido, tarifas, type cuentas } from "./ventas";
 
 export type Aviso = {
@@ -33,9 +34,9 @@ const textos: Record<Idioma, {
   de: { recibido: "Wir haben Ihre Bestellung erhalten", gracias: "Vielen Dank für Ihre Bestellung", pedido: "Bestellung", productos: "Produkte", envio: "Versand", conTodo: "Gesamt inkl. MwSt. und Versand", entrega: "Lieferung an", pago: "Wir haben Ihre Zahlung erhalten. Ihre Bestellung ist bestätigt.", dudas: "Bei Fragen, oder falls Sie diese Bestellung nicht aufgegeben haben, antworten Sie bitte auf diese E-Mail.", cuenta: "Meine Bestellungen ansehen" },
 };
 
-const enlaceCorreo = (email: string) => `mailto:${encodeURIComponent(email).replace("%40", "@")}`;
+export const enlaceCorreo = (email: string) => `mailto:${encodeURIComponent(email).replace("%40", "@")}`;
 const mayuscula = (texto: string) => texto.charAt(0).toUpperCase() + texto.slice(1);
-const nombreIdioma = (codigo: Idioma) =>
+export const nombreIdioma = (codigo: Idioma) =>
   codigo === "nb" ? "Noruego" : mayuscula(new Intl.DisplayNames("es", { type: "language" }).of(codigo) ?? codigo);
 const poblacion = (c: Cliente) => `${c.codigo_postal} ${c.localidad}${c.provincia && c.provincia !== c.localidad ? ` (${c.provincia})` : ""}`;
 const fechaDe = (a: Aviso, lang: Idioma) =>
@@ -59,14 +60,14 @@ const textoCompra = (a: Aviso, lang: Idioma) => [
 ];
 
 /** Lo que escribe el cliente pasa siempre por aquí antes de entrar en el HTML. */
-const e = (texto: string) => texto
+export const e = (texto: string) => texto
   .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
 // Los programas de correo no cargan hojas de estilo ni las fuentes de la web: tablas, estilos en
 // línea y Georgia, que es la fuente de reserva de la web. Los colores son los de `globals.css`.
 export const SERIF = "font-family:Georgia,'Times New Roman',serif;";
 const SANS = "font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;";
-const etiqueta = (texto: string) =>
+export const etiqueta = (texto: string) =>
   `<p style="margin:0 0 10px;${SANS}font-size:11px;line-height:16px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:#7d600f;">${texto}</p>`;
 const boton = (texto: string, enlace: string, fondo: string, color: string) =>
   `<a href="${e(enlace)}" style="display:inline-block;margin:0 8px 8px 0;padding:13px 20px;border:1px solid #0e0e11;background:${fondo};color:${color};${SANS}font-size:12px;line-height:16px;font-weight:600;letter-spacing:1px;text-decoration:none;text-transform:uppercase;">${texto}</a>`;
@@ -214,11 +215,12 @@ export function correoCliente(a: Aviso, logo: string | null): Correo {
       `${t.cuenta}: ${cuenta}`, "",
       t.dudas, "",
       MARCA,
+      textoCondiciones(lang),
     ].join("\n"),
     html: marco({
       lang, logo,
       previa: `${pedido}. ${t.conTodo}: ${euros(lang, a.total)}`,
-      antetitulo: pedido, titulo: t.gracias, fecha: fechaDe(a, lang), pie: t.dudas,
+      antetitulo: pedido, titulo: t.gracias, fecha: fechaDe(a, lang), pie: t.dudas + htmlCondiciones(lang),
       filas: `${filaDestacada(t.pago)}${filasCompra(a, lang)}
 ${filaEntrega(c, lang)}
 <tr><td style="padding:28px 24px 24px;">${boton(t.cuenta, cuenta, "#0e0e11", "#fcf7ec")}</td></tr>`,

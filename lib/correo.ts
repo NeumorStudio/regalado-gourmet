@@ -5,6 +5,8 @@ import nodemailer from "nodemailer";
 import { CONTACTO, type Idioma } from "./contenido";
 import { correoBorrada, correoCodigo } from "./correo-cuenta";
 import { type Aviso, type Correo, correoCliente, correoTienda } from "./correo-pedido";
+import { correoAcuse, correoDesistimiento } from "./correo-desistimiento";
+import type { Desistimiento } from "./pedidos";
 
 type Direccion = { name: string; address: string };
 
@@ -36,6 +38,14 @@ async function enviar(de: string, para: string | Direccion, responderA: string |
 
 const tienda = () => process.env.PEDIDOS_PARA || CONTACTO.email;
 const comprador = ({ cliente: c }: Aviso): Direccion => ({ name: c.nombre, address: c.email });
+
+/** A la tienda: un cliente desiste. Responder escribe al cliente. */
+export const avisarDesistimiento = (d: Desistimiento, lang: Idioma) =>
+  enviar("Pedidos web", tienda(), { name: d.nombre, address: d.email }, (logo) => correoDesistimiento(d, lang, logo));
+
+/** El justificante que exige la ley, a quien desiste. Responder escribe a la tienda. */
+export const acusarDesistimiento = (d: Desistimiento, lang: Idioma) =>
+  enviar("González-Regalado Gourmet", { name: d.nombre, address: d.email }, tienda(), (logo) => correoAcuse(d, lang, logo));
 
 /** A la tienda. Responder escribe al cliente. */
 export const avisarPedido = (a: Aviso) =>

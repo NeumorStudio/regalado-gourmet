@@ -15,10 +15,11 @@ const nextConfig: NextConfig = {
     permanent: false,
   }],
 
-  // Los correos del pedido y de la cuenta llevan el logo dentro y lo leen del disco.
+  // Los correos del pedido, de la cuenta y del desistimiento llevan el logo dentro y lo leen del disco.
   outputFileTracingIncludes: {
     "/api/stripe": ["./public/marca/logo-correo.png"],
     "/*/account": ["./public/marca/logo-correo.png"],
+    "/*/withdrawal": ["./public/marca/logo-correo.png"],
   },
 
   images: {

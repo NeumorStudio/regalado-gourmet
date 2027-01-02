@@ -201,11 +201,20 @@
    },
    {
     "tipo": "p",
+    "texto": "También puede ejercer su derecho de desistimiento en línea, sin necesidad de registrarse, en la página «Desistir del contrato aquí», enlazada al pie de toda la web. Si la utiliza, le enviaremos sin demora indebida un acuse de recibo por correo electrónico, con el contenido de su declaración y la fecha y hora de presentación."
+   },
+   {
+    "tipo": "a",
+    "texto": "Desistir del contrato aquí",
+    "href": "/es/withdrawal/"
+   },
+   {
+    "tipo": "p",
     "texto": "Le devolveremos todo lo que haya pagado, incluidos los gastos de envío ordinario, sin demoras indebidas y como máximo en 14 días naturales desde que nos comunique su decisión. Usaremos el mismo medio de pago, salvo que usted disponga otra cosa, y no tendrá ningún gasto por el reembolso. Podemos retener el reembolso hasta recibir los productos o una prueba de que los ha devuelto, lo que ocurra primero."
    },
    {
     "tipo": "p",
-    "texto": "Debe devolver los productos como máximo en 14 días naturales desde que nos comunique su decisión. El coste directo de la devolución corre a su cargo. Solo responde de la pérdida de valor causada por una manipulación distinta de la necesaria para comprobar la naturaleza y las características de los productos."
+    "texto": "Debe devolver los productos como máximo en 14 días naturales desde que nos comunique su decisión. Envíelos a C/ Don Juan 63, Bajo B, 41007 Sevilla. El coste directo de la devolución corre a su cargo. Solo responde de la pérdida de valor causada por una manipulación distinta de la necesaria para comprobar la naturaleza y las características de los productos."
    },
    {
     "tipo": "p",
@@ -213,15 +222,19 @@
    },
    {
     "tipo": "li",
-    "texto": "Productos que puedan deteriorarse o caducar con rapidez, como el jamón loncheado y las cuñas de queso, que necesitan frío."
+    "texto": "Productos precintados que no sean aptos para ser devueltos por razones de protección de la salud o de higiene y que se hayan desprecintado tras la entrega."
    },
    {
     "tipo": "li",
-    "texto": "Productos precintados que no sean aptos para ser devueltos por razones de protección de la salud o de higiene y que se hayan desprecintado tras la entrega."
+    "texto": "Productos que puedan deteriorarse o caducar con rapidez porque necesitan conservarse en frío."
    },
    {
     "tipo": "p",
     "texto": "Estas excepciones no afectan a sus derechos si un producto llega en mal estado o no es el que pidió."
+   },
+   {
+    "tipo": "p",
+    "texto": "Los productos de larga conservación que sigan cerrados sí admiten el desistimiento en el plazo de 14 días naturales."
    },
    {
     "tipo": "h3",
@@ -233,7 +246,7 @@
    },
    {
     "tipo": "li",
-    "texto": "A la atención de Eduardo González-Regalado Batllés, C/ Don Juan 63, 41007 Sevilla, contacto@regaladogourmet.com:"
+    "texto": "A la atención de Eduardo González-Regalado Batllés, C/ Don Juan 63, Bajo B, 41007 Sevilla, contacto@regaladogourmet.com:"
    },
    {
     "tipo": "li",
@@ -334,7 +347,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Última actualización: 1 de enero de 2027."
+    "texto": "Última actualización: 2 de enero de 2027."
    }
   ]
  },
@@ -384,6 +397,10 @@
    {
     "tipo": "li",
     "texto": "Datos que usted nos envía voluntariamente, por correo electrónico, por teléfono o por mensaje: nombre, empresa, datos de contacto y el contenido de su consulta."
+   },
+   {
+    "tipo": "li",
+    "texto": "Datos del desistimiento, si lo ejerce en la web: nombre, número de pedido, correo electrónico y los productos que indique. Para evitar abusos, los intentos fallidos se anotan durante un breve periodo con el correo codificado."
    },
    {
     "tipo": "li",
@@ -519,7 +536,7 @@
    },
    {
     "tipo": "p",
-    "texto": "Última actualización: 1 de enero de 2027."
+    "texto": "Última actualización: 2 de enero de 2027."
    }
   ]
  },
